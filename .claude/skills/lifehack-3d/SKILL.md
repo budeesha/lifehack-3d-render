@@ -49,7 +49,8 @@ Never claim more than the source says. Say "helps" when it only helps. Write in 
 ### 2. Write each new hack
 Choose an id like `frozen-grapes` (lowercase letters, numbers, hyphens). Copy the closest existing pair and change it.
 Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something dropped in, lid, days passing),
-`garlic-bowls` (shaking), `jar-rubber-band` (wrapping and twisting), `boil-over-spoon` (foam, many small balls).
+`garlic-bowls` (shaking), `jar-rubber-band` (wrapping and twisting), `boil-over-spoon` (foam, many small balls),
+`candle-freezer` (a door, time passing, something tipped out), `rubber-band-screw` (a tool turning), `mango-glass` (peeling).
 
 **`<id>.json`**
 - `name`: 2 lines, capitals, 12 letters or fewer each (shown on the number card). `color`: card color, hex.
@@ -79,7 +80,8 @@ Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something 
   colors. No thin flat shapes, sharp edges, lettering, logos, brands or outside files. Exaggerate sizes: a garlic
   clove is 0.15 m.
 - Size: the main object 0.4 to 0.9 m wide and **at most 0.75 m tall**, or it hides faces. The hosts' faces are at about
-  x = ±0.6, y = 0.65 to 1.1, so flying things should pass at x = 0 or come from the side below y = 0.6.
+  x = ±0.6, y = 0.65 to 1.1, so wide objects standing at the side (a freezer, a box) stay under 0.6 m tall, and flying things should pass at x = 0 or come from the side below y = 0.6.
+- Strong light washes colors out: choose deeper colors than you want to see, and give liquids an opacity of 0.85 or more.
 - Call `shadows(object, false)` while something is in the air and `true` once it lands. Otherwise its shadow blacks
   out a face.
 - `zoom`: 0.5 (wide action) to 1.3 (small detail).
@@ -90,7 +92,7 @@ Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something 
 Run `node --check` on each new file.
 
 ### 3. Write the episode
-Copy `episodes/kitchen-1.json` to `episodes/<date>.json` (for example `2027-01-05`). Change the title (2 short
+Copy the newest dated file in `episodes/` to `episodes/<date>.json` (for example `2027-01-05`). Change the title (2 short
 lines), the `hook` (8 words or fewer, and it must fit this video), the 5 hack ids (most surprising first, second best
 last) and the ending's question. Vary the rest from the last videos:
 - `look`: `wall`, `tiles`, `cabinets`, `leo_top`, `leo_hat`, `mia_top`, `mia_apron` (hex; light wall, clothes that stand
@@ -113,11 +115,13 @@ Open every `results/sheet-<id>.jpg` and check honestly, as a viewer who has the 
 - Can you tell what each object is without the caption? Does the trick read clearly, and is the result obvious?
 - Is the thing that matters (the yolk, the core) big enough to notice on a phone at the moment it matters?
 - Is anything covering a face or mouth for more than a moment? Black shadows on a face?
+- Does a tick or cross cover the result? Put it beside the result, and show it after the movement ends.
 - Is anything floating, sunk into the table, poking through something, cut off at the edge, or overlapping a caption?
 - Do objects look as finished as the ones in the library hacks?
 
 `results/status.json` lists `missing_words`: words speech recognition didn't hear. If a word that matters is missing,
-reword that line.
+reword that line before the full video. Short cheers said by both hosts are sometimes misheard: if one is, give it to
+one host or change the words. Avoid "end", "wax" and similar short words that sound like others, and don't say the hook again in the first tip.
 
 Fix and test again, **at most 3 rounds per new hack**. If it still isn't good, delete its files and make a simpler new hack or use a
 library one. Test all new hacks together in one push, not one at a time.
