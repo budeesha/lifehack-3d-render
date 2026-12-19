@@ -1,0 +1,14 @@
+{
+  "name": ["PEEL A", "MANGO"],
+  "color": "#EE7A2C",
+  "order": "go_first",
+  "setup": 2.1,
+  "lead": 2.7,
+  "act": 2.0,
+  "tip": {"who": ["leo"], "say": "Push half a mango down on a sturdy glass.", "caption": ["Push half a mango", "on a sturdy glass"]},
+  "go": {"who": ["mia"], "say": "Slide it down!", "caption": ["SLIDE IT DOWN!"]},
+  "win": {"who": ["leo", "mia"], "say": "All peeled!", "caption": ["All peeled!"]},
+  "why": {"who": ["leo"], "say": "The rim scoops the fruit off the skin.", "caption": ["The rim scoops", "the fruit out"]},
+  "sfx": [{"sound": "plop", "at": ["tip", 0.95], "f": [380], "vol": 0.16}, {"sound": "squeak", "at": ["act0", 0.1], "f": [300], "vol": 0.06, "d": 0.9}, {"sound": "plop", "at": ["act1", -0.1], "f": [240], "vol": 0.26}, {"sound": "knock", "at": ["open", 0.58], "f": [460], "vol": 0.18}],
+  "sources": ["https://purewow.com/food/tiktok-food-hacks"]
+}

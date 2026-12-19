@@ -1,0 +1,9 @@
+{
+  "title": ["5 CLEVER", "HOME TRICKS"],
+  "hook": {"who": ["mia"], "say": "Don't cut that lemon!"},
+  "hacks": ["no-cut-lemon", "candle-freezer", "rubber-band-screw", "ice-ladle", "mango-glass"],
+  "outro": {"ask": {"who": ["leo"], "say": "Which one will you try first?", "caption": ["Which one will", "you try first?"]}, "follow": {"who": ["mia"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["lemon", "candleJar", "screw", "ladle", "mango"], "wall": "#FBE9CF", "tiles": "#A9DBDF", "cabinets": "#3F7F8C", "leo_top": "#2E9E6B", "leo_hat": "#7A58C9", "mia_top": "#D9487D", "mia_apron": "#FFF6E0"},
+  "style": {"music_mood": "pluck", "progression": "pop", "bpm": 104, "music_transpose": -1, "seed": 20, "band_from_bar": 1, "melody_from_bar": 2}
+}

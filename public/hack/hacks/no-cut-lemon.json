@@ -1,0 +1,14 @@
+{
+  "name": ["JUICE WITH", "NO KNIFE"],
+  "color": "#E0A800",
+  "order": "go_first",
+  "setup": 2.5,
+  "lead": 3.0,
+  "act": 2.2,
+  "tip": {"who": ["leo"], "say": "Just poke the tip with a chopstick.", "caption": ["Poke the tip", "with a chopstick"]},
+  "go": {"who": ["mia"], "say": "Now squeeze it!", "caption": ["SQUEEZE IT!"]},
+  "win": {"who": ["leo", "mia"], "say": "No seeds!", "caption": ["No seeds!"]},
+  "why": {"who": ["mia"], "say": "Juice runs out, and the seeds stay in.", "caption": ["Juice runs out,", "seeds stay in"]},
+  "sfx": [{"sound": "plop", "at": ["tip", 1.5], "f": [520], "vol": 0.2}, {"sound": "squeak", "at": ["tip", 1.7], "f": [620], "vol": 0.06, "d": 0.3}, {"sound": "hiss", "at": ["act0", 0.35], "f": [2300], "vol": 0.07, "d": 1.7}, {"sound": "plop", "at": ["act0", 0.5], "f": [420, 500, 460, 560], "vol": 0.1, "count": 7, "every": 0.23}],
+  "sources": ["https://www.buzzfeed.com/farrahpenn/tiktok-viral-lemon-squeezing-hack-tried-it?origin=web-hf", "https://purewow.com/food/tiktok-food-hacks"]
+}

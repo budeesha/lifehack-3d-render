@@ -1,0 +1,14 @@
+{
+  "name": ["WORN-OUT", "SCREW"],
+  "color": "#2F7FE0",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.8,
+  "act": 2.2,
+  "tip": {"who": ["leo"], "say": "Worn-out screw? Lay a rubber band over the head.", "caption": ["Lay a rubber band", "over the head"]},
+  "go": {"who": ["mia"], "say": "Now press and turn!", "caption": ["PRESS AND TURN!"]},
+  "win": {"who": ["leo", "mia"], "say": "It's out!", "caption": ["It's out!"]},
+  "why": {"who": ["leo"], "say": "The rubber fills the gaps and helps it grip.", "caption": ["Rubber fills the gaps", "and helps it grip"]},
+  "sfx": [{"sound": "squeak", "at": ["start", 0.5], "f": [900, 820, 960], "vol": 0.06, "d": 0.16, "count": 4, "every": 0.24}, {"sound": "plop", "at": ["tip", 1.7], "f": [480], "vol": 0.22}, {"sound": "squeak", "at": ["act0", 0.1], "f": [340, 380], "vol": 0.05, "d": 0.3, "count": 5, "every": 0.4}, {"sound": "knock", "at": ["open", 0.72], "f": [1300], "vol": 0.24}],
+  "sources": ["https://www.albanycountyfasteners.com/blog/removing-stripped-screws/"]
+}

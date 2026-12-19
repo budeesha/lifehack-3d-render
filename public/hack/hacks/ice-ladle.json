@@ -1,0 +1,14 @@
+{
+  "name": ["LIFT OFF", "THE GREASE"],
+  "color": "#E0622A",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.7,
+  "act": 2.5,
+  "tip": {"who": ["mia"], "say": "Greasy soup? Fill a metal ladle with ice.", "caption": ["Fill a metal ladle", "with ice"]},
+  "go": {"who": ["leo"], "say": "Glide it over the top!", "caption": ["GLIDE IT OVER!"]},
+  "win": {"who": ["leo", "mia"], "say": "So much better!", "caption": ["So much better!"]},
+  "why": {"who": ["mia"], "say": "Cold grease turns solid and sticks to the ladle.", "caption": ["Cold grease sticks", "to the ladle"]},
+  "sfx": [{"sound": "knock", "at": ["tip", 1.25], "f": [1900, 2100, 2000, 2250], "vol": 0.13, "count": 4, "every": 0.16}, {"sound": "hiss", "at": ["act0", 0.1], "f": [700], "vol": 0.06, "d": 2.1}, {"sound": "plop", "at": ["act0", 0.2], "f": [300, 340, 320], "vol": 0.1, "count": 5, "every": 0.42}, {"sound": "plop", "at": ["open", 0.1], "f": [260], "vol": 0.18}],
+  "sources": ["https://www.thriftyfun.com/Ice-and-Ladle-Fat-Skimmer.html"]
+}
