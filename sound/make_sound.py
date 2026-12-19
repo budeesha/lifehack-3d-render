@@ -28,9 +28,9 @@ L = {k: max(len(a) for a in c.values()) / SR for k, c in clips.items()}
 T = {'hook': 0.25}
 T['put'] = max(INTRO + 0.45, T['hook'] + L['hook'] + 0.25)
 T['shake'] = max(T['put'] + L['put'] + 0.2, T['put'] + 1.9)
-T['shakeStart'] = max(T['shake'] + 0.55 * L['shake'], T['put'] + 2.7)
-T['shakeEnd'] = max(T['shakeStart'] + 2.2, T['shake'] + L['shake'] + 0.9)
-T['open'] = T['shakeEnd'] + 0.1
+T['rattleStart'] = max(T['shake'] + 0.55 * L['shake'], T['put'] + 2.7)
+T['rattleEnd'] = max(T['rattleStart'] + 2.2, T['shake'] + L['shake'] + 0.9)
+T['open'] = T['rattleEnd'] + 0.1
 T['peeled'] = T['open'] + 0.35
 T['why'] = max(T['peeled'] + L['peeled'] + 0.45, T['open'] + 1.7)
 DUR = np.ceil((T['why'] + L['why'] + 1.1) * FPS) / FPS
@@ -67,9 +67,9 @@ u = secs(0.6); f = 95 + 60 * np.sin(np.pi * u / 0.6) + 10 * np.sin(2 * np.pi * 9
 add(1.5, band(np.exp(-ph * 14) - 0.07, 500, 2400) * np.sin(np.pi * u / 0.6) ** 0.7, 0.10)
 for i, f in enumerate((1046.5, 1318.5, 1568.0)): add(2.25 + i * 0.09, bell(f), 0.055)
 for k in range(8): add(T['put'] + 0.55 + k * 0.16, plop(420 + 45 * (k * 3 % 5)), 0.17)       # cloves drop in
-add(T['shakeStart'] - 0.05, knock(760), 0.28); add(T['shakeStart'] - 0.02, bell(1240)[:SR // 4], 0.03)   # bowls meet
-t = T['shakeStart'] + 0.12
-while t < T['shakeEnd'] - 0.12: add(t, knock(rng.uniform(620, 1250)), rng.uniform(0.07, 0.19)); t += rng.uniform(0.022, 0.06)
+add(T['rattleStart'] - 0.05, knock(760), 0.28); add(T['rattleStart'] - 0.02, bell(1240)[:SR // 4], 0.03)   # bowls meet
+t = T['rattleStart'] + 0.12
+while t < T['rattleEnd'] - 0.12: add(t, knock(rng.uniform(620, 1250)), rng.uniform(0.07, 0.19)); t += rng.uniform(0.022, 0.06)
 add(T['open'] + 0.05, plop(760), 0.30)                                                          # bowls open
 for k, m in enumerate((72, 74, 76, 79, 81, 84, 86, 88)): add(T['open'] + 0.85 + k * 0.07, tone(440 * 2 ** ((m - 69) / 12), 0.5, 9, ((1, 1), (4, 0.25))), 0.085)   # cloves line up
 for i, f in enumerate((1568.0, 2093.0)): add(T['open'] + 1.45 + i * 0.1, bell(f), 0.06)

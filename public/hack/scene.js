@@ -33,7 +33,7 @@
   function talking(s, line) { return ease(s, C[line] - 0.1, C[line] + 0.2) * (1 - ease(s, C[line + 'End'] - 0.1, C[line + 'End'] + 0.2)); }
   /** Real seconds to action time, so each action waits for its words. */
   function actionTime(s) {
-    var k = [[H.INTRO, 0.9], [C.put + 0.2, 1.7], [C.put + 1.8, 3.3], [C.shakeStart, 4.2], [C.shakeStart + 0.3, 4.5], [C.shakeEnd - 0.4, 6.5], [C.shakeEnd, 6.9], [C.open, 7]], i;
+    var k = [[H.INTRO, 0.9], [C.put + 0.2, 1.7], [C.put + 1.8, 3.3], [C.rattleStart, 4.2], [C.rattleStart + 0.3, 4.5], [C.rattleEnd - 0.4, 6.5], [C.rattleEnd, 6.9], [C.open, 7]], i;
     for (i = 1; i < k.length; i++) if (s < k[i][0]) return k[i - 1][1] + (s - k[i - 1][0]) / (k[i][0] - k[i - 1][0]) * (k[i][1] - k[i - 1][1]);
     return 7 + s - C.open;
   }

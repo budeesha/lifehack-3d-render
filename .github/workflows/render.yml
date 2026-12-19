@@ -20,7 +20,7 @@ jobs:
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: bash sound/setup.sh
       - run: python3 sound/make_sound.py "episodes/$EPISODE.json"
-      - run: ffmpeg -hide_banner -nostats -i build/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|Duration" | sed 's/^/LOUDNESS /'
+      - run: ffmpeg -hide_banner -nostats -i build/mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I:|Peak:" | sed 's/^/LOUDNESS /'
       - if: inputs.sound_only
         run: pip install -q --break-system-packages faster-whisper && python3 sound/check.py "episodes/$EPISODE.json"
       - uses: actions/upload-artifact@v4
