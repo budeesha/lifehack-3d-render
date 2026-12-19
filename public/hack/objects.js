@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var K = window.HACK.kit, mat = K.mat, mesh = K.mesh;
+  var K = window.HACK.kit, mat = K.mat, mesh = K.mesh, clear = K.clear, O;
   function group(parts) { var g = new THREE.Group(); parts.forEach(function (p) { g.add(p); }); return g; }
 
   function cloveGeo(r) {
@@ -13,7 +13,7 @@
     return g;
   }
 
-  window.HACK.objects = {
+  O = window.HACK.objects = {
     bowl: function (o) {
       o = o || {};
       var m = mat(o.color || 0x3E9BD6, 'gloss').clone(); m.side = THREE.DoubleSide;
@@ -70,6 +70,51 @@
     },
     sponge: function () {
       return group([mesh(K.roundBox(0.42, 0.11, 0.26, 0.035), mat(0xFFD046), 0, 0.055, 0), mesh(K.roundBox(0.42, 0.045, 0.26, 0.02), mat(0x4FA63A), 0, 0.13, 0)]);
+    },
+    /** Wide shallow plate. o.color, o.r (radius). */
+    plate: function (o) {
+      o = o || {}; var r = o.r || 0.36;
+      return group([
+        mesh(K.lathe([[0, 0.005], [r * 0.55, 0.005], [r * 0.62, 0.03], [r * 0.9, 0.05], [r, 0.075], [r * 0.96, 0.08], [r * 0.86, 0.06], [r * 0.6, 0.045], [0, 0.045]], 48), mat(o.color || 0xFFF6E8, 'gloss')),
+        (function () { var t = mesh(new THREE.TorusGeometry(r * 0.985, 0.014, 8, 48), mat(o.rim || 0x3E9BD6, 'gloss'), 0, 0.078, 0); t.rotation.x = Math.PI / 2; return t; })()
+      ]);
+    },
+    /** Big toy strawberry standing tip down. o.hulled: no leaves, a hole on top. */
+    strawberry: function (o) {
+      o = o || {};
+      var prof = [[0, 0], [0.05, 0.02], [0.11, 0.09], [0.155, 0.19], [0.17, 0.27], [0.15, 0.33], [0.09, 0.365], [0, 0.37]];
+      var g = group([mesh(K.lathe(prof, 32), mat(0xE8323C, 'gloss'))]), i;
+      var seeds = K.many(new THREE.SphereGeometry(0.012, 8, 6), mat(0xFFD95A, 'gloss'), 34);
+      for (i = 0; i < 34; i++) {
+        var h = 0.04 + (i / 34) * 0.28, a = i * 2.4, j = 1;
+        while (prof[j][1] < h) j++;
+        var rr = prof[j - 1][0] + (prof[j][0] - prof[j - 1][0]) * (h - prof[j - 1][1]) / (prof[j][1] - prof[j - 1][1]);
+        seeds.set(i, Math.cos(a) * (rr + 0.003), h, Math.sin(a) * (rr + 0.003), 1);
+      }
+      g.add(seeds);
+      if (o.hulled) g.add(mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.012, 20), mat(0xF7C8C0), 0, 0.366, 0));
+      else g.add(O.leafCap());
+      return g;
+    },
+    /** Green leaf crown of a strawberry, with its pale core sticking out below. Rests on y = 0.35. */
+    leafCap: function () {
+      var g = group([mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.025, 10), mat(0x4E8F22), 0, 0.38, 0)]), i;
+      for (i = 0; i < 6; i++) {
+        var leaf = mesh(new THREE.SphereGeometry(0.07, 12, 8), mat(i % 2 ? 0x5FA012 : 0x6FB81E)), a = i / 6 * Math.PI * 2;
+        leaf.scale.set(1, 0.28, 0.5); leaf.position.set(Math.cos(a) * 0.065, 0.37, Math.sin(a) * 0.065); leaf.rotation.y = -a; leaf.rotation.z = 0.25; g.add(leaf);
+      }
+      var core = mesh(K.lathe([[0, 0.25], [0.03, 0.27], [0.042, 0.32], [0.042, 0.37], [0, 0.375]], 16), mat(0xF7CFC6)); core.name = 'core'; g.add(core);
+      return g;
+    },
+    /** Empty plastic water bottle with its cap off, standing up. */
+    waterBottle: function () {
+      return group([
+        mesh(K.lathe([[0, 0], [0.1, 0], [0.115, 0.03], [0.115, 0.3], [0.105, 0.36], [0.055, 0.45], [0.045, 0.5], [0.045, 0.53]], 36), clear(0xCFEFFF, 0.32)),
+        (function () { var t = mesh(new THREE.TorusGeometry(0.117, 0.012, 8, 36), clear(0x9FD8F0, 0.6), 0, 0.16, 0); t.rotation.x = Math.PI / 2; return t; })(),
+        (function () { var t = mesh(new THREE.TorusGeometry(0.117, 0.012, 8, 36), clear(0x9FD8F0, 0.6), 0, 0.22, 0); t.rotation.x = Math.PI / 2; return t; })(),
+        (function () { var t = mesh(new THREE.TorusGeometry(0.05, 0.012, 8, 24), mat(0xFFFFFF, 'gloss'), 0, 0.5, 0); t.rotation.x = Math.PI / 2; return t; })(),
+        mesh(new THREE.CylinderGeometry(0.117, 0.113, 0.06, 36), mat(0x3EA8E0, 'gloss'), 0, 0.07, 0)
+      ]);
     },
     hairDryer: function () {
       var body = mesh(K.lathe([[0, -0.2], [0.12, -0.19], [0.155, -0.08], [0.14, 0.06], [0.095, 0.16], [0.095, 0.3]], 32), mat(0xE8627C, 'gloss'), 0, 0.46, 0); body.rotation.z = -Math.PI / 2;
