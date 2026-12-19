@@ -3,22 +3,45 @@ on:
   workflow_dispatch:
     inputs:
       size: { description: Video size, default: 720x1280 }
+      episode: { description: File name in episodes/, default: garlic }
+      sound_only: { description: Make only the sound, type: boolean, default: false }
 permissions:
   contents: read
 jobs:
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EPISODE: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/lifehack-sound, key: lifehack-sound-1 }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: bash sound/setup.sh
+      - run: python3 sound/make_sound.py "episodes/$EPISODE.json"
+      - run: ffmpeg -hide_banner -nostats -i build/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|Duration" | sed 's/^/LOUDNESS /'
+      - if: inputs.sound_only
+        run: pip install -q --break-system-packages faster-whisper && python3 sound/check.py "episodes/$EPISODE.json"
+      - uses: actions/upload-artifact@v4
+        with: { name: sound, path: "build/mix.wav\npublic/hack/timing.js", retention-days: 3 }
   frames:
+    needs: sound
+    if: ${{ !inputs.sound_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: true
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: sound }
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: nproc && node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/6 --out part${{ matrix.part }}.mp4
+      - run: node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/10 --out part${{ matrix.part }}.mp4
         env:
           SIZE: ${{ inputs.size }}
       - uses: actions/upload-artifact@v4
@@ -30,6 +53,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { merge-multiple: true }
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: for i in 1 2 3 4 5 6; do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4 && ls -la video.mp4
+      - run: for i in $(seq 10); do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart video.mp4 && ls -la video.mp4
       - uses: actions/upload-artifact@v4
         with: { name: video, path: video.mp4, retention-days: 3 }
