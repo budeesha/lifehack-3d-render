@@ -2,7 +2,7 @@
   "voices": { "leo": { "voice": "am_puck", "speed": 1.0, "pitch": 1.07 }, "mia": { "voice": "af_heart", "speed": 1.0, "pitch": 1.05 } },
   "lines": {
     "hook": { "who": ["leo"], "say": "Here's the easy way to peel garlic!" },
-    "put": { "who": ["leo"], "say": "Put the cloves between two bowls." },
+    "put": { "who": ["leo"], "say": "First, put the cloves between two bowls." },
     "shake": { "who": ["mia"], "say": "Now shake it, hard!" },
     "peeled": { "who": ["leo", "mia"], "say": "Peeled!" },
     "why": { "who": ["mia"], "say": "Shaking rubs the skins right off." }
