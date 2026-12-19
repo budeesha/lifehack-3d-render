@@ -5,7 +5,7 @@
   "setup": 2.5,
   "lead": 3.0,
   "act": 2.2,
-  "tip": {"who": ["leo"], "say": "Don't cut the lemon! Poke one end with a chopstick.", "caption": ["Poke one end", "with a chopstick"]},
+  "tip": {"who": ["leo"], "say": "Just poke the tip with a chopstick.", "caption": ["Poke the tip", "with a chopstick"]},
   "go": {"who": ["mia"], "say": "Now squeeze it!", "caption": ["SQUEEZE IT!"]},
   "win": {"who": ["leo", "mia"], "say": "No seeds!", "caption": ["No seeds!"]},
   "why": {"who": ["mia"], "say": "Juice runs out, and the seeds stay in.", "caption": ["Juice runs out,", "seeds stay in"]},
