@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       size: { description: Video size, default: 720x1280 }
-      episode: { description: File name in episodes/, default: garlic }
+      episode: { description: File name in episodes/, default: kitchen-1 }
       sound_only: { description: Make only the sound, type: boolean, default: false }
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: sound }
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/10 --out part${{ matrix.part }}.mp4
+      - run: node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/18 --out part${{ matrix.part }}.mp4
         env:
           SIZE: ${{ inputs.size }}
       - uses: actions/upload-artifact@v4
@@ -53,6 +53,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { merge-multiple: true }
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: for i in $(seq 10); do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart video.mp4 && ls -la video.mp4
+      - run: for i in $(seq 18); do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart video.mp4 && ls -la video.mp4
       - uses: actions/upload-artifact@v4
         with: { name: video, path: video.mp4, retention-days: 3 }

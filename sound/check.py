@@ -5,7 +5,8 @@ from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 ep = json.load(open(sys.argv[1], encoding='utf8')); m = WhisperModel('base.en', compute_type='int8')
 norm = lambda s: re.findall(r"[a-z']+", s.lower())
-want = [w for l in ep['lines'].values() for w in norm(l['say'])]
+lines = [ep['hook'], *(h[k] for h in ep['hacks'] for k in ('tip', 'go', 'win', 'why')), *ep['outro'].values()]
+want = [w for l in lines for w in norm(l['say'])]
 for f in ('build/voice.wav', 'build/mix.wav'):
     a, sr = sf.read(f, dtype='float32', always_2d=True); a = resample_poly(a.mean(1), 16000, sr).astype('float32')
     text = ' '.join(s.text.strip() for s in m.transcribe(a)[0]); got = norm(text)

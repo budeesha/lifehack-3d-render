@@ -1,4 +1,4 @@
-"""Make a whole soundtrack: python3 sound/make_sound.py episodes/garlic.json
+"""Make a whole soundtrack: python3 sound/make_sound.py episodes/kitchen-1.json
 Writes build/mix.wav and public/hack/timing.js. The 3D scene follows the times in timing.js."""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -21,19 +21,32 @@ def speak(who, text):
     loud = np.where(np.abs(a) > 0.02 * np.abs(a).max())[0]
     a = a[max(0, loud[0] - 900): loud[-1] + 3000]
     return a / np.sqrt(np.mean(a[np.abs(a) > 0.05 * np.abs(a).max()] ** 2)) * 0.16
-clips = {k: {w: speak(w, l['say']) for w in l['who']} for k, l in EP['lines'].items()}
+LINES = {'hook': EP['hook'], 'ask': EP['outro']['ask'], 'follow': EP['outro']['follow']}
+for i, h in enumerate(EP['hacks']):
+    for k in ('tip', 'go', 'win', 'why'): LINES[f'{k}{i}'] = h[k]
+clips = {k: {w: speak(w, l['say']) for w in l['who']} for k, l in LINES.items()}
 L = {k: max(len(a) for a in c.values()) / SR for k, c in clips.items()}
 
 # ---------- timeline: every action waits for the words ----------
-T = {'hook': 0.25}
-T['put'] = max(INTRO + 0.45, T['hook'] + L['hook'] + 0.25)
-T['shake'] = max(T['put'] + L['put'] + 0.2, T['put'] + 1.9)
-T['rattleStart'] = max(T['shake'] + 0.55 * L['shake'], T['put'] + 2.7)
-T['rattleEnd'] = max(T['rattleStart'] + 2.2, T['shake'] + L['shake'] + 0.9)
-T['open'] = T['rattleEnd'] + 0.1
-T['peeled'] = T['open'] + 0.35
-T['why'] = max(T['peeled'] + L['peeled'] + 0.45, T['open'] + 1.7)
-DUR = np.ceil((T['why'] + L['why'] + 1.1) * FPS) / FPS
+T, hacks, at = {'hook': 0.25}, [], INTRO
+for i, h in enumerate(EP['hacks']):
+    c = {'start': at}; n = {k: L[f'{k}{i}'] for k in ('tip', 'go', 'win', 'why')}
+    c['tip'] = max(at + 0.45, T['hook'] + L['hook'] + 0.25) if i == 0 else at + 0.4
+    if h['order'] == 'go_first':     # somebody says it, then it happens
+        c['go'] = max(c['tip'] + n['tip'] + 0.15, c['tip'] + h['setup'])
+        c['act0'] = max(c['go'] + 0.55 * n['go'], c['tip'] + h['lead'])
+    else:                            # it happens, then somebody reacts
+        c['act0'] = max(c['tip'] + h['lead'], c['tip'] + 0.7 * n['tip'])
+        c['go'] = max(c['tip'] + n['tip'] + 0.15, c['act0'] + 0.4)
+    c['act1'] = max(c['act0'] + h['act'], c['go'] + n['go'] + 0.25)
+    c['open'] = c['act1'] + 0.1; c['win'] = c['open'] + 0.3
+    c['why'] = max(c['win'] + n['win'] + 0.25, c['open'] + 1.35)
+    at = c['end'] = c['why'] + n['why'] + 0.5
+    for k in n: c[k + 'End'] = c[k] + n[k]; T[f'{k}{i}'] = c[k]
+    hacks.append({'id': h['id'], **c})
+OUT = {'start': at, 'ask': at + 0.4}; OUT['follow'] = OUT['ask'] + L['ask'] + 0.25
+T['ask'], T['follow'] = OUT['ask'], OUT['follow']
+DUR = np.ceil((T['follow'] + L['follow'] + 1.3) * FPS) / FPS
 N = round(DUR * SR); time = np.arange(N) / SR
 
 voice, per = np.zeros(N), {w: np.zeros(N) for w in EP['voices']}
@@ -66,14 +79,40 @@ add(0, (band(noise, 180, 700) * (1 - swell * 0.4) + band(noise, 600, 2600) * swe
 u = secs(0.6); f = 95 + 60 * np.sin(np.pi * u / 0.6) + 10 * np.sin(2 * np.pi * 9 * u); ph = np.cumsum(f) / SR % 1
 add(1.5, band(np.exp(-ph * 14) - 0.07, 500, 2400) * np.sin(np.pi * u / 0.6) ** 0.7, 0.10)
 for i, f in enumerate((1046.5, 1318.5, 1568.0)): add(2.25 + i * 0.09, bell(f), 0.055)
-for k in range(8): add(T['put'] + 0.55 + k * 0.16, plop(420 + 45 * (k * 3 % 5)), 0.17)       # cloves drop in
-add(T['rattleStart'] - 0.05, knock(760), 0.28); add(T['rattleStart'] - 0.02, bell(1240)[:SR // 4], 0.03)   # bowls meet
-t = T['rattleStart'] + 0.12
-while t < T['rattleEnd'] - 0.12: add(t, knock(rng.uniform(620, 1250)), rng.uniform(0.07, 0.19)); t += rng.uniform(0.022, 0.06)
-add(T['open'] + 0.05, plop(760), 0.30)                                                          # bowls open
-for k, m in enumerate((72, 74, 76, 79, 81, 84, 86, 88)): add(T['open'] + 0.85 + k * 0.07, tone(440 * 2 ** ((m - 69) / 12), 0.5, 9, ((1, 1), (4, 0.25))), 0.085)   # cloves line up
-for i, f in enumerate((1568.0, 2093.0)): add(T['open'] + 1.45 + i * 0.1, bell(f), 0.06)
-add(T['why'] - 0.1, plop(900), 0.10)
+def note(m, d=0.5): return tone(440 * 2 ** ((m - 69) / 12), d, 9, ((1, 1), (4, 0.25)))
+def hiss(d, lo, hi): u = secs(d); return band(rng.standard_normal(len(u)), lo, hi) * np.sin(np.pi * u / d)
+def squeak(f, d): u = secs(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + 0.25 * u / d + 0.02 * np.sin(2 * np.pi * 31 * u))) / SR) * np.sin(np.pi * u / d)
+def garlic(c):
+    for k in range(8): add(c['tip'] + 0.55 + k * 0.16, plop(420 + 45 * (k * 3 % 5)), 0.17)
+    add(c['act0'] - 0.05, knock(760), 0.28)
+    t = c['act0'] + 0.12
+    while t < c['act1'] - 0.12: add(t, knock(rng.uniform(620, 1250)), rng.uniform(0.07, 0.19)); t += rng.uniform(0.022, 0.06)
+    for k, m in enumerate((72, 74, 76, 79, 81, 84, 86, 88)): add(c['open'] + 0.85 + k * 0.07, note(m), 0.085)
+def spoon(c):
+    t = c['start'] + 0.1
+    while t < c['open']:       # bubbling, loudest just before the spoon lands
+        x = np.interp(t, [c['start'], c['act0'], c['act1']], [0.35, 1, 0.12]); add(t, plop(rng.uniform(190, 480)), 0.13 * x); t += rng.uniform(0.03, 0.09) / (0.35 + x)
+    add(c['act0'] - 0.9, hiss(0.9, 2500, 8000), 0.05); add(c['act0'], knock(540), 0.34); add(c['act0'] + 0.09, knock(610), 0.15)
+    add(c['act0'] + 0.1, hiss(1.4, 3000, 9000), 0.05)
+def jar(c):
+    add(c['tip'] + 1.2, hiss(0.4, 500, 2500), 0.08); add(c['tip'] + 1.62, squeak(260, 0.12), 0.16); add(c['tip'] + 1.7, plop(300), 0.28)
+    for k in range(4): add(c['act0'] + 0.05 + k * (c['act1'] - c['act0'] - 0.2) / 4, squeak(330 + 60 * k, 0.22), 0.07)
+def cookies(c):
+    add(c['tip'] + 0.9, hiss(0.5, 400, 2000), 0.07); add(c['tip'] + 1.55, plop(260), 0.22)
+    add(c['act0'] + 0.32, knock(880), 0.30); add(c['act0'] + 0.36, bell(1760)[:SR // 3], 0.03)
+    for k in range(3): add(c['act0'] + 0.55 + k * (c['act1'] - c['act0'] - 0.55) / 3, note(79 + 2 * k), 0.10)
+def grapes(c):
+    for k in range(3): add(c['tip'] + 0.62 + k * 0.17, knock(1900 + 150 * k), 0.13); add(c['tip'] + 0.64 + k * 0.17, plop(520), 0.14)
+    for k in range(6): add(c['act0'] + 0.3 + k * 0.14, plop(380 + 50 * (k * 2 % 5)), 0.17)
+    add(c['win'] + 0.12, bell(2350), 0.10); add(c['win'] + 0.14, bell(2960), 0.06)
+for i, c in enumerate(hacks):
+    if i: add(c['start'] - 0.42, hiss(0.8, 400, 3000), 0.14)
+    {'garlic': garlic, 'spoon': spoon, 'jar': jar, 'cookies': cookies, 'grapes': grapes}[c['id']](c)
+    add(c['open'] + 0.05, plop(760), 0.28)
+    for k, f in enumerate((1568.0, 2093.0)): add(c['win'] + 0.5 + k * 0.1, bell(f), 0.05)
+    add(c['why'] - 0.1, plop(900), 0.10)
+add(OUT['start'] - 0.42, hiss(0.8, 400, 3000), 0.14); add(OUT['follow'], plop(900), 0.14)
+for k, m in enumerate((72, 76, 79, 84)): add(OUT['follow'] + L['follow'] + 0.1 + k * 0.09, note(m, 0.9), 0.10)
 
 # ---------- music and final mix ----------
 json.dump({'dur': DUR}, open(os.path.join(WD, 'plan_total.json'), 'w')); json.dump(EP, open(os.path.join(WD, 'content.json'), 'w'))
@@ -87,10 +126,13 @@ sf.write(os.path.join(WD, 'raw.wav'), mix / max(1, np.abs(mix).max() * 1.02), SR
 sf.write(os.path.join(WD, 'voice.wav'), voice / np.abs(voice).max() * 0.9, SR)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(WD, 'raw.wav'), '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{DUR}', '-ar', str(SR * 160 // 147), os.path.join(WD, 'mix.wav')], check=True)
 
-cues = {k: round(float(v), 3) for k, v in T.items()}; cues.update({k + 'End': round(T[k] + L[k], 3) for k in L})
-out = {'dur': round(float(DUR), 4), 'cues': cues, 'mouth': {w: mouth(a) for w, a in per.items()}}
+r3 = lambda d: {k: (round(float(v), 3) if not isinstance(v, str) else v) for k, v in d.items()}
+out = {'dur': round(float(DUR), 4), 'title': EP['title'], 'outroStart': round(float(OUT['start']), 3),
+       'hacks': [{**r3(c), 'name': h['name'], 'color': h['color']} for c, h in zip(hacks, EP['hacks'])],
+       'lines': {k: {'who': l['who'], 'at': round(float(T[k]), 3), 'end': round(float(T[k] + L[k]), 3), 'caption': l.get('caption')} for k, l in LINES.items()},
+       'mouth': {w: mouth(a) for w, a in per.items()}}
 open(os.path.join(ROOT, 'public', 'hack', 'timing.js'), 'w').write('// Made by sound/make_sound.py. Do not edit.\nwindow.HACK_SOUND = ' + json.dumps(out) + ';\n')
 def db(a): return round(20 * np.log10(np.sqrt(np.mean(a ** 2)) + 1e-9), 1)
 on = talking > 0.2
-print('TIMES', json.dumps(cues), 'dur', round(float(DUR), 3))
+print('TIMES', [(c['id'], round(float(c['start']), 1)) for c in hacks], 'outro', round(float(OUT['start']), 1), 'dur', round(float(DUR), 3))
 print('LEVELS while talking: voice', db(voice[on]), 'music', db((music.mean(1) * 0.36 * duck)[on]), 'effects', db(fx[on]), '| not talking: music', db((music.mean(1) * 0.36 * duck)[~on]), 'effects', db(fx[~on]))
