@@ -9,6 +9,14 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ASSETS = os.environ.get('ASSETS', os.path.expanduser('~/.cache/lifehack-sound'))
 WD = os.path.join(ROOT, 'build'); os.makedirs(WD, exist_ok=True)
 EP = json.load(open(sys.argv[1], encoding='utf8'))
+def load_hack(name):
+    h = json.load(open(os.path.join(ROOT, 'public', 'hack', 'hacks', name + '.json'), encoding='utf8')); h['id'] = name
+    assert os.path.exists(os.path.join(ROOT, 'public', 'hack', 'hacks', name + '.js')), f'{name}.js is missing'
+    assert h['order'] in ('go_first', 'act_first'), f'{name}: order must be go_first or act_first'
+    for k in ('tip', 'go', 'win', 'why'):
+        for line in h[k]['caption']: assert len(line) <= 24, f'{name}: caption line too long (24 letters at most): {line}'
+    return h
+EP['hacks'] = [load_hack(n) for n in EP['hacks']]
 SR, FPS, INTRO = 44100, 30, 2.7   # INTRO matches HACK.INTRO in island.js
 
 # ---------- voices ----------
@@ -82,32 +90,21 @@ for i, f in enumerate((1046.5, 1318.5, 1568.0)): add(2.25 + i * 0.09, bell(f), 0
 def note(m, d=0.5): return tone(440 * 2 ** ((m - 69) / 12), d, 9, ((1, 1), (4, 0.25)))
 def hiss(d, lo, hi): u = secs(d); return band(rng.standard_normal(len(u)), lo, hi) * np.sin(np.pi * u / d)
 def squeak(f, d): u = secs(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + 0.25 * u / d + 0.02 * np.sin(2 * np.pi * 31 * u))) / SR) * np.sin(np.pi * u / d)
-def garlic(c):
-    for k in range(8): add(c['tip'] + 0.55 + k * 0.16, plop(420 + 45 * (k * 3 % 5)), 0.17)
-    add(c['act0'] - 0.05, knock(760), 0.28)
-    t = c['act0'] + 0.12
-    while t < c['act1'] - 0.12: add(t, knock(rng.uniform(620, 1250)), rng.uniform(0.07, 0.19)); t += rng.uniform(0.022, 0.06)
-    for k, m in enumerate((72, 74, 76, 79, 81, 84, 86, 88)): add(c['open'] + 0.85 + k * 0.07, note(m), 0.085)
-def spoon(c):
-    t = c['start'] + 0.1
-    while t < c['open']:       # bubbling, loudest just before the spoon lands
-        x = np.interp(t, [c['start'], c['act0'], c['act1']], [0.35, 1, 0.12]); add(t, plop(rng.uniform(190, 480)), 0.13 * x); t += rng.uniform(0.03, 0.09) / (0.35 + x)
-    add(c['act0'] - 0.9, hiss(0.9, 2500, 8000), 0.05); add(c['act0'], knock(540), 0.34); add(c['act0'] + 0.09, knock(610), 0.15)
-    add(c['act0'] + 0.1, hiss(1.4, 3000, 9000), 0.05)
-def jar(c):
-    add(c['tip'] + 1.2, hiss(0.4, 500, 2500), 0.08); add(c['tip'] + 1.62, squeak(260, 0.12), 0.16); add(c['tip'] + 1.7, plop(300), 0.28)
-    for k in range(4): add(c['act0'] + 0.05 + k * (c['act1'] - c['act0'] - 0.2) / 4, squeak(330 + 60 * k, 0.22), 0.07)
-def cookies(c):
-    add(c['tip'] + 0.9, hiss(0.5, 400, 2000), 0.07); add(c['tip'] + 1.55, plop(260), 0.22)
-    add(c['act0'] + 0.32, knock(880), 0.30); add(c['act0'] + 0.36, bell(1760)[:SR // 3], 0.03)
-    for k in range(3): add(c['act0'] + 0.55 + k * (c['act1'] - c['act0'] - 0.55) / 3, note(79 + 2 * k), 0.10)
-def grapes(c):
-    for k in range(3): add(c['tip'] + 0.62 + k * 0.17, knock(1900 + 150 * k), 0.13); add(c['tip'] + 0.64 + k * 0.17, plop(520), 0.14)
-    for k in range(6): add(c['act0'] + 0.3 + k * 0.14, plop(380 + 50 * (k * 2 % 5)), 0.17)
-    add(c['win'] + 0.12, bell(2350), 0.10); add(c['win'] + 0.14, bell(2960), 0.06)
+SOUNDS = {'plop': lambda f, d: plop(f), 'knock': lambda f, d: knock(f), 'bell': lambda f, d: bell(f), 'note': lambda f, d: note(f, d or 0.5),
+          'hiss': lambda f, d: hiss(d or 0.5, f, min(f * 4, 12000)), 'squeak': lambda f, d: squeak(f, d or 0.2)}
+def play(fx_list, c):
+    """Each effect: sound, at [moment, seconds], vol, f (list, used in turn), and optionally count or until, every, d (length)."""
+    for e in fx_list:
+        t = c[e['at'][0]] + e['at'][1]; stop = c[e['until'][0]] + e['until'][1] if 'until' in e else None; k = 0
+        while k < 400 and (t < stop if stop is not None else k < e.get('count', 1)):
+            loose = stop is not None
+            add(t, SOUNDS[e['sound']](e['f'][k % len(e['f'])] * (rng.uniform(0.93, 1.07) if loose else 1), e.get('d')), e['vol'] * (rng.uniform(0.6, 1.3) if loose else 1))
+            t += max(0.02, e.get('every', 0.1)) * (rng.uniform(0.6, 1.4) if loose else 1); k += 1
 for i, c in enumerate(hacks):
     if i: add(c['start'] - 0.42, hiss(0.8, 400, 3000), 0.14)
-    {'garlic': garlic, 'spoon': spoon, 'jar': jar, 'cookies': cookies, 'grapes': grapes}[c['id']](c)
+    play(EP['hacks'][i].get('sfx', []), c)
+    b = EP['hacks'][i].get('beats', [])
+    for k in range(len(b)): add(c['act0'] + 0.55 + k * (c['act1'] - c['act0'] - 0.55) / len(b), note(79 + 2 * k), 0.10)
     add(c['open'] + 0.05, plop(760), 0.28)
     for k, f in enumerate((1568.0, 2093.0)): add(c['win'] + 0.5 + k * 0.1, bell(f), 0.05)
     add(c['why'] - 0.1, plop(900), 0.10)
@@ -127,8 +124,8 @@ sf.write(os.path.join(WD, 'voice.wav'), voice / np.abs(voice).max() * 0.9, SR)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(WD, 'raw.wav'), '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{DUR}', '-ar', str(SR * 160 // 147), os.path.join(WD, 'mix.wav')], check=True)
 
 r3 = lambda d: {k: (round(float(v), 3) if not isinstance(v, str) else v) for k, v in d.items()}
-out = {'dur': round(float(DUR), 4), 'title': EP['title'], 'outroStart': round(float(OUT['start']), 3),
-       'hacks': [{**r3(c), 'name': h['name'], 'color': h['color']} for c, h in zip(hacks, EP['hacks'])],
+out = {'dur': round(float(DUR), 4), 'title': EP['title'], 'look': EP.get('look', {}), 'outroStart': round(float(OUT['start']), 3),
+       'hacks': [{**r3(c), 'name': h['name'], 'color': h['color'], 'beats': h.get('beats', [])} for c, h in zip(hacks, EP['hacks'])],
        'lines': {k: {'who': l['who'], 'at': round(float(T[k]), 3), 'end': round(float(T[k] + L[k]), 3), 'caption': l.get('caption')} for k, l in LINES.items()},
        'mouth': {w: mouth(a) for w, a in per.items()}}
 open(os.path.join(ROOT, 'public', 'hack', 'timing.js'), 'w').write('// Made by sound/make_sound.py. Do not edit.\nwindow.HACK_SOUND = ' + json.dumps(out) + ';\n')

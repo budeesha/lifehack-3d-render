@@ -7,20 +7,21 @@
 
   H.rooms = {
     kitchen: function () {
-      var g = new THREE.Group(), i, j;
-      var wall = mesh(new THREE.PlaneGeometry(9, 7), mat(0xF3D9A4), 0, 3.2, -1.55); wall.castShadow = false; g.add(wall);
+      var g = new THREE.Group(), i, j, look = (window.HACK_SOUND && window.HACK_SOUND.look) || {};
+      function tint(name, usual) { return look[name] ? parseInt(look[name].slice(1), 16) : usual; }
+      var wall = mesh(new THREE.PlaneGeometry(9, 7), mat(tint('wall', 0xF3D9A4)), 0, 3.2, -1.55); wall.castShadow = false; g.add(wall);
       // Sandstone floor slabs, as on the game board
       var slab = K.roundBox(0.96, 0.1, 0.96, 0.03), stone = mat(0xE2AA5A).clone(); stone.map = K.tex.sandstone; stone.color.set(0xffffff);
       var floor = new THREE.InstancedMesh(slab, stone, 40), m4 = new THREE.Matrix4(), n = 0;
       for (i = -2; i <= 2; i++) for (j = 0; j < 6; j++) { m4.makeTranslation(i, -0.05, j - 1.2); floor.setMatrixAt(n++, m4); }
       floor.count = n; floor.receiveShadow = true; floor.frustumCulled = false; g.add(floor);
       // Tiled splashback
-      var tile = K.roundBox(0.29, 0.29, 0.05, 0.02), tiles = new THREE.InstancedMesh(tile, mat(0x8CCBD6, 'gloss'), 80); n = 0;
+      var tile = K.roundBox(0.29, 0.29, 0.05, 0.02), tiles = new THREE.InstancedMesh(tile, mat(tint('tiles', 0x8CCBD6), 'gloss'), 80); n = 0;
       for (i = -5; i <= 5; i++) for (j = 0; j < 4; j++) { m4.makeTranslation(i * 0.31, 1.08 + j * 0.31, -1.52); tiles.setMatrixAt(n++, m4); }
       tiles.count = n; tiles.receiveShadow = true; tiles.frustumCulled = false; g.add(tiles);
       // Back cabinets and worktop
       for (i = -2; i <= 2; i++) {
-        g.add(mesh(K.roundBox(0.74, 0.78, 0.6, 0.04), mat(0x3F7F8C), i * 0.76, 0.42, -1.22));
+        g.add(mesh(K.roundBox(0.74, 0.78, 0.6, 0.04), mat(tint('cabinets', 0x3F7F8C)), i * 0.76, 0.42, -1.22));
         g.add(mesh(new THREE.SphereGeometry(0.035, 14, 10), mat(0xE5A832, 'metal'), i * 0.76 + 0.24, 0.66, -0.9));
       }
       g.add(mesh(K.roundBox(4.2, 0.1, 0.72, 0.035), mat(0xC58A4E, 'wood'), 0, 0.87, -1.2));

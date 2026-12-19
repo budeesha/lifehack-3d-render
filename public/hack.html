@@ -13,13 +13,14 @@
 <script src="js/levels.js"></script>
 <script src="js/world.js"></script>
 <script src="js/vfx-post.js"></script>
+<script src="hack/timing.js"></script>
 <script src="hack/kit.js"></script>
 <script src="hack/objects.js"></script>
 <script src="hack/room.js"></script>
 <script src="hack/hosts.js"></script>
 <script src="hack/island.js"></script>
-<script src="hack/hacks.js"></script>
-<script src="hack/timing.js"></script>
+<script src="hack/outro.js"></script>
+<script>HACK_SOUND.hacks.forEach(function (h) { document.write('<script src="hack/hacks/' + h.id + '.js"><\/script>'); });</script>
 <script src="hack/scene.js"></script>
 </body>
 </html>

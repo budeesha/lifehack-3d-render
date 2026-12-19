@@ -1,0 +1,19 @@
+{
+  "name": ["COLD, NOT", "WATERY"],
+  "color": "#7A4FB5",
+  "order": "act_first",
+  "setup": 0,
+  "lead": 1.5,
+  "act": 2.4,
+  "tip": {"who": ["leo"], "say": "Skip the ice. Use frozen grapes instead!", "caption": ["Use frozen grapes", "instead of ice"]},
+  "go": {"who": ["mia"], "say": "Look, the ice is melting!", "caption": ["ICE MELTS..."]},
+  "win": {"who": ["leo", "mia"], "say": "Cheers!", "caption": ["Cheers!"]},
+  "why": {"who": ["leo"], "say": "Grapes keep it cold without adding water.", "caption": ["Cold drink,", "no extra water"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.62], "count": 3, "every": 0.17, "f": [1900, 2050, 2200], "vol": 0.13},
+    {"sound": "plop", "at": ["tip", 0.64], "count": 3, "every": 0.17, "f": [520], "vol": 0.14},
+    {"sound": "plop", "at": ["act0", 0.3], "count": 6, "every": 0.14, "f": [380, 480, 580, 430, 530, 630], "vol": 0.17},
+    {"sound": "bell", "at": ["win", 0.12], "f": [2350], "vol": 0.1}
+  ],
+  "sources": ["https://blog.thenibble.com/2021/07/12/use-frozen-grapes-for-ice-cubes/"]
+}

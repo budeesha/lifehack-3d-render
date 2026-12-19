@@ -1,0 +1,19 @@
+{
+  "name": ["KEEP COOKIES", "SOFT"],
+  "color": "#B8642E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 2.4,
+  "tip": {"who": ["mia"], "say": "Add a slice of bread to your cookie jar.", "caption": ["Add a slice of bread", "to the cookie jar"]},
+  "go": {"who": ["leo"], "say": "And close the lid tight.", "caption": ["CLOSE IT TIGHT"]},
+  "win": {"who": ["leo"], "say": "Still soft!", "caption": ["Still soft!"]},
+  "why": {"who": ["mia"], "say": "The cookies soak up moisture from the bread.", "caption": ["Cookies soak up", "the bread's moisture"]},
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.9], "d": 0.5, "f": [500], "vol": 0.07},
+    {"sound": "plop", "at": ["tip", 1.55], "f": [260], "vol": 0.22},
+    {"sound": "knock", "at": ["act0", 0.32], "f": [880], "vol": 0.3}
+  ],
+  "sources": ["https://www.americastestkitchen.com/how-tos/6335-cookie-storage"],
+  "beats": ["DAY 1", "DAY 2", "DAY 3"]
+}

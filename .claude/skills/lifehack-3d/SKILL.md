@@ -1,0 +1,129 @@
+---
+name: lifehack-3d
+description: Make a ~55-second vertical 3D life-hack video (Leo and Mia in a toy kitchen, 5 tested hacks, voices, music) and create new 3D objects and hack animations when the library doesn't have them. Use for "make a 3D life-hack video", "add a hack", "make a new object", or a scheduled run of this series. Rendering happens on GitHub Actions; this skill never posts anything.
+---
+
+# 3D life hacks
+
+You write small files. GitHub makes the voices, music and 3D pictures. **Never post, schedule or upload the video
+anywhere** unless the request that started this run says so.
+
+## What is in the repository
+| Path | What it is |
+|---|---|
+| `public/hack/hacks/<id>.json` + `<id>.js` | One hack: words, timing and sound effects, plus its 3D animation. **This is the library.** |
+| `public/hack/objects.js` | Shared objects (bowl, jar, pot, sponge, ice cube, hair dryer...). Add reusable ones here. |
+| `public/hack/kit.js` | Shapes, materials and animation helpers. Read it before writing any 3D code. |
+| `episodes/<name>.json` | One video: title, list of 5 hack ids, ending, colors, music |
+| `used-hacks.md` | What was used in which video |
+| `request.json` | What GitHub should make when you push |
+
+Only change those library files, `episodes/`, `used-hacks.md` and `request.json`. Don't change the workflow, the
+renderer, `kit.js`, `scene.js`, `hosts.js` or the sound scripts: a mistake there breaks every later video. If one of
+them has a fault, stop and report it.
+
+## Steps
+
+### 1. Choose 5 hacks
+Read `used-hacks.md` and list `public/hack/hacks/*.json`. Then pick 5:
+- **At most 2 new hacks per video.** The rest come from the library, least recently used first. Never use one marked
+  `"retired"`, unless fewer than 5 others exist. While the library is small, repeats are fine, but change the order.
+- Everything happens on a table in a kitchen, so choose hacks with things that fit on a table (about 0.3 to 1 m wide).
+
+A new hack must pass every line:
+1. **Trick:** an ordinary thing used in an unexpected way. Advice ("measure", "clean", "plan ahead") is not a hack.
+2. **Surprise:** a typical adult would say "wait, that works?".
+3. **Visible result:** a clear before and after that an animation can show.
+4. **Easy:** things most US homes have, and about 2 minutes of work.
+5. **Proof:** search the web and find a source that says someone tried it and it worked. Also search "<hack> doesn't
+   work" and drop it if a test failed. Put the URL in `sources`.
+6. **Safe:** no mixed cleaning chemicals, fire, electricity, medicine, or anything a child could be hurt copying.
+7. **Simple to build:** 1 to 3 objects made of rounded shapes, and one main movement.
+
+Never claim more than the source says. Say "helps" when it only helps. Write in your own words, US English.
+
+### 2. Write each new hack
+Choose an id like `frozen-grapes` (lowercase letters, numbers, hyphens). Copy the closest existing pair and change it.
+Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something dropped in, lid, days passing),
+`garlic-bowls` (shaking), `jar-rubber-band` (wrapping and twisting), `boil-over-spoon` (foam, many small balls).
+
+**`<id>.json`**
+- `name`: 2 lines, capitals, 12 letters or fewer each (shown on the number card). `color`: card color, hex.
+- `order`: `go_first` = somebody says "do it", then it happens. `act_first` = it happens, then somebody reacts.
+- `setup`: least seconds from the tip to the `go` line (go_first only, otherwise 0). `lead`: least seconds from the tip
+  to the action. `act`: least length of the action. Typical: 1.8, 2.4, 2.0.
+- `tip`, `go`, `win`, `why`: each has `who` (`leo`, `mia` or both for a short cheer), `say` (spoken) and `caption` (1 or 2
+  lines, 22 letters or fewer each). Keep `tip` to 10 words or fewer, `go` 5, `win` 1 to 3, `why` 10. Let both hosts talk.
+- `beats` (optional): labels shown during the action, such as `["DAY 1", "DAY 2"]` or `["10 SEC", "20 SEC"]`.
+- `sfx`: 2 to 6 effects. `sound`: `plop`, `knock`, `bell`, `note`, `hiss`, `squeak`. `at`: `[moment, seconds]`. `f`: list
+  of pitches used in turn (Hz; for `note` MIDI numbers 60-90). `vol`: 0.05 to 0.3. Repeat with `count` + `every`, or
+  `until` + `every`. `d`: length of a hiss, squeak or note. The pop on `open`, the bells on the win and the
+  scene-change whoosh are automatic.
+- `sources`: the URLs.
+
+**`<id>.js`** sets `H.hacks['<id>'] = function () {...}`, which builds everything once and returns
+`{ group, zoom, update: function (s, c) {...} }`.
+- `y = 0` is the table top, `x` is left/right, `+z` is toward the camera. The main object goes at x = 0, z = 0.
+- `s` is the time in the video. `c` has the moments: `start, tip, go, act0, act1, open, win, why, end`. `act0` to `act1`
+  is the action, `open` is when the result is revealed.
+- **Everything must follow from `s` alone.** No `Math.random()` (use `K.rng(seed)`), no clock, no adding up between
+  calls. Eighteen computers each draw a part, so anything else jumps.
+- `update` must work for any `s` in this hack, in any order, and set every visible position itself.
+- Helpers: `ease(s, from, to)` gives 0 to 1. `drop(s, landTime, y, height)` drops something in. `K.pop` pops in with a
+  bounce. `many(geometry, material, count).set(i, x, y, z, size)` for crowds. `clear(hex, opacity)` for glass and liquid.
+- Look: rounded, chunky toy shapes with `K.roundBox`, `K.lathe`, spheres and thick tubes, bright matte or `gloss`
+  colors. No thin flat shapes, sharp edges, lettering, logos, brands or outside files. Exaggerate sizes: a garlic
+  clove is 0.15 m.
+- Size: the main object 0.4 to 0.9 m wide and **at most 0.75 m tall**, or it hides faces. The hosts' faces are at about
+  x = ±0.6, y = 0.65 to 1.1, so flying things should pass at x = 0 or come from the side below y = 0.6.
+- Call `shadows(object, false)` while something is in the air and `true` once it lands. Otherwise its shadow blacks
+  out a face.
+- `zoom`: 0.5 (wide action) to 1.3 (small detail).
+- Show what went wrong before, the trick, then an obvious result. A tick and a cross, a color change, or a size change
+  reads best.
+- Under about 60 separate meshes and 60,000 triangles. Use `many` for more than 8 copies.
+
+Run `node --check` on each new file.
+
+### 3. Write the episode
+Copy `episodes/kitchen-1.json` to `episodes/<date>-<slot>.json` (for example `2027-01-05-am`). Change the title (2 short
+lines), the `hook` (8 words or fewer, and it must fit this video), the 5 hack ids (most surprising first, second best
+last) and the ending's question. Vary the rest from the last videos:
+- `look`: `wall`, `tiles`, `cabinets`, `leo_top`, `leo_hat`, `mia_top`, `mia_apron` (hex; light wall, clothes that stand
+  out from it), and `table`: 5 object names from `objects.js` for the closing shot, matching the hacks.
+- `style`: `music_mood` (`piano`, `lofi`, `pluck`, `bright`, `marimba`), `progression` (`pop`, `chill`, `jazzy`), `bpm`
+  84-112, `music_transpose` -3 to 3, `seed`.
+- Leave `voices` as they are. They belong to Leo and Mia.
+
+### 4. Test pictures (about 4 minutes)
+Work on a branch whose name starts with `claude/`. Set `request.json` to
+`{ "mode": "test", "episode": "<name>", "hacks": ["<new ids>"] }`, commit, push, then run
+```bash
+bash tools/wait.sh
+```
+It waits for the result of your last commit and downloads it to `results/`. If it reports that it is still waiting, run
+it again. On a failure, read `results/log.txt`.
+
+Open every `results/sheet-<id>.jpg` and check honestly, as a viewer who has the sound off:
+- Can you tell what each object is without the caption? Does the trick read clearly, and is the result obvious?
+- Is anything covering a face or mouth for more than a moment? Black shadows on a face?
+- Is anything floating, sunk into the table, poking through something, cut off at the edge, or overlapping a caption?
+- Do objects look as finished as the ones in the library hacks?
+
+`results/status.json` lists `missing_words`: words speech recognition didn't hear. If a word that matters is missing,
+reword that line.
+
+Fix and test again, **at most 3 rounds per new hack**. If it still isn't good, delete its files and use a library hack.
+A simple video that looks right beats an ambitious one that doesn't.
+
+### 5. Make the video (about 15 minutes)
+Add a line to `used-hacks.md`. Set `"mode": "video"` in `request.json`, commit, push, and run `bash tools/wait.sh` until
+it finishes. Look at `results/contact.jpg` from start to end with the same checks, and run `ffprobe` on
+`results/video.mp4` if it is installed: 1080x1920, with sound, 45 to 59 seconds. If a check fails, fix it and render
+once more, no more than that.
+
+When a video succeeds, GitHub adds its new hacks and objects to `main` by itself. Don't push to `main`.
+
+### 6. Report
+Give the title, the 5 hacks (mark the new ones), the source for each new one, how many test rounds each took, anything
+that looks imperfect, and the public video link that `tools/wait.sh` printed. Say plainly if something failed.

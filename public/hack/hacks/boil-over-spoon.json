@@ -1,0 +1,22 @@
+{
+  "retired": "Too well known. Kept as a code example.",
+  "name": ["STOP THE", "BOIL-OVER"],
+  "color": "#1FA6A0",
+  "order": "act_first",
+  "setup": 0,
+  "lead": 2.3,
+  "act": 2.0,
+  "tip": {"who": ["mia"], "say": "Pot boiling over? Lay a dry wooden spoon on top.", "caption": ["Lay a dry wooden", "spoon on top"]},
+  "go": {"who": ["leo"], "say": "Whoa, it's going down!", "caption": ["GOING DOWN!"]},
+  "win": {"who": ["mia"], "say": "Saved!", "caption": ["Saved!"]},
+  "why": {"who": ["mia"], "say": "Dry wood pops the bubbles. Then turn down the heat.", "caption": ["Dry wood pops bubbles.", "Then lower the heat"]},
+  "sfx": [
+    {"sound": "plop", "at": ["start", 0.1], "until": ["act0", -1], "every": 0.09, "f": [210, 440, 300, 260, 390], "vol": 0.07},
+    {"sound": "plop", "at": ["act0", -1], "until": ["act0", 0.6], "every": 0.05, "f": [210, 440, 300, 260, 390], "vol": 0.12},
+    {"sound": "plop", "at": ["act0", 0.6], "until": ["act1", 0], "every": 0.14, "f": [210, 440, 300], "vol": 0.04},
+    {"sound": "hiss", "at": ["act0", -0.9], "d": 0.9, "f": [2500], "vol": 0.05},
+    {"sound": "knock", "at": ["act0", 0], "count": 2, "every": 0.09, "f": [540, 610], "vol": 0.28},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 1.4, "f": [3000], "vol": 0.05}
+  ],
+  "sources": ["https://www.cqu.edu.au/news/1213779/can-a-wooden-spoon-really-stop-a-pot-from-boiling-over"]
+}

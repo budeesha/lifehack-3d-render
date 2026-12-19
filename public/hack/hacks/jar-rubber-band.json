@@ -1,0 +1,20 @@
+{
+  "retired": "Too well known. Kept as a code example.",
+  "name": ["OPEN A", "STUCK JAR"],
+  "color": "#E2603C",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 1.6,
+  "tip": {"who": ["leo"], "say": "Jar stuck? Wrap a rubber band around the lid.", "caption": ["Wrap a rubber band", "around the lid"]},
+  "go": {"who": ["mia"], "say": "Now twist!", "caption": ["TWIST!"]},
+  "win": {"who": ["leo", "mia"], "say": "Open!", "caption": ["Open!"]},
+  "why": {"who": ["leo"], "say": "The rubber gives your hand more grip.", "caption": ["Rubber gives you", "more grip"]},
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 1.2], "d": 0.4, "f": [600], "vol": 0.08},
+    {"sound": "squeak", "at": ["tip", 1.62], "d": 0.12, "f": [260], "vol": 0.16},
+    {"sound": "plop", "at": ["tip", 1.7], "f": [300], "vol": 0.28},
+    {"sound": "squeak", "at": ["act0", 0.05], "count": 4, "every": 0.38, "d": 0.22, "f": [330, 390, 450, 510], "vol": 0.07}
+  ],
+  "sources": ["https://www.thedailymeal.com/1406492/rubber-band-hack-opening-jars-breeze"]
+}

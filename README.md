@@ -1,3 +1,6 @@
-# Life-hack 3D renderer
+# Life-hack 3D videos
 
-Renders 3D life-hack scenes to video on GitHub Actions.
+Makes short vertical 3D life-hack videos, with voices, music and sound effects, on GitHub Actions.
+How it works, and how to add a hack or an object: [the skill](.claude/skills/lifehack-3d/SKILL.md).
+
+Uses three.js (MIT), Kokoro voices (Apache 2.0) and the FluidR3 sound font (MIT).

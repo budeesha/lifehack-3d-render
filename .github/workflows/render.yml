@@ -1,33 +1,67 @@
-name: Render life-hack video
+# Reads request.json: { "mode": "test" | "video", "episode": "<file in episodes/>", "hacks": ["only these, test mode"] }
+# Results go to a public release named run-<commit>, always with status.json.
+name: Make video
 on:
+  push:
+    branches: ['claude/**']
+    paths: [request.json]
   workflow_dispatch:
-    inputs:
-      size: { description: Video size, default: 720x1280 }
-      episode: { description: File name in episodes/, default: kitchen-1 }
-      sound_only: { description: Make only the sound, type: boolean, default: false }
 permissions:
   contents: read
 jobs:
   sound:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      EPISODE: ${{ inputs.episode }}
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+    defaults:
+      run: { shell: bash }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - uses: actions/cache@v4
-        with: { path: ~/.cache/lifehack-sound, key: lifehack-sound-1 }
-      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: bash sound/setup.sh
-      - run: python3 sound/make_sound.py "episodes/$EPISODE.json"
-      - run: ffmpeg -hide_banner -nostats -i build/mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I:|Peak:" | sed 's/^/LOUDNESS /'
-      - if: inputs.sound_only
-        run: pip install -q --break-system-packages faster-whisper && python3 sound/check.py "episodes/$EPISODE.json"
-      - uses: actions/upload-artifact@v4
-        with: { name: sound, path: "build/mix.wav\npublic/hack/timing.js", retention-days: 3 }
+        with: { path: ~/.cache, key: lifehack-sound-2 }
+      - id: request
+        run: |
+          mkdir -p build; exec > >(tee -a build/log.txt) 2>&1
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync("request.json", "utf8")), ok = s => /^[a-z0-9-]{1,60}$/.test(s);
+            if (!["test", "video"].includes(r.mode) || !ok(r.episode) || !(r.hacks || []).every(ok)) throw Error("request.json is not valid");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `mode=${r.mode}\nepisode=${r.episode}\nhacks=${(r.hacks || []).join(",")}\n`)'
+          for f in public/hack/*.js public/hack/hacks/*.js; do node --check "$f"; done
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          bash sound/setup.sh && pip install -q faster-whisper
+      - env:
+          EPISODE: ${{ steps.request.outputs.episode }}
+        run: |
+          exec > >(tee -a build/log.txt) 2>&1
+          python3 sound/make_sound.py "episodes/$EPISODE.json"
+          python3 sound/check.py "episodes/$EPISODE.json"
+      - if: steps.request.outputs.mode == 'test'
+        env:
+          HACKS: ${{ steps.request.outputs.hacks }}
+        run: |
+          exec > >(tee -a build/log.txt) 2>&1
+          node render/sheet.mjs --out build/sheets --hacks "$HACKS"
+      - if: always() && (failure() || steps.request.outputs.mode == 'test')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          node -e 'const fs = require("fs"); let h = {}; try { h = JSON.parse(fs.readFileSync("build/heard.json")); } catch {} fs.writeFileSync("build/status.json", JSON.stringify({ result: process.env.RESULT, ...h }))'
+          gh release create "run-$GITHUB_SHA" --target "$GITHUB_SHA" --prerelease --title "Test $GITHUB_SHA" --notes "Test pictures" build/log.txt $(ls build/sheets/*.jpg 2>/dev/null)
+          gh release upload "run-$GITHUB_SHA" build/status.json
+      - if: steps.request.outputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with: { name: sound, path: "build/mix.wav\nbuild/heard.json\npublic/hack/timing.js", retention-days: 3 }
   frames:
     needs: sound
-    if: ${{ !inputs.sound_only }}
+    if: needs.sound.outputs.mode == 'video'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -41,18 +75,46 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: sound }
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/18 --out part${{ matrix.part }}.mp4
-        env:
-          SIZE: ${{ inputs.size }}
+      - run: node render/render.mjs --size 1080x1920 --part ${{ matrix.part }}/18 --out part${{ matrix.part }}.mp4
       - uses: actions/upload-artifact@v4
         with: { name: "part${{ matrix.part }}", path: "part${{ matrix.part }}.mp4", retention-days: 1 }
-  join:
-    needs: frames
+  publish:
+    needs: [sound, frames]
+    if: always() && needs.sound.outputs.mode == 'video' && needs.sound.result == 'success'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/download-artifact@v4
-        with: { merge-multiple: true }
-      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-      - run: for i in $(seq 18); do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart video.mp4 && ls -la video.mp4
-      - uses: actions/upload-artifact@v4
-        with: { name: video, path: video.mp4, retention-days: 3 }
+        with: { merge-multiple: true, path: parts }
+      - id: join
+        if: needs.frames.result == 'success'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          cd parts; for i in $(seq 18); do echo "file 'part$i.mp4'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart ../video.mp4
+          cd ..; ffmpeg -y -loglevel error -i video.mp4 -vf "fps=1/1.5,scale=220:-1,tile=9x5" -frames:v 1 -update 1 contact.jpg
+      - if: always()
+        env:
+          RESULT: ${{ steps.join.outcome }}
+        run: |
+          node -e 'const fs = require("fs"); let h = {}; try { h = JSON.parse(fs.readFileSync("parts/build/heard.json")); } catch {} fs.writeFileSync("status.json", JSON.stringify({ result: process.env.RESULT === "success" ? "success" : "failure", ...h }))'
+          gh release create "run-$GITHUB_SHA" --target "$GITHUB_SHA" --prerelease --title "Video $GITHUB_SHA" --notes "Finished video" $(ls video.mp4 contact.jpg 2>/dev/null)
+          gh release upload "run-$GITHUB_SHA" status.json
+          # Keep the 20 newest results
+          gh release list --limit 200 --json tagName,createdAt --jq '[.[] | select(.tagName | startswith("run-"))] | sort_by(.createdAt) | reverse | .[20:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
+      - name: Add the new hacks and objects to the library on main
+        if: steps.join.outcome == 'success' && github.ref != 'refs/heads/main'
+        run: |
+          base=$(git merge-base origin/main "$GITHUB_SHA")
+          git diff --name-only --diff-filter=AM "$base" "$GITHUB_SHA" -- public/hack/hacks public/hack/objects.js episodes used-hacks.md > /tmp/files
+          [ -s /tmp/files ] || exit 0
+          git checkout -q -B library origin/main
+          git checkout "$GITHUB_SHA" --pathspec-from-file=/tmp/files
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Add hacks and objects from a finished video" && git push origin library:main

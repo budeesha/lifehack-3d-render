@@ -61,5 +61,23 @@
     return 1 + 2.9 * Math.pow(u - 1, 3) + 1.9 * Math.pow(u - 1, 2);
   }
 
-  HACK.kit = { tex: tex, mat: mat, mesh: mesh, roundBox: roundBox, lathe: lathe, rng: rng, clamp01: clamp01, ease: ease, pop: pop };
+  // ---------- helpers for the hacks ----------
+  function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function ball(r, m, x, y, z) { return mesh(new THREE.SphereGeometry(r, 18, 14), m, x, y, z); }
+  /** Turn an object's shadow on or off. Objects flying above the table should have it off, or they darken faces. */
+  function shadows(o, on) { o.traverse(function (m) { if (m.isMesh && !m.material.transparent) m.castShadow = on; }); }
+  /** See-through material (glass, liquid). */
+  function clear(hex, opacity) { var m = mat(hex, 'glass').clone(); m.opacity = opacity; m.side = THREE.DoubleSide; return m; }
+  /** Many copies of one shape; set(i, x, y, z, size) places each one. */
+  function many(geo, m, n) {
+    var inst = new THREE.InstancedMesh(geo, m, n), o = new THREE.Object3D(); inst.frustumCulled = false; inst.castShadow = !m.transparent; inst.receiveShadow = true;
+    inst.set = function (i, x, y, z, k) { o.position.set(x, y, z); o.scale.setScalar(Math.max(k, 1e-4)); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); inst.instanceMatrix.needsUpdate = true; };
+    return inst;
+  }
+  /** Drops from above, lands at y with a tiny bounce. a = time it lands. */
+  function drop(s, a, y, height) { var u = clamp01((s - a + 0.45) / 0.45), b = s - a; return y + (1 - u * u) * height + (b > 0 && b < 0.3 ? Math.sin(b / 0.3 * Math.PI) * 0.05 : 0); }
+
+  HACK.kit = { tex: tex, mat: mat, mesh: mesh, roundBox: roundBox, lathe: lathe, rng: rng, clamp01: clamp01, ease: ease, pop: pop,
+    V: V, lerp: lerp, ball: ball, shadows: shadows, clear: clear, many: many, drop: drop };
 })();

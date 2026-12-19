@@ -104,7 +104,7 @@
       cap('go' + n, 222, 88, go, c.open, null, '#FFD93B');
       cap('win' + n, 222, 96, c.win, c.end + 1, null, '#8FE36B');
       cap('why' + n, 1010, 44, c.why, c.end + 1, '#FFFDF6', '#3B2413');
-      if (c.id === 'cookies') for (i = 0; i < 3; i++) { var d = (c.act1 - c.act0 - 0.55) / 3, at = c.act0 + 0.55 + i * d; label(['DAY ' + (i + 1)], 1010, 58, between(t, at, i < 2 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
+      for (i = 0; i < c.beats.length; i++) { var d = (c.act1 - c.act0 - 0.55) / c.beats.length, at = c.act0 + 0.55 + i * d; label([c.beats[i]], 1010, 58, between(t, at, i < c.beats.length - 1 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
     } else { cap('ask', 205, 64, LINES.ask.at, LINES.follow.at - 0.05, null, '#FFD93B'); cap('follow', 205, 76, LINES.follow.at, 999, null, '#FFD93B'); }
     for (i = 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
     ctx.restore();

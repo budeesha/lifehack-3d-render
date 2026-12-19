@@ -93,6 +93,13 @@
     mia: { look: 'bun', skin: 0xA9683F, cheek: 0xCF6F55, nose: 0x98592F, hair: 0x2B1712, top: 0xF2705E, topDark: 0xD85847, accent: 0xFFC93C, accent2: 0xFFE3D2, legs: 0x3E4C7A }
   };
 
+  // An episode can dress the hosts in other colours
+  var look = (window.HACK_SOUND && window.HACK_SOUND.look) || {};
+  [['leo', 'top', 'leo_top'], ['leo', 'topDark', 'leo_top'], ['leo', 'accent', 'leo_hat'], ['leo', 'accent2', 'leo_hat'], ['mia', 'top', 'mia_top'], ['mia', 'accent', 'mia_apron']].forEach(function (x) {
+    if (!look[x[2]]) return;
+    var c = new THREE.Color(look[x[2]]); if (x[1] === 'topDark') c.multiplyScalar(0.82); if (x[1] === 'accent2') c.lerp(new THREE.Color(0xffffff), 0.22); DESIGNS[x[0]][x[1]] = c.getHex();
+  });
+
   H.createHost = function (name) {
     var d = DESIGNS[name], root = new THREE.Group(), waist = new THREE.Group(), headPivot = new THREE.Group(), head = makeHead(d);
     root.scale.set(1.24, 1.16, 1.24);
