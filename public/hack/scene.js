@@ -28,19 +28,14 @@
   scene.add(sun, sun.target, new THREE.HemisphereLight(0xCFE8FF, 0xA8743C, 0.55));
 
   // Times and mouth shapes measured from the recorded voices (sound/make_sound.py)
-  var SOUND = window.HACK_SOUND, C = SOUND.cues;
+  var SOUND = window.HACK_SOUND, LINES = SOUND.lines, SHOTS = SOUND.hacks.concat([{ id: 'outro', start: SOUND.outroStart, end: SOUND.dur + 1, name: null, color: '#F2705E' }]);
   function mouth(who, s) { var m = SOUND.mouth[who], i = s * 30, k = Math.floor(i), v = m[k] || 0; return v + ((m[k + 1] || 0) - v) * (i - k); }
-  function talking(s, line) { return ease(s, C[line] - 0.1, C[line] + 0.2) * (1 - ease(s, C[line + 'End'] - 0.1, C[line + 'End'] + 0.2)); }
-  /** Real seconds to action time, so each action waits for its words. */
-  function actionTime(s) {
-    var k = [[H.INTRO, 0.9], [C.put + 0.2, 1.7], [C.put + 1.8, 3.3], [C.rattleStart, 4.2], [C.rattleStart + 0.3, 4.5], [C.rattleEnd - 0.4, 6.5], [C.rattleEnd, 6.9], [C.open, 7]], i;
-    for (i = 1; i < k.length; i++) if (s < k[i][0]) return k[i - 1][1] + (s - k[i - 1][0]) / (k[i][0] - k[i - 1][0]) * (k[i][1] - k[i - 1][1]);
-    return 7 + s - C.open;
-  }
+  function during(s, a, b) { return ease(s, a - 0.1, a + 0.2) * (1 - ease(s, b - 0.1, b + 0.2)); }
+  function talking(s, who) { var v = 0; for (var k in LINES) if (LINES[k].who.indexOf(who) >= 0) v = Math.max(v, during(s, LINES[k].at, LINES[k].end)); return v; }
+  function shotAt(s) { for (var i = SHOTS.length - 1; i > 0; i--) if (s >= SHOTS[i].start) return i; return 0; }
 
   function contents() {
     scene.add(H.rooms.kitchen());
-    var T = H.TABLE_Y, TZ = 0.98;
     function host(type, x) {
       var rig = H.createHost(type);
       rig.group.position.set(x, 0.3, 0.02);
@@ -49,61 +44,29 @@
       return rig;
     }
     var a = host('leo', -0.64), b = host('mia', 0.64);
-    function pose(r, t, talk, open, cheer, seed) {
+    function pose(r, t, talk, open, cheer, reach, wave, seed) {
       var p = t * 2.1 + seed;
-      r.waist.rotation.set(0.05 + sin(p) * 0.02, 0, sin(p * 0.7) * 0.025);
-      r.head.rotation.set(talk * sin(t * 9 + seed) * 0.06 - cheer * 0.1, r.side * 0.16 * (1 - cheer) + sin(p * 0.5) * 0.05, sin(p * 0.6) * 0.05 + talk * sin(t * 5) * 0.05);
-      r.shoulderL.rotation.set(-0.45 - talk * (0.5 + 0.3 * sin(t * 6.5)) - cheer * 2.1, 0, cheer * 0.35);
-      r.shoulderR.rotation.set(-0.45 - talk * (0.35 + 0.3 * sin(t * 5.2 + 1)) - cheer * 2.1, 0, -cheer * 0.35);
+      r.waist.rotation.set(0.05 + sin(p) * 0.02 + reach * 0.05, 0, sin(p * 0.7) * 0.025);
+      r.head.rotation.set(talk * sin(t * 9 + seed) * 0.06 - cheer * 0.1 + reach * 0.07, r.side * 0.16 * (1 - cheer) * (1 - wave) + sin(p * 0.5) * 0.05, sin(p * 0.6) * 0.05 + talk * sin(t * 5) * 0.05);
+      r.shoulderL.rotation.set(-0.45 - talk * (0.5 + 0.3 * sin(t * 6.5)) - cheer * 2.1 - reach * 0.4, 0, cheer * 0.35);
+      r.shoulderR.rotation.set(-0.45 - talk * (0.35 + 0.3 * sin(t * 5.2 + 1)) - cheer * 2.1 - reach * 0.4, 0, -cheer * 0.35);
+      // Wave with the outside arm
+      var arm = r.side > 0 ? r.shoulderR : r.shoulderL; arm.rotation.x -= wave * 2.1; arm.rotation.z += -r.side * wave * (0.45 + 0.3 * sin(t * 10 + seed));
       r.setFace(Math.max(open, cheer * 0.55), t, seed);
       r.group.position.y = 0.3 + cheer * Math.abs(sin(t * 7 + seed)) * 0.09;
     }
+    var props = SHOTS.map(function (c) { var p = H.hacks[c.id](); p.group.position.set(0, H.TABLE_Y, 0.98); p.group.visible = false; scene.add(p.group); return p; });
 
-    var low = O.bowl({ color: 0x3E9BD6 }), top = O.bowl({ color: 0xE8793C }), pair = new THREE.Group();
-    top.rotation.x = Math.PI; pair.add(low, top); scene.add(pair);
-    var r = K.rng(2026), cloves = [], skins = [], i;
-    for (i = 0; i < 8; i++) {
-      var c = { raw: O.clove(), done: O.clove({ peeled: true }), x: (i % 3 - 1) * 0.12 + r() * 0.03, z: (Math.floor(i / 3) - 1) * 0.11, y: 0.1 + (i % 2) * 0.05, rz: 1.1 + r() * 0.9, ry: r() * 6 };
-      pair.add(c.raw, c.done); cloves.push(c);
-    }
-    for (i = 0; i < 16; i++) { var s = O.skin(); scene.add(s); skins.push({ o: s, a: r() * 6.28, v: 0.35 + r() * 0.5, u: 1.5 + r() * 0.9, w: r() * 8 }); }
-    var bulb = O.garlic(); scene.add(bulb); bulb.position.set(-0.85, T, TZ + 0.05);
-
-    // t = place in the action (stretched to fit the words), s = real seconds (for steady wobbles)
-    return function (t, s) {
-      var cheer = ease(s, C.peeled - 0.1, C.peeled + 0.3) * (1 - ease(s, C.why - 0.35, C.why + 0.05));
-      pose(a, s, talking(s, 'hook') + talking(s, 'put'), mouth('leo', s), cheer, 0);
-      pose(b, s, talking(s, 'shake') + talking(s, 'why'), mouth('mia', s), cheer, 2);
-      var shut = ease(t, 3.6, 4.2), open = ease(t, 7.0, 7.5), shake = ease(t, 4.2, 4.5) - ease(t, 6.5, 6.9);
-      pair.position.set(sin(s * 31) * 0.07 * shake, T + shake * (0.05 + Math.abs(sin(s * 24)) * 0.12), TZ + shake * 0.12);
-      pair.rotation.z = sin(s * 27) * 0.2 * shake;
-      pair.scale.setScalar(1.12);
-      top.visible = t > 3.3;
-      top.traverse(function (o) { if (o.isMesh) o.castShadow = shut > 0.97; }); // a lowering bowl would black out a face
-      top.position.set(open * 0.72, 0.68 + (1 - shut) * 1.1 + sin(open * Math.PI) * 0.35 - open * 0.68 + open * 0.34, open * 0.02);
-      top.position.y = Math.max(top.position.y, 0.34);
-      var peeled = t > 5.6;
-      cloves.forEach(function (c, k) {
-        var fall = ease(t, 1.7 + k * 0.16, 2.1 + k * 0.16), o = peeled ? c.done : c.raw;
-        c.raw.visible = !peeled && fall > 0; c.done.visible = peeled;
-        o.position.set(c.x + shake * sin(s * 40 + k) * 0.05, c.y + (1 - fall) * 1.2 + shake * Math.abs(sin(s * 29 + k * 2)) * 0.12, c.z);
-        o.rotation.set(0, c.ry, c.rz + shake * s * 9);
-        // Reveal: the peeled cloves hop out and line up in front of the bowl
-        var hop = ease(t, 7.5 + k * 0.07, 7.95 + k * 0.07);
-        if (hop > 0) {
-          o.position.lerp(new THREE.Vector3((k - 3.5) * 0.15, 0.005, 0.36), hop); o.position.y += sin(hop * Math.PI) * 0.45;
-          o.rotation.set(0, c.ry * (1 - hop), c.rz * (1 - hop)); o.scale.setScalar(1 + hop * 0.35);
-        } else o.scale.setScalar(1);
-      });
-      var f = t - 7.15;
-      skins.forEach(function (s) {
-        s.o.visible = f > 0; if (f <= 0) return;
-        var y = T + 0.45 + s.u * f - 2.3 * f * f, g = Math.min(f, 1.15);
-        s.o.position.set(Math.cos(s.a) * s.v * g, Math.max(T + 0.03, y), TZ + Math.sin(s.a) * s.v * g * 0.5);
-        s.o.rotation.set(s.w + g * 5, s.w * 2 + g * 4, g * 3);
-      });
-      var push = ease(t, 0, 4) * 0.45 - ease(t, 7, 8) * 0.3;
-      camera.position.set(sin(s * 0.35) * 0.18, 3.0, 9.0 - push); camera.lookAt(0, 1.46, 0);
+    return function (s) {
+      var n = shotAt(s), c = SHOTS[n], prop = props[n], last = n === SHOTS.length - 1;
+      var cheer = last ? 0 : ease(s, c.win - 0.1, c.win + 0.3) * (1 - ease(s, c.why - 0.35, c.why + 0.05)), act = last ? 0 : during(s, c.act0, c.act1), wave = last ? ease(s, LINES.follow.at - 0.1, LINES.follow.at + 0.3) : 0;
+      pose(a, s, talking(s, 'leo') * (1 - cheer), mouth('leo', s), cheer, act, wave, 0);
+      pose(b, s, talking(s, 'mia') * (1 - cheer), mouth('mia', s), cheer, act, wave, 2);
+      props.forEach(function (p, i) { p.group.visible = i === n; });
+      prop.update(s, c);
+      // Drift in while they explain, go closer for the action, pull back for the result
+      var near = last ? 0 : prop.zoom * ease(s, c.act0 - 0.5, c.act0 + 0.3) * (1 - ease(s, c.win - 0.1, c.win + 0.5)), push = 0.4 * ease(s, c.start, c.start + 5), side = last ? 0 : (n % 2 ? 1 : -1);
+      camera.position.set(side * 0.28 * Math.cos(Math.min(1, (s - c.start) / 8) * Math.PI), 3.0 + near * 0.1, 9.0 - push - near); camera.lookAt(0, 1.46 - near * 0.13, 0);
     };
   }
 
@@ -131,11 +94,27 @@
   function between(t, a, b) { return pop(t, a, 0.4) * (1 - ease(t, b - 0.2, b)); }
   function captions(t) {
     ctx.save(); ctx.scale(W / 720, HT / 1280);
-    label(['THE GARLIC', 'BOWL TRICK'], 205, 78, between(t, -1, Math.max(C.hookEnd + 0.1, H.INTRO + 0.4)), null, '#FFD93B');
-    label(['Put the cloves', 'between two bowls'], 200, 50, between(t, C.put, C.shake - 0.05), '#FFFDF6', '#3B2413');
-    label(['SHAKE IT!'], 200, 92, between(t, C.shake, C.open), null, '#FFD93B');
-    label(['Peeled!'], 170, 92, between(t, C.peeled, 99), null, '#8FE36B');
-    label(['Why: shaking rubs', 'the skins loose'], 1120, 42, between(t, C.why, 99), '#FFFDF6', '#3B2413');
+    var n = shotAt(t), c = SHOTS[n], i;
+    function cap(key, y, size, from, to, fill, ink) { label(LINES[key].caption, y, size, between(t, from, to), fill, ink); }
+    label(SOUND.title, 215, 104, between(t, -1, SHOTS[0].tip - 0.05), null, '#FFD93B');
+    if (n < SHOTS.length - 1) {
+      var go = LINES['go' + n].at, tip = LINES['tip' + n].at;
+      if (t > c.tip - 0.1) label([(n + 1) + ' of ' + (SHOTS.length - 1)], 74, 30, 1, c.color, '#FFFFFF');
+      cap('tip' + n, 222, 50, tip, go - 0.05, '#FFFDF6', '#3B2413');
+      cap('go' + n, 222, 88, go, c.open, null, '#FFD93B');
+      cap('win' + n, 222, 96, c.win, c.end + 1, null, '#8FE36B');
+      cap('why' + n, 1010, 44, c.why, c.end + 1, '#FFFDF6', '#3B2413');
+      if (c.id === 'cookies') for (i = 0; i < 3; i++) { var d = (c.act1 - c.act0 - 0.55) / 3, at = c.act0 + 0.55 + i * d; label(['DAY ' + (i + 1)], 1010, 58, between(t, at, i < 2 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
+    } else { cap('ask', 205, 64, LINES.ask.at, LINES.follow.at - 0.05, null, '#FFD93B'); cap('follow', 205, 76, LINES.follow.at, 999, null, '#FFD93B'); }
+    for (i = 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
+    ctx.restore();
+  }
+  /** Coloured panel with the hack's number, sweeping across at each change of scene. */
+  function wipe(d, i) {
+    if (Math.abs(d) > 0.45) return;
+    var c = SHOTS[i], u = (d + 0.45) / 0.9, l = 800 - 880 * ease(u, 0, 0.32), r = 800 - 880 * ease(u, 0.68, 1);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(l + 80, 0); ctx.lineTo(r + 80, 0); ctx.lineTo(r - 80, 1280); ctx.lineTo(l - 80, 1280); ctx.closePath(); ctx.fillStyle = c.color; ctx.fill(); ctx.clip();
+    if (c.name) { label([String(i + 1)], 520, 300, 1, null, '#FFD93B'); label(c.name, 790, 78, 1, null, '#FFFFFF'); }
     ctx.restore();
   }
 
@@ -155,7 +134,7 @@
         showIsland(t); return skyScene;
       }
       if (camera.fov !== 30) { camera.fov = 30; camera.updateProjectionMatrix(); }
-      showRoom(actionTime(t), t); return scene;
+      showRoom(t); return scene;
     };
     var drawCaptions = captions;
     captions = function (t) {
