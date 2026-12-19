@@ -1,0 +1,19 @@
+{
+  "name": ["HULL BERRIES", "WITH A STRAW"],
+  "color": "#E8323C",
+  "order": "go_first",
+  "setup": 1.9,
+  "lead": 2.4,
+  "act": 2.0,
+  "tip": {"who": ["leo"], "say": "Push a straw up through a strawberry.", "caption": ["Push a straw through", "a strawberry"]},
+  "go": {"who": ["mia"], "say": "All the way through!", "caption": ["ALL THE WAY!"]},
+  "win": {"who": ["leo", "mia"], "say": "Pop!", "caption": ["Pop!"]},
+  "why": {"who": ["leo"], "say": "The straw pushes out the leaves and the core.", "caption": ["Out come the leaves", "and the core"]},
+  "sfx": [
+    {"sound": "squeak", "at": ["act0", 0.1], "d": 0.9, "f": [420], "vol": 0.06},
+    {"sound": "plop", "at": ["act1", -0.6], "f": [620], "vol": 0.22},
+    {"sound": "knock", "at": ["act1", 0.0], "f": [900], "vol": 0.18},
+    {"sound": "knock", "at": ["open", 0.85], "f": [520], "vol": 0.22}
+  ],
+  "sources": ["https://www.thekitchenwhisperer.net/2017/08/01/tuesdays-tip-with-the-kitchen-whisperer-hulling-strawberries-with-a-straw/", "https://www.chowhound.com/1925740/easiest-trick-hull-strawberries-use-straw"]
+}

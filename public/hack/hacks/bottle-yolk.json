@@ -1,0 +1,20 @@
+{
+  "name": ["LIFT OUT", "THE YOLK"],
+  "color": "#E8A317",
+  "order": "go_first",
+  "setup": 1.9,
+  "lead": 2.4,
+  "act": 2.2,
+  "tip": {"who": ["mia"], "say": "Squeeze an empty bottle right over the yolk.", "caption": ["Squeeze an empty", "bottle over the yolk"]},
+  "go": {"who": ["leo"], "say": "Now let go!", "caption": ["LET GO!"]},
+  "win": {"who": ["leo", "mia"], "say": "Got it!", "caption": ["Got it!"]},
+  "why": {"who": ["mia"], "say": "The bottle sucks the yolk right up.", "caption": ["The bottle sucks", "the yolk right up"]},
+  "sfx": [
+    {"sound": "squeak", "at": ["tip", 1.35], "d": 0.35, "f": [700], "vol": 0.08},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 0.4, "f": [1800], "vol": 0.07},
+    {"sound": "plop", "at": ["act0", 0.5], "f": [330], "vol": 0.2},
+    {"sound": "squeak", "at": ["act0", 1.6], "d": 0.3, "f": [760], "vol": 0.07},
+    {"sound": "plop", "at": ["act1", -0.15], "f": [260], "vol": 0.24}
+  ],
+  "sources": ["https://www.sciencebuddies.org/stem-activities/go-suck-an-egg", "https://www.chowhound.com/2175683/egg-separating-trick-test/"]
+}
