@@ -1,0 +1,35 @@
+name: Render life-hack video
+on:
+  workflow_dispatch:
+    inputs:
+      size: { description: Video size, default: 720x1280 }
+permissions:
+  contents: read
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: nproc && node render/render.mjs --size "$SIZE" --part ${{ matrix.part }}/6 --out part${{ matrix.part }}.mp4
+        env:
+          SIZE: ${{ inputs.size }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "part${{ matrix.part }}", path: "part${{ matrix.part }}.mp4", retention-days: 1 }
+  join:
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: for i in 1 2 3 4 5 6; do echo "file 'part$i.mp4'"; done > list.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4 && ls -la video.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: video.mp4, retention-days: 3 }

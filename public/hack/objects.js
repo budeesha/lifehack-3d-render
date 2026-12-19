@@ -1,0 +1,81 @@
+/**
+ * Household object library. Each entry returns a THREE.Group resting on y = 0.
+ * Add an object: write one function here using HACK.kit, then check it with hack.html?object=<name>.
+ */
+(function () {
+  'use strict';
+  var K = window.HACK.kit, mat = K.mat, mesh = K.mesh;
+  function group(parts) { var g = new THREE.Group(); parts.forEach(function (p) { g.add(p); }); return g; }
+
+  function cloveGeo(r) {
+    var g = K.lathe([[0, 0], [r * 0.75, r * 0.12], [r, r * 0.65], [r * 0.72, r * 1.5], [r * 0.2, r * 2.2], [0, r * 2.45]], 20);
+    g.scale(1, 1, 0.72);
+    return g;
+  }
+
+  window.HACK.objects = {
+    bowl: function (o) {
+      o = o || {};
+      var m = mat(o.color || 0x3E9BD6, 'gloss').clone(); m.side = THREE.DoubleSide;
+      return group([
+        mesh(K.lathe([[0, 0.03], [0.14, 0.03], [0.27, 0.11], [0.35, 0.25], [0.37, 0.33], [0.345, 0.33], [0.32, 0.25], [0.24, 0.13], [0.12, 0.065], [0, 0.06]], 44), m),
+        mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.05, 32), mat(o.color || 0x3E9BD6, 'gloss'), 0, 0.025, 0),
+        (function () { var t = mesh(new THREE.TorusGeometry(0.357, 0.02, 10, 44), mat(o.rim || 0xFFF3DC, 'gloss'), 0, 0.33, 0); t.rotation.x = Math.PI / 2; return t; })()
+      ]);
+    },
+    clove: function (o) {
+      o = o || {};
+      var g = group([mesh(cloveGeo(0.07), mat(o.peeled ? 0xFFF4D2 : 0xE9D3DC, o.peeled ? 'gloss' : 'matte'))]);
+      if (!o.peeled) g.add(mesh(new THREE.ConeGeometry(0.016, 0.06, 8), mat(0xB98E6B), 0, 0.18, 0));
+      return g;
+    },
+    skin: function () {
+      var m = mat(0xEBD5DE).clone(); m.side = THREE.DoubleSide;
+      return group([mesh(new THREE.SphereGeometry(0.06, 10, 8, 0, 2.1, 0.5, 1.7), m)]);
+    },
+    garlic: function () {
+      var parts = [], i;
+      for (i = 0; i < 7; i++) {
+        var c = mesh(cloveGeo(0.1), mat(0xF6EEE6)), a = i / 7 * Math.PI * 2;
+        c.position.set(Math.cos(a) * 0.07, 0, Math.sin(a) * 0.07); c.rotation.y = -a + Math.PI / 2; parts.push(c);
+      }
+      parts.push(mesh(new THREE.CylinderGeometry(0.018, 0.04, 0.16, 12), mat(0xD9C6A4), 0, 0.27, 0));
+      return group(parts);
+    },
+    jar: function (o) {
+      o = o || {};
+      return group([
+        mesh(K.lathe([[0, 0.02], [0.14, 0.02], [0.16, 0.08], [0.16, 0.34], [0, 0.35]], 32), mat(o.fill || 0xE8A33C)),
+        mesh(K.lathe([[0, 0], [0.16, 0], [0.185, 0.05], [0.185, 0.36], [0.14, 0.43], [0.14, 0.47]], 32), mat(0xDFF3FF, 'glass')),
+        mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.07, 32), mat(o.lid || 0xC8503C, 'gloss'), 0, 0.49, 0)
+      ]);
+    },
+    pot: function () {
+      var parts = [mesh(K.lathe([[0, 0], [0.24, 0], [0.28, 0.05], [0.28, 0.3], [0, 0.31]], 40), mat(0xC9503C, 'gloss')),
+        mesh(K.lathe([[0.29, 0.3], [0.27, 0.34], [0.12, 0.4], [0, 0.41]], 40), mat(0xD9604A, 'gloss')),
+        mesh(new THREE.SphereGeometry(0.045, 16, 12), mat(0xE5A832, 'metal'), 0, 0.45, 0)];
+      [-1, 1].forEach(function (s) { var h = mesh(new THREE.TorusGeometry(0.06, 0.02, 8, 20), mat(0xE5A832, 'metal'), s * 0.3, 0.22, 0); h.rotation.x = Math.PI / 2; parts.push(h); });
+      return group(parts);
+    },
+    plant: function () {
+      var parts = [mesh(K.lathe([[0, 0], [0.11, 0], [0.15, 0.2], [0.16, 0.24], [0, 0.23]], 28), mat(0xB8642E))], r = K.rng(77), i;
+      for (i = 0; i < 12; i++) {
+        var leaf = mesh(new THREE.SphereGeometry(0.1, 12, 10), mat(i % 3 ? 0x84C416 : 0x5FA012)), a = i * 2.4;
+        leaf.scale.set(0.7, 1.15, 0.7); leaf.position.set(Math.cos(a) * 0.11, 0.31 + r() * 0.17, Math.sin(a) * 0.11); parts.push(leaf);
+      }
+      return group(parts);
+    },
+    iceCube: function () {
+      return group([mesh(K.roundBox(0.24, 0.24, 0.24, 0.045), mat(0xBFE9FF, 'glass'), 0, 0.12, 0), mesh(K.roundBox(0.15, 0.15, 0.15, 0.04), mat(0xE9FAFF), 0, 0.12, 0)]);
+    },
+    sponge: function () {
+      return group([mesh(K.roundBox(0.42, 0.11, 0.26, 0.035), mat(0xFFD046), 0, 0.055, 0), mesh(K.roundBox(0.42, 0.045, 0.26, 0.02), mat(0x4FA63A), 0, 0.13, 0)]);
+    },
+    hairDryer: function () {
+      var body = mesh(K.lathe([[0, -0.2], [0.12, -0.19], [0.155, -0.08], [0.14, 0.06], [0.095, 0.16], [0.095, 0.3]], 32), mat(0xE8627C, 'gloss'), 0, 0.46, 0); body.rotation.z = -Math.PI / 2;
+      var nozzle = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 28), mat(0x343A46), 0.32, 0.46, 0); nozzle.rotation.z = Math.PI / 2;
+      var handle = mesh(K.roundBox(0.11, 0.36, 0.11, 0.045), mat(0xE8627C, 'gloss'), -0.03, 0.18, 0); handle.rotation.z = 0.12;
+      return group([body, nozzle, handle, mesh(K.roundBox(0.04, 0.08, 0.03, 0.01), mat(0xFFF3DC), 0.02, 0.26, 0.06)]);
+    }
+  };
+})();
