@@ -116,6 +116,58 @@
         mesh(new THREE.CylinderGeometry(0.117, 0.113, 0.06, 36), mat(0x3EA8E0, 'gloss'), 0, 0.07, 0)
       ]);
     },
+    /** Big toy lemon lying along x, its poking end at -x. Centred on its middle (not on y = 0) when o.centred. */
+    lemon: function (o) {
+      var m = mesh(K.lathe([[0, -0.3], [0.035, -0.29], [0.06, -0.25], [0.14, -0.2], [0.195, -0.09], [0.205, 0], [0.195, 0.09], [0.14, 0.2], [0.055, 0.25], [0.03, 0.28], [0, 0.285]], 36), mat(0xFFD21F, 'gloss'), 0, o && o.centred ? 0 : 0.205, 0);
+      m.rotation.z = -Math.PI / 2; return group([m]);
+    },
+    /** Round white tick (ok) or cross badge, centred on its middle. */
+    badge: function (ok) {
+      var bar = mat(0xFFFFFF), disc = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.048, 32), mat(ok ? 0x46B04A : 0xE0483C, 'gloss')), q = group([disc]); disc.rotation.x = Math.PI / 2;
+      (ok ? [[-0.043, -0.014, 0.075, -0.8], [0.024, 0.005, 0.14, 0.75]] : [[0, 0, 0.16, 0.785], [0, 0, 0.16, -0.785]]).forEach(function (p) { var x = mesh(K.roundBox(p[2], 0.032, 0.03, 0.012), bar, p[0], p[1], 0.033); x.rotation.z = p[3]; q.add(x); });
+      K.shadows(q, false); return q;
+    },
+    /** Leftover candle wax as a thick puck with a burnt wick. */
+    waxPuck: function () {
+      return group([mesh(K.lathe([[0, 0], [0.19, 0], [0.205, 0.02], [0.205, 0.13], [0.19, 0.155], [0.1, 0.14], [0, 0.13]], 36), mat(0xE56B8C, 'gloss')), mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.07, 8), mat(0x3A2A22), 0, 0.165, 0)]);
+    },
+    /** Empty thick glass candle jar. */
+    candleGlass: function () {
+      var rim = mesh(new THREE.TorusGeometry(0.228, 0.014, 10, 40), clear(0xFFFFFF, 0.7), 0, 0.4, 0); rim.rotation.x = Math.PI / 2;
+      return group([mesh(K.lathe([[0, 0], [0.2, 0], [0.228, 0.03], [0.23, 0.2], [0.23, 0.4]], 40), clear(0xCFEBFF, 0.34)), rim]);
+    },
+    candleJar: function () { var w = O.waxPuck(); w.position.y = 0.03; return group([w, O.candleGlass()]); },
+    /** Chunky screw standing on its point, head at the top (y = 0.5). */
+    screw: function () {
+      var steel = mat(0xB9C4D0, 'metal'), dark = mat(0x3B4450), i, q = group([
+        mesh(K.lathe([[0, 0], [0.03, 0.06], [0.05, 0.14], [0.05, 0.4], [0, 0.41]], 20), steel),
+        mesh(K.lathe([[0.04, 0.38], [0.14, 0.45], [0.155, 0.475], [0.145, 0.5], [0, 0.505]], 36), steel),
+        mesh(K.roundBox(0.17, 0.02, 0.05, 0.009), dark, 0, 0.502, 0), mesh(K.roundBox(0.05, 0.02, 0.17, 0.009), dark, 0, 0.502, 0)]);
+      for (i = 0; i < 6; i++) { var t = mesh(new THREE.TorusGeometry(i ? 0.054 : 0.036, 0.012, 8, 24), steel, 0, 0.09 + i * 0.05, 0); t.rotation.set(Math.PI / 2 + 0.16, 0, 0); q.add(t); }
+      return q;
+    },
+    /** Metal ladle, its cup resting on y = 0, handle straight up with a hook. o.ice: filled with ice. */
+    ladle: function (o) {
+      var steel = mat(0xBCC7D3, 'metal').clone(); steel.side = THREE.DoubleSide;
+      var hook = mesh(new THREE.TorusGeometry(0.045, 0.018, 8, 20, Math.PI), steel, 0.0, 0.6, -0.215); hook.rotation.y = Math.PI / 2;
+      var q = group([mesh(K.lathe([[0, 0], [0.09, 0.012], [0.16, 0.06], [0.195, 0.15], [0.185, 0.15], [0.15, 0.07], [0.08, 0.028], [0, 0.018]], 36), steel),
+        mesh(K.roundBox(0.05, 0.5, 0.026, 0.012), steel, 0, 0.36, -0.17), hook]);
+      if (!o || o.ice !== false) [[-0.06, 0.1, 0.05, 0.3], [0.07, 0.11, 0.03, 1], [0, 0.17, -0.03, 0.6]].forEach(function (p) { var c = O.iceCube(); c.scale.setScalar(0.5); c.position.set(p[0], p[1], p[2]); c.rotation.y = p[3]; q.add(c); });
+      return q;
+    },
+    /** Half a mango: dome toward +x, cut face toward -x, centred. Returns parts named skin and flesh. */
+    mangoHalf: function () {
+      function dome(k, m) { var q = new THREE.SphereGeometry(1, 32, 22, 0, Math.PI); q.rotateY(Math.PI / 2); var x = mesh(q, m); x.scale.set(0.2 * k, 0.29 * k, 0.21 * k); return x; }
+      function face(k, m) { var q = new THREE.CircleGeometry(1, 36); q.rotateY(-Math.PI / 2); var x = mesh(q, m); x.scale.set(1, 0.29 * k, 0.21 * k); return x; }
+      var rind = mat(0xE8662E, 'gloss').clone(); rind.side = THREE.DoubleSide;
+      var blush = K.ball(1, mat(0x7FB23A, 'gloss')); blush.scale.set(0.1, 0.12, 0.12); blush.position.set(0.112, 0.13, 0.02);
+      var skin = group([dome(1, rind), blush]), flesh = group([dome(0.93, mat(0xF79A00, 'gloss')), face(0.93, mat(0xFFA50A, 'gloss'))]);
+      skin.name = 'skin'; flesh.name = 'flesh'; return group([skin, flesh]);
+    },
+    mango: function () {
+      var b = K.ball(1, mat(0xEE7A2C, 'gloss'), 0, 0.2, 0), r = K.ball(1, mat(0x86B83C, 'gloss'), -0.1, 0.235, 0), leaf = K.ball(1, mat(0x5FA012), 0.29, 0.36, 0), stem = mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.08, 10), mat(0x7A5A30), 0.23, 0.33, 0);
+      b.scale.set(0.28, 0.2, 0.2); r.scale.set(0.16, 0.155, 0.165); leaf.scale.set(0.09, 0.018, 0.04); stem.rotation.z = -0.5; return group([b, r, stem, leaf]);
+    },
     hairDryer: function () {
       var body = mesh(K.lathe([[0, -0.2], [0.12, -0.19], [0.155, -0.08], [0.14, 0.06], [0.095, 0.16], [0.095, 0.3]], 32), mat(0xE8627C, 'gloss'), 0, 0.46, 0); body.rotation.z = -Math.PI / 2;
       var nozzle = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 28), mat(0x343A46), 0.32, 0.46, 0); nozzle.rotation.z = Math.PI / 2;

@@ -1,0 +1,15 @@
+{
+  "name": ["EMPTY A", "CANDLE JAR"],
+  "color": "#D6557A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Old candle? Put the jar in the freezer overnight.", "caption": ["Put the jar in the", "freezer overnight"]},
+  "go": {"who": ["leo"], "say": "Now let it freeze.", "caption": ["LET IT FREEZE"]},
+  "win": {"who": ["leo", "mia"], "say": "Out it pops!", "caption": ["Out it pops!"]},
+  "why": {"who": ["mia"], "say": "Wax shrinks in the cold, so it lets go.", "caption": ["Cold wax shrinks", "and lets go"]},
+  "sfx": [{"sound": "knock", "at": ["tip", 1.9], "f": [700], "vol": 0.16}, {"sound": "knock", "at": ["act0", 0.33], "f": [260], "vol": 0.3}, {"sound": "hiss", "at": ["act0", 0.6], "f": [3000], "vol": 0.04, "d": 1.5}, {"sound": "plop", "at": ["open", 0.52], "f": [300], "vol": 0.24}, {"sound": "knock", "at": ["open", 0.75], "f": [420], "vol": 0.26}],
+  "sources": ["https://moralfibres.co.uk/how-to-remove-candle-wax-from-a-jar-easily/"],
+  "beats": ["9 PM", "MIDNIGHT", "7 AM"]
+}
