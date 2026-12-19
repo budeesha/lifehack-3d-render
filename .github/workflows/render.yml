@@ -16,6 +16,7 @@ jobs:
       contents: write
     outputs:
       mode: ${{ steps.request.outputs.mode }}
+      episode: ${{ steps.request.outputs.episode }}
     defaults:
       run: { shell: bash }
     steps:
@@ -106,8 +107,21 @@ jobs:
           node -e 'const fs = require("fs"); let h = {}; try { h = JSON.parse(fs.readFileSync("parts/build/heard.json")); } catch {} fs.writeFileSync("status.json", JSON.stringify({ result: process.env.RESULT === "success" ? "success" : "failure", ...h }))'
           gh release create "run-$GITHUB_SHA" --target "$GITHUB_SHA" --prerelease --title "Video $GITHUB_SHA" --notes "Finished video" $(ls video.mp4 contact.jpg 2>/dev/null)
           gh release upload "run-$GITHUB_SHA" status.json
-          # Keep the 20 newest results
+          # Keep the newest results
           gh release list --limit 200 --json tagName,createdAt --jq '[.[] | select(.tagName | startswith("run-"))] | sort_by(.createdAt) | reverse | .[20:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
+      - name: Publish the finished video under its episode name
+        if: steps.join.outcome == 'success'
+        env:
+          EPISODE: ${{ needs.sound.outputs.episode }}
+        run: |
+          node -e '
+            const fs = require("fs"), e = JSON.parse(fs.readFileSync(`episodes/${process.env.EPISODE}.json`)), s = JSON.parse(fs.readFileSync("status.json"));
+            const hacks = e.hacks.map(id => { const h = JSON.parse(fs.readFileSync(`public/hack/hacks/${id}.json`)); return { id, tip: h.tip.say, why: h.why.say, sources: h.sources }; });
+            fs.writeFileSync("details.json", JSON.stringify({ episode: process.env.EPISODE, commit: process.env.GITHUB_SHA, title: e.title, look: e.look, style: e.style, hacks, missing_words: s.missing_words }, null, 1));'
+          gh release delete "video-$EPISODE" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "video-$EPISODE" --target "$GITHUB_SHA" --prerelease --title "Episode $EPISODE" --notes "Finished episode" video.mp4 contact.jpg
+          gh release upload "video-$EPISODE" details.json
+          gh release list --limit 200 --json tagName,createdAt --jq '[.[] | select(.tagName | startswith("video-"))] | sort_by(.createdAt) | reverse | .[30:][].tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
       - name: Add the new hacks and objects to the library on main
         if: steps.join.outcome == 'success' && github.ref != 'refs/heads/main'
         run: |

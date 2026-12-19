@@ -4,7 +4,7 @@
   var V = K.V, lerp = K.lerp, ball = K.ball, shadows = K.shadows, clear = K.clear, many = K.many, drop = K.drop;
 
   H.hacks['bottle-yolk'] = function () {
-    var g = new THREE.Group(), DX = -0.08, CX = 0.36, B = 1.05;
+    var g = new THREE.Group(), DX = -0.08, CX = 0.36, B = 0.94;
     var dish = O.plate({ color: 0x3E7FC0, rim: 0xFFFFFF, r: 0.3 }); dish.position.x = DX; g.add(dish);
     var white = mesh(new THREE.SphereGeometry(1, 32, 16), mat(0xFFFDF5, 'gloss')); white.scale.set(0.2, 0.035, 0.16); white.position.set(DX + 0.01, 0.055, 0.01); g.add(white);
     var yolk = ball(0.085, mat(0xFFA514, 'gloss')); g.add(yolk);
@@ -17,7 +17,7 @@
       [[-0.04, -0.013, 0.07, -0.8], [0.022, 0.004, 0.13, 0.75]].forEach(function (p) { var x = mesh(K.roundBox(p[2], 0.03, 0.03, 0.011), bar, p[0], p[1], 0.03); x.rotation.z = p[3]; q.add(x); });
       g.add(q); return q;
     }
-    var yes = badge(true);
+    var yes = badge(true); shadows(yes, false);
     g.scale.setScalar(1.15);
     return { group: g, zoom: 1.2, update: function (s, c) {
       // bottle path: drops in upside down over the yolk -> squeeze -> release -> carry to the cup -> squeeze -> flies away up
@@ -37,8 +37,9 @@
       if (s > land) { yx = CX; yy = 0.095 + (s - land < 0.3 ? sin((s - land) / 0.3 * Math.PI) * 0.04 : 0); }
       var neck = sin(Math.min(1, suck * 1.4) * Math.PI) * (1 - fall) + sin(fall * Math.PI);
       yolk.position.set(yx, yy, 0.01); yolk.scale.set(1 - neck * 0.35, 0.78 + neck * 0.6, 1 - neck * 0.35); shadows(yolk, suck === 0 || s > land);
+      if (s > land) { var grow = 1 + 0.35 * ease(s, land, land + 0.3); yolk.scale.multiplyScalar(grow); yolk.position.y += 0.035 * (grow - 1) / 0.35; }
       var bump = 1 + (s > land && s - land < 0.3 ? sin((s - land) / 0.3 * Math.PI) * 0.05 : 0); cup.scale.set(0.6 * bump, 0.42 * bump, 0.6 * bump);
-      yes.position.set(CX, 0.36, 0.24); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win - 0.05, 0.4)));
+      yes.position.set(CX + 0.3, 0.3, 0.2); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win - 0.05, 0.4)));
     } };
   };
 })();

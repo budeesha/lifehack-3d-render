@@ -26,8 +26,10 @@ them has a fault, stop and report it.
 
 ### 1. Choose 5 hacks
 Read `used-hacks.md` and list `public/hack/hacks/*.json`. Then pick 5:
-- **At most 2 new hacks per video.** The rest come from the library, least recently used first. Never use one marked
-  `"retired"`, unless fewer than 5 others exist. While the library is small, repeats are fine, but change the order.
+- **Aim for 5 new hacks.** The channel shouldn't repeat itself. A library hack may replace a new one that failed, at
+  most 2 per video, and never one used in the last 5 videos or marked `"retired"`. Only if that still leaves fewer
+  than 5 may you use the least recently used ones. Reuse library *objects* freely: that is what saves time.
+- A hack in any list in `used-hacks.md`, even worded differently, counts as used, not as new.
 - Everything happens on a table in a kitchen, so choose hacks with things that fit on a table (about 0.3 to 1 m wide).
 
 A new hack must pass every line:
@@ -88,7 +90,7 @@ Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something 
 Run `node --check` on each new file.
 
 ### 3. Write the episode
-Copy `episodes/kitchen-1.json` to `episodes/<date>-<slot>.json` (for example `2027-01-05-am`). Change the title (2 short
+Copy `episodes/kitchen-1.json` to `episodes/<date>.json` (for example `2027-01-05`). Change the title (2 short
 lines), the `hook` (8 words or fewer, and it must fit this video), the 5 hack ids (most surprising first, second best
 last) and the ending's question. Vary the rest from the last videos:
 - `look`: `wall`, `tiles`, `cabinets`, `leo_top`, `leo_hat`, `mia_top`, `mia_apron` (hex; light wall, clothes that stand
@@ -117,7 +119,8 @@ Open every `results/sheet-<id>.jpg` and check honestly, as a viewer who has the 
 `results/status.json` lists `missing_words`: words speech recognition didn't hear. If a word that matters is missing,
 reword that line.
 
-Fix and test again, **at most 3 rounds per new hack**. If it still isn't good, delete its files and use a library hack.
+Fix and test again, **at most 3 rounds per new hack**. If it still isn't good, delete its files and make a simpler new hack or use a
+library one. Test all new hacks together in one push, not one at a time.
 A simple video that looks right beats an ambitious one that doesn't.
 
 ### 5. Make the video (about 15 minutes)
@@ -126,6 +129,7 @@ it finishes. Look at `results/contact.jpg` from start to end with the same check
 `results/video.mp4` if it is installed: 1080x1920, with sound, 45 to 59 seconds. If a check fails, fix it and render
 once more, no more than that.
 
+The finished video is also published as release `video-<episode>`, where the daily posting task picks it up.
 When a video succeeds, GitHub adds its new hacks and objects to `main` by itself. Don't push to `main`.
 
 ### 6. Report

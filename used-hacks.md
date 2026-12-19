@@ -2,5 +2,14 @@
 
 | Video | Hacks |
 |---|---|
-| kitchen-1 (sample, not posted) | garlic-bowls, boil-over-spoon, jar-rubber-band, cookie-bread, frozen-grapes |
-| 2026-12-19-trial (trial, not posted) | bottle-yolk (new), garlic-bowls, cookie-bread, frozen-grapes, straw-strawberry (new) |
+| 2026-12-19 | bottle-yolk, garlic-bowls, cookie-bread, frozen-grapes, straw-strawberry |
+
+# Hacks already shown in the channel's earlier 2D videos (don't present as new)
+
+champagne spoon, wet paper towel around a drink, bread softens brown sugar, plastic wrap in the freezer, smashed baked
+potato, floss cuts cheesecake, salted ice water chills drinks, egg shaken in a jar, lime juice on frozen grapes, ice cube
+on a carpet dent, hair dryer on a sticker, rubber glove for pet hair, candle on a sticky drawer, foil and salt water for
+silver, conditioner on a shrunken sweater, tights on deodorant marks, body lotion for static, shampoo on grease, thick
+socks and hair dryer for tight shoes, dry-erase over permanent marker, ketchup on copper, walnut on a wood scratch,
+toothpaste in a nail hole, hair dryer on a water ring, parchment dough freeze, round cutter swirl on cookies, tortillas
+in a cookie tin, blanket on a windshield, socks on wiper blades
