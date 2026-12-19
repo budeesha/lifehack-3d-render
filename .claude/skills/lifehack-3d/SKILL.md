@@ -35,8 +35,10 @@ A new hack must pass every line:
 2. **Surprise:** a typical adult would say "wait, that works?".
 3. **Visible result:** a clear before and after that an animation can show.
 4. **Easy:** things most US homes have, and about 2 minutes of work.
-5. **Proof:** search the web and find a source that says someone tried it and it worked. Also search "<hack> doesn't
-   work" and drop it if a test failed. Put the URL in `sources`.
+5. **Proof:** open a page where the writer or a tester says they tried it and it worked. A page that only describes the
+   steps is not proof, and neither is a search-result summary: if the page won't open, find another or drop the hack.
+   Also search "<hack> doesn't work" and drop it if a fair test failed. List only pages you opened in `sources`, and
+   put anything the page says is needed (a clean bottle, a sturdy straw) into the `tip` or `why` line.
 6. **Safe:** no mixed cleaning chemicals, fire, electricity, medicine, or anything a child could be hurt copying.
 7. **Simple to build:** 1 to 3 objects made of rounded shapes, and one main movement.
 
@@ -97,15 +99,17 @@ last) and the ending's question. Vary the rest from the last videos:
 
 ### 4. Test pictures (about 4 minutes)
 Work on a branch whose name starts with `claude/`. Set `request.json` to
-`{ "mode": "test", "episode": "<name>", "hacks": ["<new ids>"] }`, commit, push, then run
+`{ "mode": "test", "episode": "<name>", "hacks": ["<new ids>"], "round": 1 }`, commit, push, then run
 ```bash
 bash tools/wait.sh
 ```
-It waits for the result of your last commit and downloads it to `results/`. If it reports that it is still waiting, run
+**GitHub only starts when `request.json` changes**, so raise `round` in every commit you want rendered.
+The script waits for the result of your last commit and downloads it to `results/`. If it reports that it is still waiting, run
 it again. On a failure, read `results/log.txt`.
 
 Open every `results/sheet-<id>.jpg` and check honestly, as a viewer who has the sound off:
 - Can you tell what each object is without the caption? Does the trick read clearly, and is the result obvious?
+- Is the thing that matters (the yolk, the core) big enough to notice on a phone at the moment it matters?
 - Is anything covering a face or mouth for more than a moment? Black shadows on a face?
 - Is anything floating, sunk into the table, poking through something, cut off at the edge, or overlapping a caption?
 - Do objects look as finished as the ones in the library hacks?
@@ -125,5 +129,5 @@ once more, no more than that.
 When a video succeeds, GitHub adds its new hacks and objects to `main` by itself. Don't push to `main`.
 
 ### 6. Report
-Give the title, the 5 hacks (mark the new ones), the source for each new one, how many test rounds each took, anything
+Give the title, the sentence in each source that says it was tested, the 5 hacks (mark the new ones), the source for each new one, how many test rounds each took, anything
 that looks imperfect, and the public video link that `tools/wait.sh` printed. Say plainly if something failed.

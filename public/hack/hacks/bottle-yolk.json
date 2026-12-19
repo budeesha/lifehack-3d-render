@@ -5,7 +5,7 @@
   "setup": 1.9,
   "lead": 2.4,
   "act": 2.2,
-  "tip": {"who": ["mia"], "say": "Squeeze an empty bottle right over the yolk.", "caption": ["Squeeze an empty", "bottle over the yolk"]},
+  "tip": {"who": ["mia"], "say": "Squeeze a clean, empty bottle over the yolk.", "caption": ["Squeeze a clean", "bottle over the yolk"]},
   "go": {"who": ["leo"], "say": "Now let go!", "caption": ["LET GO!"]},
   "win": {"who": ["leo", "mia"], "say": "Got it!", "caption": ["Got it!"]},
   "why": {"who": ["mia"], "say": "The bottle sucks the yolk right up.", "caption": ["The bottle sucks", "the yolk right up"]},
@@ -16,5 +16,5 @@
     {"sound": "squeak", "at": ["act0", 1.6], "d": 0.3, "f": [760], "vol": 0.07},
     {"sound": "plop", "at": ["act1", -0.15], "f": [260], "vol": 0.24}
   ],
-  "sources": ["https://www.sciencebuddies.org/stem-activities/go-suck-an-egg", "https://www.chowhound.com/2175683/egg-separating-trick-test/"]
+  "sources": ["https://www.chowhound.com/2175683/egg-separating-trick-test/"]
 }

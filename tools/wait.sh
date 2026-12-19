@@ -2,6 +2,9 @@
 # Waits (up to 9 minutes per call) for GitHub's result of the last commit, then downloads it to results/.
 SHA="${1:-$(git rev-parse HEAD)}"; URL="https://github.com/budeesha/lifehack-3d-render/releases/download/run-$SHA"
 get() { curl -fsSL -o "results/$1" "$URL/$1" 2>/dev/null; }
+if [ -z "$1" ] && ! git diff --name-only HEAD~1 HEAD | grep -qx request.json; then
+  echo "The last commit did not change request.json, so GitHub is not rendering it. Raise \"round\" in request.json, commit and push."; exit 1
+fi
 mkdir -p results
 for _ in $(seq 36); do
   if get status.json; then
