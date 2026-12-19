@@ -7,14 +7,14 @@
   'use strict';
   var H = window.HACK, K = H.kit, O = H.objects, ease = K.ease, pop = K.pop, sin = Math.sin;
   var q = new URLSearchParams(location.search);
-  var W = +(q.get('w') || 720), HT = +(q.get('h') || 1280), DUR = 10;
+  var W = +(q.get('w') || 720), HT = +(q.get('h') || 1280), DUR = 0;
   var out = document.getElementById('out'), ctx = out.getContext('2d');
   out.width = W; out.height = HT;
 
   var gl = document.createElement('canvas');
   var renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: q.get('aa') !== '0', preserveDrawingBuffer: true });
   renderer.setSize(W, HT, false);
-  var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, W / HT, 0.5, 40);
+  var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, W / HT, 0.3, 260);
 
   // Borrow the game's colour handling and baked sky reflections, but use a small indoor light set
   var skyScene = new THREE.Scene();
@@ -31,15 +31,13 @@
     scene.add(H.rooms.kitchen());
     var T = H.TABLE_Y, TZ = 0.98;
     function host(type, x) {
-      var rig = window.GAME.Units.createHost(type);
+      var rig = H.createHost(type);
       rig.group.position.set(x, 0.3, 0.02);
       rig.group.rotation.y = x < 0 ? 0.22 : -0.22;
-      rig.mouth = K.mesh(new THREE.SphereGeometry(0.05, 18, 12), K.mat(0x7A2E2A)); rig.mouth.castShadow = false;
-      rig.mouth.position.set(0, 0.125, 0.285); rig.head.add(rig.mouth);
       scene.add(rig.group); rig.side = x < 0 ? 1 : -1;
       return rig;
     }
-    var a = host('warrior', -0.66), b = host('mage', 0.66);
+    var a = host('leo', -0.64), b = host('mia', 0.64);
     function pose(r, t, talk, cheer, seed) {
       var p = t * 2.1 + seed;
       r.waist.rotation.set(0.05 + sin(p) * 0.02, 0, sin(p * 0.7) * 0.025);
@@ -47,7 +45,7 @@
       r.shoulderL.rotation.set(-0.45 - talk * (0.5 + 0.3 * sin(t * 6.5)) - cheer * 2.1, 0, cheer * 0.35);
       r.shoulderR.rotation.set(-0.45 - talk * (0.35 + 0.3 * sin(t * 5.2 + 1)) - cheer * 2.1, 0, -cheer * 0.35);
       var m = Math.max(talk * Math.abs(sin(t * 11 + seed) * sin(t * 4.3 + seed)), cheer * 0.75);
-      r.mouth.scale.set(0.95 - m * 0.2, 0.16 + m * 0.75, 0.3);
+      r.setFace(m, t, seed);
       r.group.position.y = 0.3 + cheer * Math.abs(sin(t * 7 + seed)) * 0.09;
     }
 
@@ -65,7 +63,7 @@
       pose(a, t, ease(t, 0.2, 0.5) - ease(t, 3.9, 4.2), ease(t, 7.5, 7.9), 0);
       pose(b, t, ease(t, 7.6, 7.9) * 0.4, ease(t, 7.7, 8.1), 2);
       var shut = ease(t, 3.6, 4.2), open = ease(t, 7.0, 7.5), shake = ease(t, 4.2, 4.5) - ease(t, 6.5, 6.9);
-      pair.position.set(sin(t * 31) * 0.07 * shake, T + shake * (0.3 + Math.abs(sin(t * 24)) * 0.16), TZ);
+      pair.position.set(sin(t * 31) * 0.07 * shake, T + shake * (0.05 + Math.abs(sin(t * 24)) * 0.12), TZ + shake * 0.12);
       pair.rotation.z = sin(t * 27) * 0.2 * shake;
       pair.scale.setScalar(1.12);
       top.visible = t > 3.3;
@@ -120,7 +118,7 @@
   function between(t, a, b) { return pop(t, a, 0.4) * (1 - ease(t, b - 0.2, b)); }
   function captions(t) {
     ctx.save(); ctx.scale(W / 720, HT / 1280);
-    label(['THE GARLIC', 'BOWL TRICK'], 205, 78, between(t, 0.1, 2.2), null, '#FFD93B');
+    label(['THE GARLIC', 'BOWL TRICK'], 205, 78, between(t, -2.5, 1.9), null, '#FFD93B');
     label(['Put the cloves', 'between two bowls'], 200, 50, between(t, 2.3, 4.4), '#FFFDF6', '#3B2413');
     label(['SHAKE IT!'], 200, 92, between(t, 4.5, 7.0), null, '#FFD93B');
     label(['Peeled!'], 170, 92, between(t, 7.3, 99), null, '#8FE36B');
@@ -134,12 +132,31 @@
     var g = K.mesh(new THREE.CircleGeometry(3, 40), K.mat(0xF3D9A4)); g.rotation.x = -Math.PI / 2; scene.add(g);
     update = function (t) { obj.rotation.y = t * Math.PI / 2; camera.position.set(0, 0.95, 2.6); camera.lookAt(0, 0.28, 0); };
     captions = function () {};
-  } else update = contents();
+  } else {
+    // Kitchen time starts a little in, because the title is already up during the fly-in
+    var SKIP = 0.9, flash = 0, showRoom = contents(), showIsland = null, roomTime;
+    DUR = H.INTRO + 10 - SKIP;
+    update = function (t) {
+      roomTime = t - H.INTRO + SKIP;
+      flash = ease(t, H.INTRO - 0.35, H.INTRO - 0.04) * (1 - ease(t, H.INTRO, H.INTRO + 0.4));
+      if (t < H.INTRO) {
+        if (!showIsland) showIsland = H.island(skyScene, camera);
+        showIsland(t); return skyScene;
+      }
+      if (camera.fov !== 30) { camera.fov = 30; camera.updateProjectionMatrix(); }
+      showRoom(roomTime); return scene;
+    };
+    var drawCaptions = captions;
+    captions = function (t) {
+      if (flash > 0) { ctx.globalAlpha = flash; ctx.fillStyle = '#FFE9BC'; ctx.fillRect(0, 0, W, HT); ctx.globalAlpha = 1; }
+      drawCaptions(roomTime);
+    };
+  }
 
   H.duration = DUR;
-  H.frame = function (t) { update(t); renderer.render(scene, camera); ctx.drawImage(gl, 0, 0, W, HT); captions(t); };
+  H.frame = function (t) { renderer.render(update(t) || scene, camera); ctx.drawImage(gl, 0, 0, W, HT); captions(t); };
   H.jpeg = function (t) { H.frame(t); return out.toDataURL('image/jpeg', 0.93); };
   H.info = function () { var g = renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return { gpu: x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?', calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; };
-  H.frame(0); H.ready = true;
+  H.frame(H.INTRO); H.ready = true;
   if (q.get('play') !== null) (function loop(ms) { H.frame(ms / 1000 % DUR); requestAnimationFrame(loop); })(0);
 })();
