@@ -15,5 +15,5 @@
     {"sound": "plop", "at": ["act0", 0.3], "count": 6, "every": 0.14, "f": [380, 480, 580, 430, 530, 630], "vol": 0.17},
     {"sound": "bell", "at": ["win", 0.12], "f": [2350], "vol": 0.1}
   ],
-  "sources": ["https://blog.thenibble.com/2021/07/12/use-frozen-grapes-for-ice-cubes/"]
+  "sources": ["https://improvisedlife.com/2011/08/29/dept-of-chill-wine-friendly-grape-ice-cubes/"]
 }
