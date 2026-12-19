@@ -79,6 +79,7 @@
       pair.rotation.z = sin(s * 27) * 0.2 * shake;
       pair.scale.setScalar(1.12);
       top.visible = t > 3.3;
+      top.traverse(function (o) { if (o.isMesh) o.castShadow = shut > 0.97; }); // a lowering bowl would black out a face
       top.position.set(open * 0.72, 0.68 + (1 - shut) * 1.1 + sin(open * Math.PI) * 0.35 - open * 0.68 + open * 0.34, open * 0.02);
       top.position.y = Math.max(top.position.y, 0.34);
       var peeled = t > 5.6;
