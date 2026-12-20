@@ -1,0 +1,18 @@
+{
+  "name": ["NO ONION", "TEARS"],
+  "color": "#9C3A86",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 2.3,
+  "tip": {"who": ["leo"], "say": "Onions make you cry? Grab a wet paper towel.", "caption": ["Grab a wet", "paper towel"]},
+  "go": {"who": ["mia"], "say": "Lay it by the board.", "caption": ["LAY IT CLOSE!"]},
+  "win": {"who": ["leo"], "say": "Dry eyes!", "caption": ["Dry eyes!"]},
+  "why": {"who": ["mia"], "say": "The damp towel helps catch the onion fumes.", "caption": ["The damp towel helps", "catch the fumes"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.45], "count": 3, "every": 0.42, "f": [1500, 1400, 1550], "vol": 0.12},
+    {"sound": "plop", "at": ["go", -0.15], "f": [260], "vol": 0.2},
+    {"sound": "knock", "at": ["act0", 0.2], "count": 6, "every": 0.42, "f": [1500, 1400, 1550, 1450, 1500, 1400], "vol": 0.12}
+  ],
+  "sources": ["https://diyjoy.com/5-viral-kitchen-hacks-tested/"]
+}

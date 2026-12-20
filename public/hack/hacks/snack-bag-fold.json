@@ -1,0 +1,19 @@
+{
+  "name": ["SEAL A BAG", "NO CLIP"],
+  "color": "#D8322E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 2.3,
+  "tip": {"who": ["mia"], "say": "Fold both top corners in first.", "caption": ["Fold both top", "corners in first"]},
+  "go": {"who": ["leo"], "say": "Now roll it down tight.", "caption": ["ROLL IT DOWN!"]},
+  "win": {"who": ["mia"], "say": "Nothing spills!", "caption": ["Nothing spills!"]},
+  "why": {"who": ["leo"], "say": "The folded corners lock the roll.", "caption": ["The folded corners", "lock the roll"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.8], "count": 2, "every": 0.15, "f": [520, 460], "vol": 0.14},
+    {"sound": "hiss", "at": ["go", -0.6], "d": 0.6, "f": [1400], "vol": 0.05},
+    {"sound": "squeak", "at": ["act0", 0.1], "count": 4, "every": 0.4, "d": 0.12, "f": [900, 1000, 1100, 1200], "vol": 0.05},
+    {"sound": "knock", "at": ["open", 0.5], "count": 3, "every": 0.14, "f": [700, 760, 700], "vol": 0.1}
+  ],
+  "sources": ["https://diyjoy.com/5-viral-kitchen-hacks-tested/"]
+}
