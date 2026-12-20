@@ -1,0 +1,18 @@
+{
+  "name": ["UNCLOG A", "SPICE JAR"],
+  "color": "#6A4FC2",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 2.4,
+  "tip": {"who": ["mia"], "say": "Clumpy seasoning? Flip the jar upside down.", "caption": ["Clumpy seasoning?", "Flip the jar over"]},
+  "go": {"who": ["leo"], "say": "Twist the cap back and forth.", "caption": ["TWIST THE CAP"]},
+  "win": {"who": ["mia"], "say": "It pours!", "caption": ["It pours!"]},
+  "why": {"who": ["leo"], "say": "Twisting breaks up the clumps at the holes.", "caption": ["Twisting breaks up", "the clumps"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 1.05], "count": 4, "every": 0.14, "f": [700, 650, 700, 650], "vol": 0.1},
+    {"sound": "squeak", "at": ["act0", 0.05], "count": 5, "every": 0.22, "d": 0.12, "f": [520, 600, 520, 600, 520], "vol": 0.06},
+    {"sound": "hiss", "at": ["act0", 0.5], "d": 2.0, "f": [4200], "vol": 0.05}
+  ],
+  "sources": ["https://www.thekitchn.com/2022-best-viral-cooking-tips-23481045"]
+}

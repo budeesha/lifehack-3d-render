@@ -1,0 +1,19 @@
+{
+  "name": ["STUCK LID?", "USE A SPOON"],
+  "color": "#2E8B57",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Lid won't budge? Grab a metal spoon.", "caption": ["Lid won't budge?", "Grab a metal spoon"]},
+  "go": {"who": ["mia"], "say": "Pry under the edge.", "caption": ["PRY UNDER THE EDGE"]},
+  "win": {"who": ["leo"], "say": "It's open!", "caption": ["It's open!"]},
+  "why": {"who": ["mia"], "say": "Prying lets air in and breaks the seal.", "caption": ["Air gets in and", "breaks the seal"]},
+  "sfx": [
+    {"sound": "squeak", "at": ["start", 0.35], "d": 0.25, "f": [300], "vol": 0.08},
+    {"sound": "knock", "at": ["go", -0.2], "f": [2400], "vol": 0.12},
+    {"sound": "plop", "at": ["act0", 0.95], "f": [520], "vol": 0.3},
+    {"sound": "squeak", "at": ["act0", 1.45], "count": 3, "every": 0.35, "d": 0.18, "f": [360, 420, 480], "vol": 0.06}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}

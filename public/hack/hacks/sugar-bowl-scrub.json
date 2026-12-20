@@ -1,0 +1,20 @@
+{
+  "name": ["CLEAN A", "STAINED BOWL"],
+  "color": "#D8452A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Add sugar, ice and a squirt of dish soap.", "caption": ["Add sugar, ice", "and dish soap"]},
+  "go": {"who": ["leo"], "say": "Add water and let it soak.", "caption": ["ADD WATER, SOAK"]},
+  "win": {"who": ["mia"], "say": "Stain is gone!", "caption": ["Stain is gone!"]},
+  "why": {"who": ["leo"], "say": "Sugar grains gently scrub the stain away.", "caption": ["Sugar grains gently", "scrub it away"]},
+  "beats": ["1 HOUR", "2 HOURS"],
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.3], "d": 0.9, "f": [5200], "vol": 0.05},
+    {"sound": "knock", "at": ["tip", 1.1], "count": 3, "every": 0.18, "f": [1900, 2100, 2000], "vol": 0.13},
+    {"sound": "hiss", "at": ["go", -0.5], "d": 1.0, "f": [900], "vol": 0.06},
+    {"sound": "squeak", "at": ["act1", -0.7], "count": 4, "every": 0.2, "d": 0.12, "f": [700, 820, 700, 820], "vol": 0.06}
+  ],
+  "sources": ["https://www.thekitchn.com/showdown-stained-plastic-containers-23103187"]
+}
