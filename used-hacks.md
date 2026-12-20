@@ -5,6 +5,7 @@
 | 2026-12-19 | bottle-yolk, garlic-bowls, cookie-bread, frozen-grapes, straw-strawberry |
 | 2026-12-20 | no-cut-lemon, candle-freezer, rubber-band-screw, ice-ladle, mango-glass |
 | 2026-12-20-c | sugar-bowl-scrub, spoon-jar-lid, spice-twist, cold-bottle-bed, banana-box |
+| 2026-12-20-b | snack-bag-fold, onion-towel, olive-oil-steel, binder-clip-cables, lemon-water-jar |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

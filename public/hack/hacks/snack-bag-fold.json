@@ -5,7 +5,7 @@
   "setup": 1.8,
   "lead": 2.3,
   "act": 2.3,
-  "tip": {"who": ["mia"], "say": "No clip? Fold both corners in first.", "caption": ["Fold both", "corners in first"]},
+  "tip": {"who": ["mia"], "say": "Fold both top corners in first.", "caption": ["Fold both top", "corners in first"]},
   "go": {"who": ["leo"], "say": "Now roll it down tight.", "caption": ["ROLL IT DOWN!"]},
   "win": {"who": ["mia"], "say": "Nothing spills!", "caption": ["Nothing spills!"]},
   "why": {"who": ["leo"], "say": "The folded corners lock the roll.", "caption": ["The folded corners", "lock the roll"]},
