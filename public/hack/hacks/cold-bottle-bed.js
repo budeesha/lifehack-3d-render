@@ -9,6 +9,7 @@
     var bed = new THREE.Group(); bed.position.x = BX; g.add(bed);
     bed.add(mesh(K.roundBox(0.86, 0.08, 0.56, 0.03), mat(0x9A5B2E, 'wood'), 0, 0.04, 0));
     bed.add(mesh(K.roundBox(0.82, 0.08, 0.52, 0.035), mat(0xFFFFFF), 0, 0.12, 0));
+    bed.add(mesh(K.roundBox(0.07, 0.36, 0.58, 0.03), mat(0x9A5B2E, 'wood'), -0.43, 0.18, 0)); bed.add(mesh(K.roundBox(0.06, 0.2, 0.58, 0.03), mat(0x9A5B2E, 'wood'), 0.43, 0.1, 0));
     var pillow = mesh(K.roundBox(0.2, 0.08, 0.4, 0.04), mat(0xFFF3DC, 'gloss'), -0.29, 0.2, 0); bed.add(pillow);
     var warm = new THREE.Color(0xE8552A).convertSRGBToLinear(), cool = new THREE.Color(0x3FA7E8).convertSRGBToLinear();
     var bmat = mat(0xE8552A).clone(), blanket = mesh(K.roundBox(0.56, 0.05, 0.56, 0.024), bmat, 0.14, 0.185, 0); bed.add(blanket);

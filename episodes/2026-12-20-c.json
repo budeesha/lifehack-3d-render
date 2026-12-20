@@ -1,6 +1,6 @@
 {
   "title": ["5 EVERYDAY", "FIXES"],
-  "hook": {"who": ["leo"], "say": "Stained bowl? Don't throw it out!"},
+  "hook": {"who": ["leo"], "say": "Tomato stains? Don't toss that bowl!"},
   "hacks": ["sugar-bowl-scrub", "spoon-jar-lid", "spice-twist", "cold-bottle-bed", "banana-box"],
   "outro": {"ask": {"who": ["mia"], "say": "Which fix do you need most?", "caption": ["Which fix do", "you need most?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
   "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},

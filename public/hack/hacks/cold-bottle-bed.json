@@ -5,7 +5,7 @@
   "setup": 2.2,
   "lead": 2.7,
   "act": 2.6,
-  "tip": {"who": ["leo"], "say": "Hot night? Chill a rubber bottle of cold water.", "caption": ["Chill a rubber bottle", "of cold water"]},
+  "tip": {"who": ["leo"], "say": "Too hot? Chill a rubber bottle of cold water.", "caption": ["Chill a rubber bottle", "of cold water"]},
   "go": {"who": ["mia"], "say": "Slip it under the sheets.", "caption": ["UNDER THE SHEETS"]},
   "win": {"who": ["mia"], "say": "So cool!", "caption": ["So cool!"]},
   "why": {"who": ["leo"], "say": "The cold water pulls heat out of the bed.", "caption": ["Cold water pulls", "heat out of the bed"]},
