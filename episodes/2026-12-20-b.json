@@ -1,6 +1,6 @@
 {
   "title": ["5 GENIUS", "HOME HACKS"],
-  "hook": {"who": ["leo"], "say": "Lost your chip clip? No problem!"},
+  "hook": {"who": ["leo"], "say": "No chip clip? No problem!"},
   "hacks": ["snack-bag-fold", "onion-towel", "olive-oil-steel", "binder-clip-cables", "lemon-water-jar"],
   "outro": {"ask": {"who": ["mia"], "say": "Which hack is your favorite?", "caption": ["Which hack is", "your favorite?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
   "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},

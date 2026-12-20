@@ -35,7 +35,7 @@
       var up = ease(s, p1a + 0.2, p1a + 0.6) * (1 - ease(s, c.go - 0.6, c.go - 0.1)), side = ease(s, c.act0 + 0.15, c.act0 + 0.5) * (1 - ease(s, c.win + 0.4, c.win + 1.0));
       for (i = 0; i < 12; i++) {
         var p = (s * 0.7 + i / 12) % 1, x, y, z = (i % 3 - 1) * 0.05, k;
-        if (up > 0) { x = KX + 0.06 + sin(p * 6 + i) * 0.05; y = 0.3 + p * 0.65; k = up * sin(p * Math.PI) * (0.7 + p * 0.7); }
+        if (up > 0) { x = KX - 0.02 + sin(p * 6 + i) * 0.05; y = 0.3 + p * 0.38; k = up * sin(p * Math.PI) * (0.7 + p * 0.7); }
         else { var q = p; x = lerp(KX - 0.05, TX, q); y = 0.32 + sin(q * Math.PI) * 0.16 - q * 0.26; k = side * sin(Math.min(1, q * 1.3) * Math.PI) * (1.1 - q * 0.5); }
         fumes.set(i, x, y, z, Math.max(1e-3, k));
       }

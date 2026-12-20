@@ -20,7 +20,7 @@
     var no = O.badge(false), yes = O.badge(true); g.add(no, yes); g.scale.setScalar(1.18); var up = V(0, 0, 1);
     return { group: g, zoom: 0.95, update: function (s, c) {
       var L = c.act1 - c.act0;
-      clips.forEach(function (q, k) { var t = c.tip + 0.7 + k * 0.3; q.visible = s > t - 0.45; q.position.y = drop(s, t, TOP - 0.06, 0.5); shadows(q, s > t); });
+      clips.forEach(function (q, k) { var t = c.tip + 0.7 + k * 0.3; q.visible = s > t - 0.45; q.position.y = drop(s, t, TOP - 0.06, 0.25); shadows(q, s > t); });
       XS.forEach(function (x, k) {
         var u = ease(s, c.act0 + k * L * 0.28, c.act0 + k * L * 0.28 + L * 0.36), m = mess[k];
         var end = V(lerp(m[3].x, x, u), lerp(m[3].y, TOP + 0.15, u) + sin(u * Math.PI) * 0.22, lerp(m[3].z, EDGE + 0.02, u));

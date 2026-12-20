@@ -20,7 +20,7 @@
       var L = c.act1 - c.act0, lean = ease(s, c.tip + 0.2, c.tip + 0.8) * (1 - ease(s, c.tip + 1.5, c.tip + 2.0));
       var squeeze = ease(s, c.go - 0.7, c.go + 0.1), fold = ease(s, c.act0, c.act0 + L * 0.35), rl = ease(s, c.act0 + L * 0.35, c.act0 + L * 0.8), tuck = ease(s, c.act0 + L * 0.8, c.act1);
       var flip = ease(s, c.open - 0.1, c.open + 0.45) * (1 - ease(s, c.why - 0.1, c.why + 0.5)), shake = flip > 0.95 ? sin(s * 24) * 0.12 : 0;
-      bag.position.set(0, 0.3 + flip * 0.12, 0); bag.rotation.set(0, 0, lean * 0.75 + flip * Math.PI + shake); shadows(bag, flip === 0);
+      bag.position.set(0, 0.3 + flip * 0.12, 0); bag.rotation.set(0, 0, lean * 0.75 + flip * 2.6 + shake); shadows(bag, flip === 0);
       body.scale.set(1, 1, 1 - squeeze * 0.25 + tuck * 0.05 * sin(tuck * Math.PI));
       corners.forEach(function (p, k) { var d = k ? 1 : -1; p.rotation.z = -d * fold * 2.0; p.scale.set(1, 1 - rl * 0.6, 1 - squeeze * 0.2); p.position.y = 0.47 - rl * 0.0; p.visible = rl < 0.98; });
       top.scale.set(1, Math.max(0.05, 1 - rl * 0.95), 1 - squeeze * 0.2); top.position.y = lerp(0.58, 0.49, rl); top.visible = rl < 0.98;

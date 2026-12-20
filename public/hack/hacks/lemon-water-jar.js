@@ -12,9 +12,9 @@
     var spots = many(new THREE.SphereGeometry(0.022, 8, 6), mat(0x7E6A2A), 10), sp = []; for (i = 0; i < 10; i++) sp.push([(r() - 0.5) * 0.4, r() * 2.4 - 0.2]); loose.add(spots);
     // jar of water with three lemons
     var jar = new THREE.Group(); jar.position.x = JX; g.add(jar);
-    var water = mesh(new THREE.CylinderGeometry(0.205, 0.195, 0.42, 36), clear(0x5EC8F2, 0.26), 0, 0.235, 0); jar.add(water);
+    var water = mesh(new THREE.CylinderGeometry(0.205, 0.195, 0.42, 36), clear(0x5EC8F2, 0.2), 0, 0.235, 0); jar.add(water);
     var ins = [[-0.06, 0.11, 0.03, 0.5], [0.07, 0.25, -0.02, -0.6], [-0.02, 0.39, 0.02, 1.5]].map(function (p) { var l = O.lemon({ centred: true }); l.children[0].material = mat(0xFFC400, 'gloss'); l.userData.p = p; jar.add(l); return l; });
-    jar.add(mesh(K.lathe([[0, 0], [0.2, 0], [0.225, 0.03], [0.228, 0.5], [0.21, 0.54]], 40), clear(0xDFF3FF, 0.2)));
+    jar.add(mesh(K.lathe([[0, 0], [0.2, 0], [0.225, 0.03], [0.228, 0.5], [0.21, 0.54]], 40), clear(0xBFE6FF, 0.14)));
     var lid = mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.07, 36), mat(0x2FA35A, 'gloss')); jar.add(lid);
     var bub = many(new THREE.SphereGeometry(0.022, 10, 8), mat(0xEAF8FF, 'gloss'), 8); jar.add(bub); bub.castShadow = false;
     var flake = new THREE.Group(); for (i = 0; i < 3; i++) { var b = mesh(K.roundBox(0.2, 0.035, 0.03, 0.014), mat(0x38A8E8, 'gloss')); b.rotation.z = i * Math.PI / 3; flake.add(b); } K.shadows(flake, false); g.add(flake);
