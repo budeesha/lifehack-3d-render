@@ -1,0 +1,9 @@
+{
+  "title": ["5 EVERYDAY", "FIXES"],
+  "hook": {"who": ["leo"], "say": "Stained bowl? Don't throw it out!"},
+  "hacks": ["sugar-bowl-scrub", "spoon-jar-lid", "spice-twist", "cold-bottle-bed", "banana-box"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which fix do you need most?", "caption": ["Which fix do", "you need most?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["bowl", "spoon", "spiceJar", "rubberBottle", "banana"], "wall": "#ECE3F6", "tiles": "#F7D9A0", "cabinets": "#4E6BB8", "leo_top": "#E0632F", "leo_hat": "#1F9E8A", "mia_top": "#7A58C9", "mia_apron": "#FFF1C9"},
+  "style": {"music_mood": "lofi", "progression": "jazzy", "bpm": 90, "music_transpose": 2, "seed": 31, "band_from_bar": 1, "melody_from_bar": 2}
+}

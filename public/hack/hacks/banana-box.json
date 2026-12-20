@@ -1,0 +1,19 @@
+{
+  "name": ["KEEP BANANAS", "YELLOW"],
+  "color": "#E0A800",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Put a ripe banana in an airtight box.", "caption": ["Put the banana in", "an airtight box"]},
+  "go": {"who": ["leo"], "say": "Snap the lid shut.", "caption": ["SNAP IT SHUT"]},
+  "win": {"who": ["mia"], "say": "Still yellow!", "caption": ["Still yellow!"]},
+  "why": {"who": ["leo"], "say": "Less fresh air slows down the browning.", "caption": ["Less air slows", "the browning"]},
+  "beats": ["DAY 1", "DAY 2", "DAY 3"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.3], "f": [300], "vol": 0.18},
+    {"sound": "knock", "at": ["go", 0.35], "f": [900], "vol": 0.26},
+    {"sound": "knock", "at": ["go", 0.45], "f": [1100], "vol": 0.2}
+  ],
+  "sources": ["https://www.thedailymeal.com/1521021/best-banana-ripening-process-aluminum-foil/"]
+}

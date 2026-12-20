@@ -168,6 +168,50 @@
       var b = K.ball(1, mat(0xEE7A2C, 'gloss'), 0, 0.2, 0), r = K.ball(1, mat(0x86B83C, 'gloss'), -0.1, 0.235, 0), leaf = K.ball(1, mat(0x5FA012), 0.29, 0.36, 0), stem = mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.08, 10), mat(0x7A5A30), 0.23, 0.33, 0);
       b.scale.set(0.28, 0.2, 0.2); r.scale.set(0.16, 0.155, 0.165); leaf.scale.set(0.09, 0.018, 0.04); stem.rotation.z = -0.5; return group([b, r, stem, leaf]);
     },
+    /** Metal spoon lying along x, bowl toward -x, centred on its middle (y = 0). */
+    spoon: function (o) {
+      var steel = mat((o && o.color) || 0xC3CDD8, 'metal').clone(); steel.side = THREE.DoubleSide;
+      var cup = mesh(new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), steel, -0.2, 0, 0); cup.scale.set(0.11, 0.035, 0.075); cup.rotation.x = Math.PI;
+      var handle = mesh(K.roundBox(0.36, 0.024, 0.05, 0.011), steel, 0.08, 0.012, 0);
+      var end = mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.024, 20), steel, 0.26, 0.012, 0);
+      return group([cup, handle, end]);
+    },
+    /** Spice jar standing up, white sifter cap on top (y = 0.36 .. 0.42). o.fill colour of the spice. */
+    spiceJar: function (o) {
+      o = o || {};
+      var holes = K.many(new THREE.CylinderGeometry(0.016, 0.016, 0.012, 10), mat(0x5A4636), 7), i;
+      for (i = 0; i < 7; i++) holes.set(i, i ? Math.cos(i) * 0.055 : 0, 0.422, i ? Math.sin(i) * 0.055 : 0, 1);
+      return group([
+        mesh(K.lathe([[0, 0.02], [0.105, 0.02], [0.115, 0.06], [0.115, 0.28], [0, 0.29]], 28), mat(o.fill || 0xC8501E)),
+        mesh(K.lathe([[0, 0], [0.12, 0], [0.135, 0.04], [0.135, 0.33], [0.12, 0.36]], 28), clear(0xE6F6FF, 0.3)),
+        mesh(new THREE.CylinderGeometry(0.128, 0.13, 0.065, 28), mat(o.cap || 0xFFFFFF, 'gloss'), 0, 0.39, 0),
+        holes
+      ]);
+    },
+    /** Curved toy banana lying on the table, ends up. Returns a part named peel (recolour it to ripen). */
+    banana: function () {
+      var curve = new THREE.CatmullRomCurve3([K.V(-0.27, 0.16, 0), K.V(-0.15, 0.07, 0), K.V(0, 0.055, 0), K.V(0.15, 0.07, 0), K.V(0.26, 0.15, 0)]);
+      var tube = new THREE.TubeGeometry(curve, 30, 0.062, 14, false), p = tube.attributes.position, v = new THREE.Vector3(), i;
+      for (i = 0; i < p.count; i++) { // taper the ends
+        v.fromBufferAttribute(p, i); var u = (v.x + 0.27) / 0.53, k = Math.min(1, Math.sin(Math.max(0, Math.min(1, u)) * Math.PI) * 1.6 + 0.25), c = curve.getPoint(Math.max(0, Math.min(1, u)));
+        p.setXYZ(i, c.x + (v.x - c.x) * k, c.y + (v.y - c.y) * k, c.z + (v.z - c.z) * k);
+      }
+      tube.computeVertexNormals();
+      var peel = mat(0xFFD21F, 'gloss').clone(), b = mesh(tube, peel); b.name = 'peel';
+      var stem = mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.08, 10), mat(0x6E8A2A), 0.3, 0.19, 0); stem.rotation.z = -0.7;
+      var tip = K.ball(0.02, mat(0x3A2A1A), -0.285, 0.175, 0);
+      return group([b, stem, tip]);
+    },
+    /** Rubber hot water bottle lying flat, neck toward +x. o.color. Part named rubber. */
+    rubberBottle: function (o) {
+      o = o || {};
+      var rub = mat(o.color || 0x2F8FE0, 'gloss').clone(), body = mesh(K.roundBox(0.36, 0.075, 0.26, 0.036), rub, 0, 0.04, 0); body.name = 'rubber';
+      var ribs = K.many(K.roundBox(0.03, 0.02, 0.2, 0.009), rub, 5), i;
+      for (i = 0; i < 5; i++) ribs.set(i, -0.12 + i * 0.06, 0.08, 0, 1);
+      var neck = mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.09, 18), rub, 0.215, 0.04, 0); neck.rotation.z = Math.PI / 2;
+      var cap = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 18), mat(0xFFFFFF, 'gloss'), 0.27, 0.04, 0); cap.rotation.z = Math.PI / 2;
+      return group([body, ribs, neck, cap]);
+    },
     hairDryer: function () {
       var body = mesh(K.lathe([[0, -0.2], [0.12, -0.19], [0.155, -0.08], [0.14, 0.06], [0.095, 0.16], [0.095, 0.3]], 32), mat(0xE8627C, 'gloss'), 0, 0.46, 0); body.rotation.z = -Math.PI / 2;
       var nozzle = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 28), mat(0x343A46), 0.32, 0.46, 0); nozzle.rotation.z = Math.PI / 2;
