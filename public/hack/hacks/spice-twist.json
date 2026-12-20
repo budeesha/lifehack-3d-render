@@ -5,7 +5,7 @@
   "setup": 2.0,
   "lead": 2.5,
   "act": 2.4,
-  "tip": {"who": ["mia"], "say": "Spice stuck? Flip the jar upside down.", "caption": ["Spice stuck? Flip", "the jar upside down"]},
+  "tip": {"who": ["mia"], "say": "Clumpy seasoning? Flip the jar upside down.", "caption": ["Clumpy seasoning?", "Flip the jar over"]},
   "go": {"who": ["leo"], "say": "Twist the cap back and forth.", "caption": ["TWIST THE CAP"]},
   "win": {"who": ["mia"], "say": "It pours!", "caption": ["It pours!"]},
   "why": {"who": ["leo"], "say": "Twisting breaks up the clumps at the holes.", "caption": ["Twisting breaks up", "the clumps"]},
