@@ -13,13 +13,14 @@ anywhere** unless the request that started this run says so.
 |---|---|
 | `public/hack/hacks/<id>.json` + `<id>.js` | One hack: words, timing and sound effects, plus its 3D animation. **This is the library.** |
 | `public/hack/objects.js` | Shared objects (bowl, jar, pot, sponge, ice cube, hair dryer...). Add reusable ones here. |
+| `public/hack/models.js` + `models/*.glb` | Ready-made 3D models, used like the shared objects. See "Ready-made models" in step 2. |
 | `public/hack/kit.js` | Shapes, materials and animation helpers. Read it before writing any 3D code. |
 | `episodes/<name>.json` | One video: title, list of 5 hack ids, ending, colors, music |
 | `used-hacks.md` | What was used in which video |
 | `request.json` | What GitHub should make when you push |
 
 Only change those library files, `episodes/`, `used-hacks.md` and `request.json`. Don't change the workflow, the
-renderer, `kit.js`, `scene.js`, `hosts.js` or the sound scripts: a mistake there breaks every later video. If one of
+renderer, `models.js`, the files in `models/`, `kit.js`, `scene.js`, `hosts.js` or the sound scripts: a mistake there breaks every later video. If one of
 them has a fault, stop and report it.
 
 ## Steps
@@ -98,7 +99,7 @@ Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something 
 - Helpers: `ease(s, from, to)` gives 0 to 1. `drop(s, landTime, y, height)` drops something in. `K.pop` pops in with a
   bounce. `many(geometry, material, count).set(i, x, y, z, size)` for crowds. `clear(hex, opacity)` for glass and liquid.
 - Look: rounded, chunky toy shapes with `K.roundBox`, `K.lathe`, spheres and thick tubes, bright matte or `gloss`
-  colors. No thin flat shapes, sharp edges, lettering, logos, brands or outside files. Exaggerate sizes: a garlic
+  colors. No thin flat shapes, sharp edges, lettering, logos, brands or outside files (the models in `models/` are fine). Exaggerate sizes: a garlic
   clove is 0.15 m.
 - Size: the main object 0.4 to 0.9 m wide and **at most 0.75 m tall**, or it hides faces. The hosts' faces are at about
   x = ±0.6, y = 0.65 to 1.1, so wide objects standing at the side (a freezer, a box) stay under 0.6 m tall, and flying things should pass at x = 0 or come from the side below y = 0.6.
@@ -110,6 +111,13 @@ Good examples: `frozen-grapes` (two things compared), `cookie-bread` (something 
   reads best.
 - Under about 60 separate meshes and 60,000 triangles. Use `many` for more than 8 copies.
 
+**Ready-made models.** `H.objects.mug(o)` and the others named in `LIST` in `models.js` work like shared objects. Use one
+when a hack needs that object, instead of building your own. `o.hide: ['part']` leaves parts out, `o.colors: { part: 0xRRGGBB }`
+recolors them, and `object.getObjectByName('part')` finds a part to move. The owner adds new models.
+- `mug`: 0.48 wide, 0.42 tall, handle toward +x. Parts: `mug_body`, `mug_handle`, `mug_rim`, `coffee`, `coffee_foam`. The camera
+  can't see the drink behind the rim: raise `coffee` and `coffee_foam` by 0.05, or tilt the mug toward the camera, when it
+  matters. For an empty mug, hide both.
+
 Run `node --check` on each new file.
 
 ### 3. Write the episode
@@ -117,7 +125,7 @@ Copy the newest dated file in `episodes/` to `episodes/<date>.json` (for example
 lines), the `hook` (8 words or fewer, and it must fit this video), the 5 hack ids (most surprising first, second best
 last) and the ending's question. Vary the rest from the last videos:
 - `look`: `wall`, `tiles`, `cabinets`, `leo_top`, `leo_hat`, `mia_top`, `mia_apron` (hex; light wall, clothes that stand
-  out from it), and `table`: 5 object names from `objects.js` for the closing shot, matching the hacks.
+  out from it), and `table`: 5 object names from `objects.js` or `models.js` for the closing shot, matching the hacks.
 - `style`: `music_mood` (`piano`, `lofi`, `pluck`, `bright`, `marimba`), `progression` (`pop`, `chill`, `jazzy`), `bpm`
   84-112, `music_transpose` -3 to 3, `seed`.
 - Leave `voices` as they are. They belong to Leo and Mia.
