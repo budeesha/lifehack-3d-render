@@ -1,0 +1,9 @@
+{
+  "title": ["5 GENIUS", "HOME HACKS"],
+  "hook": {"who": ["leo"], "say": "Lost your chip clip? No problem!"},
+  "hacks": ["snack-bag-fold", "onion-towel", "olive-oil-steel", "binder-clip-cables", "lemon-water-jar"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which hack is your favorite?", "caption": ["Which hack is", "your favorite?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["snackBag", "onion", "steelPot", "binderClip", "jar"], "wall": "#E4F3E2", "tiles": "#F4C3B6", "cabinets": "#9A5A34", "leo_top": "#2F6FD6", "leo_hat": "#F2B705", "mia_top": "#E2553A", "mia_apron": "#FFF4DC"},
+  "style": {"music_mood": "marimba", "progression": "chill", "bpm": 98, "music_transpose": -2, "seed": 47, "band_from_bar": 1, "melody_from_bar": 2}
+}

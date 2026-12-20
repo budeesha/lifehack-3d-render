@@ -1,0 +1,19 @@
+{
+  "name": ["KEEP LEMONS", "JUICY"],
+  "color": "#E0A800",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Put whole lemons in a jar of cold water.", "caption": ["Whole lemons in a", "jar of cold water"]},
+  "go": {"who": ["leo"], "say": "Seal it and chill it.", "caption": ["SEAL AND CHILL!"]},
+  "win": {"who": ["mia"], "say": "Still juicy!", "caption": ["Still juicy!"]},
+  "why": {"who": ["leo"], "say": "The water keeps air out. Change it every few days.", "caption": ["Water keeps air out.", "Change it often"]},
+  "beats": ["2 WEEKS", "1 MONTH"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.6], "count": 3, "every": 0.3, "f": [330, 300, 360], "vol": 0.22},
+    {"sound": "knock", "at": ["go", 0.1], "f": [900], "vol": 0.24},
+    {"sound": "hiss", "at": ["act0", 0.2], "d": 0.8, "f": [3600], "vol": 0.04}
+  ],
+  "sources": ["https://www.lemon8-app.com/@paigejulianaaa/7293301691726496262?region=us"]
+}

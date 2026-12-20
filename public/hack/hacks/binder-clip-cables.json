@@ -1,0 +1,18 @@
+{
+  "name": ["TAME YOUR", "CABLES"],
+  "color": "#2F7FE0",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Clip binder clips along the table edge.", "caption": ["Clip binder clips", "along the edge"]},
+  "go": {"who": ["leo"], "say": "Thread each cable through.", "caption": ["THREAD THEM!"]},
+  "win": {"who": ["mia"], "say": "So tidy!", "caption": ["So tidy!"]},
+  "why": {"who": ["leo"], "say": "The metal arms hold each cable end in place.", "caption": ["The metal arms", "hold each cable"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.7], "count": 3, "every": 0.3, "f": [1800, 1950, 2100], "vol": 0.14},
+    {"sound": "plop", "at": ["act0", 0.5], "count": 3, "every": 0.78, "f": [520, 600, 680], "vol": 0.14},
+    {"sound": "knock", "at": ["act0", 0.95], "count": 3, "every": 0.78, "f": [2200, 2300, 2400], "vol": 0.1}
+  ],
+  "sources": ["https://medium.com/@atunt/i-tried-5-viral-life-hacks-heres-what-actually-worked-c12111d03995"]
+}

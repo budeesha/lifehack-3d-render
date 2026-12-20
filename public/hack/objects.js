@@ -217,6 +217,43 @@
       var nozzle = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 28), mat(0x343A46), 0.32, 0.46, 0); nozzle.rotation.z = Math.PI / 2;
       var handle = mesh(K.roundBox(0.11, 0.36, 0.11, 0.045), mat(0xE8627C, 'gloss'), -0.03, 0.18, 0); handle.rotation.z = 0.12;
       return group([body, nozzle, handle, mesh(K.roundBox(0.04, 0.08, 0.03, 0.01), mat(0xFFF3DC), 0.02, 0.26, 0.06)]);
+    },
+    /** Puffy chip bag standing up, closed (rolled top). o.color. Parts named body and band. 0.5 wide, 0.56 tall. */
+    snackBag: function (o) {
+      o = o || {};
+      var body = mesh(K.roundBox(0.5, 0.48, 0.2, 0.09), mat(o.color || 0xD8322E, 'gloss'), 0, 0.24, 0); body.name = 'body';
+      var band = mesh(K.roundBox(0.42, 0.13, 0.215, 0.05), mat(0xFFC21F, 'gloss'), 0, 0.25, 0.005); band.name = 'band';
+      var roll = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.46, 18), mat(o.color || 0xD8322E, 'gloss'), 0, 0.5, 0); roll.rotation.z = Math.PI / 2; roll.name = 'roll';
+      return group([body, band, roll, K.ball(0.05, mat(0xF3B33D, 'gloss'), 0, 0.25, 0.12)]);
+    },
+    /** Purple toy onion, root at the bottom, pointy top. About 0.3 wide. */
+    onion: function () {
+      var m = mat(0x9C3A86, 'gloss');
+      return group([mesh(K.lathe([[0, 0], [0.06, 0.005], [0.13, 0.05], [0.155, 0.14], [0.13, 0.23], [0.06, 0.29], [0.02, 0.33], [0, 0.35]], 32), m),
+        mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.03, 12), mat(0xE8D6B0), 0, 0.012, 0)]);
+    },
+    /** Black binder clip with silver arms standing up, mouth at the bottom (y = 0). */
+    binderClip: function () {
+      var steel = mat(0xC3CDD8, 'metal'), q = group([mesh(K.roundBox(0.17, 0.13, 0.1, 0.03), mat(0x23262E, 'gloss'), 0, 0.065, 0)]);
+      [-1, 1].forEach(function (k) { var a = mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 18, Math.PI), steel, 0, 0.12, k * 0.035); a.rotation.x = k * 0.35; q.add(a); });
+      return q;
+    },
+    /** Small green olive oil bottle, 0.42 tall. */
+    oilBottle: function () {
+      return group([
+        mesh(K.lathe([[0, 0], [0.09, 0], [0.1, 0.03], [0.1, 0.24], [0.07, 0.3], [0.035, 0.34], [0.035, 0.38]], 28), clear(0x6E8F1C, 0.75)),
+        mesh(K.lathe([[0, 0.015], [0.085, 0.015], [0.09, 0.04], [0.09, 0.2], [0, 0.205]], 24), mat(0xC9B21E, 'gloss')),
+        mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.06, 16), mat(0x2F6B2A, 'gloss'), 0, 0.4, 0)
+      ]);
+    },
+    /** Shiny stainless steel pot with a lid. 0.66 wide with handles, 0.5 tall. */
+    steelPot: function () {
+      var steel = mat(0xB4BFCB, 'metal'), dark = mat(0x2E333B, 'gloss');
+      var parts = [mesh(K.lathe([[0, 0], [0.25, 0], [0.28, 0.04], [0.28, 0.3], [0.285, 0.32], [0, 0.32]], 44), steel),
+        mesh(K.lathe([[0.29, 0.31], [0.26, 0.35], [0.12, 0.4], [0, 0.41]], 44), steel),
+        mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.05, 16), dark, 0, 0.43, 0), K.ball(0.05, dark, 0, 0.47, 0)];
+      [-1, 1].forEach(function (s) { parts.push(mesh(K.roundBox(0.1, 0.04, 0.07, 0.018), dark, s * 0.32, 0.25, 0)); });
+      return group(parts);
     }
   };
 })();
