@@ -1,6 +1,6 @@
 {
   "title": ["5 SMART", "EVERYDAY TRICKS"],
-  "hook": {"who": ["mia"], "say": "Never toss a used tea bag!"},
+  "hook": {"who": ["mia"], "say": "Your old tea bag has a secret!"},
   "hacks": ["teabag-mirror", "toothpaste-sneakers", "rolled-shirts", "bottle-gift-wrap", "apple-potatoes"],
   "outro": {"ask": {"who": ["leo"], "say": "Which trick surprised you most?", "caption": ["Which trick", "surprised you most?"]}, "follow": {"who": ["mia"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
   "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},

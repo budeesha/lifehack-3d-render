@@ -29,7 +29,7 @@
     bow.add(ball(0.03, gold, 0, 0, 0.065));
     var yes = O.badge(true); g.add(yes);
     var stars = [0, 1].map(function () { var q = new THREE.Group(); [[0.035, 0.14], [0.14, 0.035]].forEach(function (d) { var b = mesh(new THREE.OctahedronGeometry(1, 0), mat(0xFFF6B0, 'gloss')); b.scale.set(d[0], d[1], 0.022); q.add(b); }); K.shadows(q, false); g.add(q); return q; });
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.15, update: function (s, c) {
       var L = c.act1 - c.act0, land = c.tip + 0.7;
       bottle.visible = s > land - 0.45; bottle.position.set(0, drop(s, land, 0.028, 0.8), 0); shadows(bottle, s > land);
       var up = ease(s, c.act0, c.act0 + L * 0.55), h = Math.max(1e-3, up * SH);

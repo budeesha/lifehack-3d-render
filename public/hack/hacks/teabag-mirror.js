@@ -23,7 +23,7 @@
     var stars = [0, 1].map(function () { var q = new THREE.Group(); [[0.035, 0.14], [0.14, 0.035]].forEach(function (d) { var b = mesh(new THREE.OctahedronGeometry(1, 0), mat(0xFFF6B0, 'gloss')); b.scale.set(d[0], d[1], 0.022); q.add(b); }); K.shadows(q, false); g.add(q); return q; });
     var yes = O.badge(true); g.add(yes);
     function spotAt(k) { k = Math.max(0, Math.min(N - 1, k)); return sp[k]; }
-    return { group: g, zoom: 1.15, update: function (s, c) {
+    return { group: g, zoom: 1.3, update: function (s, c) {
       var L = c.act1 - c.act0, u = K.clamp01((s - c.act0) / L) * N - 0.5, k = Math.floor(u), f = ease(u - k, 0, 0.6);
       var a0 = spotAt(k), a1 = spotAt(k + 1), wig = s > c.act0 && s < c.act1 ? 0.025 : 0;
       var rx = lerp(a0[0], a1[0], f) + cos(s * 22) * wig, ry = lerp(a0[1], a1[1], f) + sin(s * 22) * wig;

@@ -1,19 +1,102 @@
 {
-  "name": ["NO SPROUTS", "ON POTATOES"],
+  "name": [
+    "NO SPROUTS",
+    "ON POTATOES"
+  ],
   "color": "#B0773E",
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.2,
   "act": 2.8,
-  "tip": {"who": ["mia"], "say": "Put one apple in your bag of potatoes.", "caption": ["Put one apple in", "your potato bag"]},
-  "go": {"who": ["leo"], "say": "Drop it in!", "caption": ["DROP IT IN!"]},
-  "win": {"who": ["mia"], "say": "No sprouts!", "caption": ["No sprouts!"]},
-  "why": {"who": ["leo"], "say": "Gas from the apple helps slow sprouting.", "caption": ["The apple's gas", "helps slow sprouting"]},
-  "beats": ["DAY 1", "WEEK 1", "WEEK 2"],
-  "sfx": [
-    {"sound": "plop", "at": ["act0", 0.25], "f": [320], "vol": 0.22},
-    {"sound": "note", "at": ["act0", 0.7], "count": 3, "every": 0.7, "d": 0.2, "f": [72, 76, 79], "vol": 0.06},
-    {"sound": "squeak", "at": ["act0", 0.9], "count": 3, "every": 0.6, "d": 0.25, "f": [500, 560, 620], "vol": 0.04}
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Put one apple in your bag of potatoes.",
+    "caption": [
+      "Put one apple in",
+      "your potato bag"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Drop it in!",
+    "caption": [
+      "DROP IT IN!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "No sprouts!",
+    "caption": [
+      "No sprouts!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "Gas from the apple helps slow down sprouting.",
+    "caption": [
+      "The apple's gas",
+      "helps slow sprouting"
+    ]
+  },
+  "beats": [
+    "DAY 1",
+    "WEEK 1",
+    "WEEK 2"
   ],
-  "sources": ["https://www.mirror.co.uk/lifestyle/food-drink/i-tried-storing-potatoes-one-35751518"]
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        0.25
+      ],
+      "f": [
+        320
+      ],
+      "vol": 0.22
+    },
+    {
+      "sound": "note",
+      "at": [
+        "act0",
+        0.7
+      ],
+      "count": 3,
+      "every": 0.7,
+      "d": 0.2,
+      "f": [
+        72,
+        76,
+        79
+      ],
+      "vol": 0.06
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.9
+      ],
+      "count": 3,
+      "every": 0.6,
+      "d": 0.25,
+      "f": [
+        500,
+        560,
+        620
+      ],
+      "vol": 0.04
+    }
+  ],
+  "sources": [
+    "https://www.mirror.co.uk/lifestyle/food-drink/i-tried-storing-potatoes-one-35751518"
+  ]
 }

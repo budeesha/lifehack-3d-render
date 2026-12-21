@@ -24,7 +24,7 @@
       slots.push([(k % 2 ? 0.18 : -0.18), 0.135, -0.165 + Math.floor(k / 2) * 0.11]); cs.add(q); return q;
     });
     var no = O.badge(false), yes = O.badge(true); g.add(no); g.add(yes);
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.15, update: function (s, c) {
       var L = c.act1 - c.act0;
       slabs.forEach(function (q, k) {
         var t = c.act0 + k * L * 0.13, u = ease(s, t, t + L * 0.22);
