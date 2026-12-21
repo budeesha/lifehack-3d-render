@@ -12,19 +12,19 @@
     "who": [
       "leo"
     ],
-    "say": "No gift bag? Grab some wrapping paper.",
+    "say": "No gift bag? Use wrapping paper.",
     "caption": [
-      "No gift bag? Grab",
-      "some wrapping paper"
+      "No gift bag?",
+      "Use wrapping paper"
     ]
   },
   "go": {
     "who": [
       "mia"
     ],
-    "say": "Fold it up and tie it!",
+    "say": "Fold up, tie a bow!",
     "caption": [
-      "FOLD AND TIE IT"
+      "FOLD UP, TIE A BOW"
     ]
   },
   "win": {
