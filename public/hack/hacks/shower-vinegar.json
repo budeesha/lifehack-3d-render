@@ -7,8 +7,8 @@
   "act": 2.6,
   "tip": {"who": ["leo"], "say": "Tie a bag of vinegar over your shower head.", "caption": ["Tie a bag of vinegar", "over the shower head"]},
   "go": {"who": ["mia"], "say": "Leave it two hours.", "caption": ["LEAVE IT 2 HOURS"]},
-  "win": {"who": ["leo"], "say": "Full power!", "caption": ["Full power!"]},
-  "why": {"who": ["mia"], "say": "Vinegar dissolves the mineral crust in the holes.", "caption": ["Vinegar dissolves", "the mineral crust"]},
+  "win": {"who": ["leo"], "say": "Strong spray!", "caption": ["Strong spray!"]},
+  "why": {"who": ["mia"], "say": "Vinegar dissolves the mineral crust.", "caption": ["Vinegar dissolves", "the mineral crust"]},
   "beats": ["1 HOUR", "2 HOURS"],
   "sfx": [
     {"sound": "hiss", "at": ["tip", 0.2], "count": 3, "every": 0.5, "d": 0.2, "f": [2200], "vol": 0.04},
