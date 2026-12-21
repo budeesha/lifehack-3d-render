@@ -1,0 +1,105 @@
+{
+  "name": [
+    "WHITE",
+    "SNEAKERS"
+  ],
+  "color": "#2F6FD6",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 2.8,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Spread plain white toothpaste on the stains.",
+    "caption": [
+      "Spread plain white",
+      "toothpaste on stains"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Wait, then scrub!",
+    "caption": [
+      "WAIT, THEN SCRUB"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "Like new!",
+    "caption": [
+      "Like new!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "The mild grit scrubs the stains out.",
+    "caption": [
+      "Mild grit scrubs",
+      "stains out of fabric"
+    ]
+  },
+  "beats": [
+    "20 MIN LATER"
+  ],
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        0.5
+      ],
+      "count": 7,
+      "every": 0.183,
+      "f": [
+        600,
+        660,
+        720,
+        640,
+        700,
+        760,
+        680
+      ],
+      "vol": 0.1
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        1.1
+      ],
+      "d": 1.5,
+      "f": [
+        3200
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        1.1
+      ],
+      "count": 4,
+      "every": 0.4,
+      "d": 0.2,
+      "f": [
+        900,
+        1000,
+        900,
+        1000
+      ],
+      "vol": 0.04
+    }
+  ],
+  "sources": [
+    "https://lifehacker.com/home/how-to-clean-dirty-old-sneakers"
+  ]
+}

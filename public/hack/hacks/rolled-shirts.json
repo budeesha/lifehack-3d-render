@@ -1,0 +1,18 @@
+{
+  "name": ["PACK MORE", "CLOTHES"],
+  "color": "#1F7F86",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 3.0,
+  "tip": {"who": ["mia"], "say": "Suitcase full? Roll your clothes instead.", "caption": ["Suitcase full?", "Roll your clothes"]},
+  "go": {"who": ["leo"], "say": "Roll them tight!", "caption": ["ROLL THEM TIGHT"]},
+  "win": {"who": ["mia"], "say": "Way more room!", "caption": ["Way more room!"]},
+  "why": {"who": ["leo"], "say": "Rolling squeezes out the air between folds.", "caption": ["Rolling squeezes out", "the air between folds"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.9], "f": [300], "vol": 0.15},
+    {"sound": "hiss", "at": ["act0", 0.1], "count": 3, "every": 0.39, "d": 0.3, "f": [1800], "vol": 0.05},
+    {"sound": "plop", "at": ["act0", 1.5], "count": 5, "every": 0.3, "f": [300, 360, 420, 330, 390], "vol": 0.16}
+  ],
+  "sources": ["https://bgexplores.com/travel/i-tried-tiktoks-most-viral-travel-hacks-do-they-actually-work/"]
+}

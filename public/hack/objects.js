@@ -246,6 +246,39 @@
         mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.06, 16), mat(0x2F6B2A, 'gloss'), 0, 0.4, 0)
       ]);
     },
+    /** Used tea bag standing up, string and orange tag on top. 0.15 wide, 0.3 tall. */
+    teaBag: function () {
+      return group([mesh(K.roundBox(0.15, 0.19, 0.05, 0.022), mat(0x8A5428), 0, 0.095, 0), mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.16, 6), mat(0xFFFFFF), 0, 0.27, 0),
+        mesh(K.roundBox(0.075, 0.065, 0.018, 0.007), mat(0xE8662E, 'gloss'), 0, 0.36, 0)]);
+    },
+    /** Toothpaste tube lying along x, blue cap toward +x. */
+    toothpasteTube: function () {
+      var b = mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.3, 20), mat(0xFFFFFF, 'gloss'), 0, 0.04, 0); b.scale.z = 0.55; b.rotation.z = -Math.PI / 2; b.position.y = 0.04;
+      var band = mesh(new THREE.CylinderGeometry(0.067, 0.062, 0.08, 20), mat(0x2F8FE0, 'gloss'), -0.03, 0.04, 0); band.scale.z = 0.56; band.rotation.z = -Math.PI / 2;
+      var cap = mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.06, 14), mat(0x2F8FE0, 'gloss'), 0.18, 0.04, 0); cap.rotation.z = -Math.PI / 2;
+      return group([b, band, cap]);
+    },
+    /** Red toy apple with a stem and leaf. 0.21 wide. */
+    apple: function () {
+      var b = K.ball(1, mat(0xD8222E, 'gloss'), 0, 0.095, 0); b.scale.set(0.105, 0.095, 0.105);
+      var leaf = K.ball(1, mat(0x4E9A22), 0.035, 0.215, 0); leaf.scale.set(0.045, 0.012, 0.022); leaf.rotation.z = 0.4;
+      return group([b, mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.06, 8), mat(0x6A4A2A), 0, 0.205, 0), leaf]);
+    },
+    /** Bottle wrapped in red paper with a gold bow. 0.28 wide, 0.62 tall. */
+    giftBottle: function () {
+      var red = mat(0xC8283C, 'gloss'), gold = mat(0xF2B705, 'gloss'), q = group([mesh(K.lathe([[0, 0], [0.135, 0], [0.14, 0.2], [0.135, 0.42], [0.11, 0.47], [0.055, 0.53], [0.05, 0.57], [0.085, 0.63], [0.11, 0.66]], 36), red)]), i;
+      var tie = mesh(new THREE.TorusGeometry(0.058, 0.018, 8, 24), gold, 0, 0.55, 0); tie.rotation.x = Math.PI / 2; q.add(tie);
+      [-1, 1].forEach(function (k) { var l = mesh(new THREE.TorusGeometry(0.055, 0.02, 8, 20), gold, k * 0.1, 0.55, 0.06); l.scale.set(1, 0.7, 1); l.rotation.y = k * 0.3; q.add(l); });
+      var dots = K.many(new THREE.SphereGeometry(0.024, 10, 8), gold, 10);
+      for (i = 0; i < 10; i++) { var a = i * 2.4; dots.set(i, Math.cos(a) * 0.14, 0.06 + i * 0.035, Math.sin(a) * 0.14, 1); }
+      q.add(dots); return q;
+    },
+    /** Rolled-up shirt lying along x. o.color. */
+    shirtRoll: function (o) {
+      var c = (o && o.color) || 0x7A4FB5, m = mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.34, 22), mat(c), 0, 0.068, 0), q; m.rotation.z = Math.PI / 2; q = group([m]);
+      [-1, 1].forEach(function (e) { var t = mesh(new THREE.TorusGeometry(0.035, 0.012, 6, 16), mat(new THREE.Color(c).multiplyScalar(0.72).getHex()), e * 0.171, 0.068, 0); t.rotation.y = Math.PI / 2; q.add(t); });
+      return q;
+    },
     /** Shiny stainless steel pot with a lid. 0.66 wide with handles, 0.5 tall. */
     steelPot: function () {
       var steel = mat(0xB4BFCB, 'metal'), dark = mat(0x2E333B, 'gloss');
