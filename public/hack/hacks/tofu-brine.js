@@ -23,15 +23,15 @@
     var yes = O.badge(true); g.add(yes);
     return { group: g, zoom: 0.95, update: function (s, c) {
       var L = c.act1 - c.act0, move0 = c.act0 + L * 0.42, fry0 = c.act0 + L * 0.62;
-      for (i = 0; i < 18; i++) { var a = c.tip + 0.4 + i * 0.04, p = sp[i], vis = s > a - 0.45; salt.set(i, BX + p[0], vis ? drop(s, a, 0.23, 0.7) : 0, p[1], vis ? 1 - ease(s, a + 0.2, a + 1.0) : 1e-4); }
+      for (i = 0; i < 18; i++) { var a = c.tip + 0.4 + i * 0.04, p = sp[i], vis = s > a - 0.45; salt.set(i, BX + p[0], vis ? drop(s, a, 0.23, 0.22) : 0, p[1], vis ? 1 - ease(s, a + 0.2, a + 1.0) : 1e-4); }
       salt.visible = s > c.tip - 0.1; shadows(salt, false);
-      for (i = 0; i < 6; i++) { var ph = ((s * 0.6 + i / 6) % 1), on = ease(s, c.tip, c.tip + 0.4) * (1 - ease(s, move0, move0 + 0.3)); steam.set(i, BX + sin(i * 2.1) * 0.12, 0.26 + ph * 0.3, cos(i * 2.1) * 0.08, Math.max(1e-4, on * sin(ph * Math.PI) * 1.1)); }
+      for (i = 0; i < 6; i++) { var ph = ((s * 0.6 + i / 6) % 1), on = ease(s, c.tip, c.tip + 0.4) * (1 - ease(s, move0, move0 + 0.3)); steam.set(i, BX + sin(i * 2.1) * 0.12, 0.26 + ph * 0.16, cos(i * 2.1) * 0.08, Math.max(1e-4, on * sin(ph * Math.PI) * 1.1)); }
       shadows(steam, false);
       cubes.forEach(function (cb, k) {
         var tIn = c.act0 + 0.1 + k * 0.16, b = bowlSlot[k], pz = panSlot[k], m0 = move0 + k * 0.1, u = ease(s, m0, m0 + 0.35);
-        var by = drop(s, tIn, 0.2 + sin(s * 2.5 + k) * 0.006, 0.8), py = 0.03 + 0.055;
+        var by = drop(s, tIn, 0.2 + sin(s * 2.5 + k) * 0.006, 0.28), py = 0.03 + 0.055;
         cb.visible = s > tIn - 0.45;
-        cb.position.set(lerp(BX + b[0], PX + pz[0], u), lerp(by, py, u) + sin(u * Math.PI) * 0.3, lerp(b[1], 0.02 + pz[1], u));
+        cb.position.set(lerp(BX + b[0], PX + pz[0], u), lerp(by, py, u) + sin(u * Math.PI) * 0.18, lerp(b[1], 0.02 + pz[1], u));
         cb.rotation.set(0, k * 0.4 + u * Math.PI / 2, 0); shadows(cb, s > tIn && (u === 0 || u === 1));
       });
       var fry = ease(s, fry0, c.act1); tofuM.color.copy(paleC).lerp(goldC, fry);

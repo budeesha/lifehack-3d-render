@@ -5,7 +5,7 @@
   "setup": 1.8,
   "lead": 2.4,
   "act": 3.0,
-  "tip": {"who": ["mia"], "say": "Pack road trip snacks in a shower caddy.", "caption": ["Pack snacks in", "a shower caddy"]},
+  "tip": {"who": ["mia"], "say": "Pack your snacks in a shower caddy.", "caption": ["Pack snacks in", "a shower caddy"]},
   "go": {"who": ["leo"], "say": "Load it up!", "caption": ["LOAD IT UP!"]},
   "win": {"who": ["mia"], "say": "Nothing tips over!", "caption": ["Nothing tips over!"]},
   "why": {"who": ["leo"], "say": "The dividers keep every drink standing up.", "caption": ["Dividers keep drinks", "standing up"]},

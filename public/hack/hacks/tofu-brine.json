@@ -7,7 +7,7 @@
   "act": 3.2,
   "tip": {"who": ["leo"], "say": "Soak tofu cubes in hot salty water.", "caption": ["Soak tofu cubes in", "hot salty water"]},
   "go": {"who": ["mia"], "say": "Drop them in!", "caption": ["DROP THEM IN!"]},
-  "win": {"who": ["leo"], "say": "So crispy!", "caption": ["So crispy!"]},
+  "win": {"who": ["leo"], "say": "Super crispy!", "caption": ["Super crispy!"]},
   "why": {"who": ["mia"], "say": "Hot salt water draws moisture out of the surface.", "caption": ["Salt water draws out", "surface moisture"]},
   "beats": ["SOAK", "PAT DRY, FRY"],
   "sfx": [

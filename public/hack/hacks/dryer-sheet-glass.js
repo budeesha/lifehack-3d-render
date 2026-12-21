@@ -29,7 +29,7 @@
       sheet.visible = s > c.tip + 0.3;
       sheet.position.set(lerp(rest[0], rx, on), lerp(rest[1], ry, on) + sin(up * Math.PI) * 0.08 * (1 - back), lerp(rest[2], 0.045, on));
       sheet.rotation.set(lerp(-Math.PI / 2, 0, on), 0, lerp(0.3, sin(s * 10) * 0.15, on));
-      sheet.scale.setScalar(Math.max(1e-3, K.pop(s, c.tip + 0.3, 0.4))); shadows(sheet, on === 0);
+      sheet.scale.setScalar(Math.max(1e-3, 1.3 * K.pop(s, c.tip + 0.3, 0.4))); shadows(sheet, on === 0);
       for (i = 0; i < N; i++) { var t = c.act0 + (i + 0.55) / N * L, p = sp[i]; spots.set(i, p[0], p[1], 0.016, p[2] * (1 - ease(s, t, t + 0.12))); }
       var clean = ease(s, c.act0, c.act1); hazeM.opacity = 0.8 * (1 - clean); haze.visible = clean < 0.99;
       shine.forEach(function (b, n) { b.scale.set(1, Math.max(1e-3, K.pop(s, c.open + n * 0.15, 0.35)), 1); });
