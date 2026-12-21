@@ -4,7 +4,7 @@
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
-  "act": 2.8,
+  "act": 2.5,
   "tip": {"who": ["leo"], "say": "Rub soap scum with a damp dryer sheet.", "caption": ["Rub soap scum with", "a damp dryer sheet"]},
   "go": {"who": ["mia"], "say": "Wipe it away!", "caption": ["WIPE IT AWAY!"]},
   "win": {"who": ["leo"], "say": "Clear glass!", "caption": ["Clear glass!"]},
