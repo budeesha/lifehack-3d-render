@@ -4,7 +4,7 @@
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
-  "act": 3.0,
+  "act": 2.6,
   "tip": {"who": ["mia"], "say": "Pack your snacks in a shower caddy.", "caption": ["Pack snacks in", "a shower caddy"]},
   "go": {"who": ["leo"], "say": "Load it up!", "caption": ["LOAD IT UP!"]},
   "win": {"who": ["mia"], "say": "Nothing tips over!", "caption": ["Nothing tips over!"]},
