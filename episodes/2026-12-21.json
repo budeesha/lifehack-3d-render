@@ -1,0 +1,9 @@
+{
+  "title": ["5 SMART", "EVERYDAY TRICKS"],
+  "hook": {"who": ["mia"], "say": "Never toss a used tea bag!"},
+  "hacks": ["teabag-mirror", "toothpaste-sneakers", "rolled-shirts", "bottle-gift-wrap", "apple-potatoes"],
+  "outro": {"ask": {"who": ["leo"], "say": "Which trick surprised you most?", "caption": ["Which trick", "surprised you most?"]}, "follow": {"who": ["mia"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["teaBag", "toothpasteTube", "shirtRoll", "giftBottle", "apple"], "wall": "#FFF0E6", "tiles": "#B9D8F2", "cabinets": "#7A3E5C", "leo_top": "#D9A21F", "leo_hat": "#2E6FBF", "mia_top": "#2E9E6B", "mia_apron": "#FFE8C2"},
+  "style": {"music_mood": "bright", "progression": "jazzy", "bpm": 108, "music_transpose": 3, "seed": 58, "band_from_bar": 1, "melody_from_bar": 2}
+}

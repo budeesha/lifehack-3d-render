@@ -1,0 +1,19 @@
+{
+  "name": ["BOTTLE", "GIFT WRAP"],
+  "color": "#C8283C",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 2.8,
+  "tip": {"who": ["leo"], "say": "No gift bag? Stand the bottle on wrapping paper.", "caption": ["No gift bag? Stand it", "on wrapping paper"]},
+  "go": {"who": ["mia"], "say": "Fold it up and tie it!", "caption": ["FOLD AND TIE IT"]},
+  "win": {"who": ["leo"], "say": "Gift ready!", "caption": ["Gift ready!"]},
+  "why": {"who": ["mia"], "say": "The paper hugs the bottle like a sleeve.", "caption": ["The paper hugs it", "like a sleeve"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.7], "f": [520], "vol": 0.18},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 1.4, "f": [2400], "vol": 0.05},
+    {"sound": "squeak", "at": ["act0", 1.6], "count": 2, "every": 0.25, "d": 0.18, "f": [700, 820], "vol": 0.05},
+    {"sound": "note", "at": ["act0", 2.25], "count": 3, "every": 0.12, "d": 0.25, "f": [79, 83, 86], "vol": 0.07}
+  ],
+  "sources": ["https://www.independent.co.uk/life-style/gift-wrapping-hacks-tiktok-b1775705.html"]
+}

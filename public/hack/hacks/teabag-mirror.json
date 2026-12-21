@@ -1,0 +1,18 @@
+{
+  "name": ["SPOTLESS", "MIRROR"],
+  "color": "#8A5428",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.3,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Save that damp used tea bag.", "caption": ["Save that damp", "used tea bag"]},
+  "go": {"who": ["leo"], "say": "Rub the water spots!", "caption": ["RUB THE SPOTS"]},
+  "win": {"who": ["mia"], "say": "Crystal clear!", "caption": ["Crystal clear!"]},
+  "why": {"who": ["leo"], "say": "Tea helps break down light grime on glass.", "caption": ["Tea helps break down", "grime on glass"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.35], "f": [420], "vol": 0.16},
+    {"sound": "squeak", "at": ["act0", 0.1], "count": 5, "every": 0.5, "d": 0.3, "f": [1250, 1100, 1250, 1100, 1250], "vol": 0.04},
+    {"sound": "note", "at": ["open", 0.1], "count": 2, "every": 0.2, "d": 0.3, "f": [86, 91], "vol": 0.07}
+  ],
+  "sources": ["https://mustsharenews.com/testing-viral-tiktok-cleaning-hacks/"]
+}
