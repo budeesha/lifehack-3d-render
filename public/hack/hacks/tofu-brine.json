@@ -1,0 +1,19 @@
+{
+  "name": ["CRISPY", "TOFU"],
+  "color": "#C9822A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 3.2,
+  "tip": {"who": ["leo"], "say": "Soak tofu cubes in hot salty water.", "caption": ["Soak tofu cubes in", "hot salty water"]},
+  "go": {"who": ["mia"], "say": "Drop them in!", "caption": ["DROP THEM IN!"]},
+  "win": {"who": ["leo"], "say": "So crispy!", "caption": ["So crispy!"]},
+  "why": {"who": ["mia"], "say": "Hot salt water draws moisture out of the surface.", "caption": ["Salt water draws out", "surface moisture"]},
+  "beats": ["SOAK", "PAT DRY, FRY"],
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.4], "d": 0.8, "f": [5600], "vol": 0.04},
+    {"sound": "plop", "at": ["act0", 0.1], "count": 4, "every": 0.16, "f": [380, 430, 400, 460], "vol": 0.15},
+    {"sound": "hiss", "at": ["act0", 1.9], "d": 1.3, "f": [2600], "vol": 0.06}
+  ],
+  "sources": ["https://www.thekitchn.com/crispy-tofu-hack-23384778"]
+}

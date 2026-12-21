@@ -1,0 +1,19 @@
+{
+  "name": ["EGGSHELL", "IN THE BOWL"],
+  "color": "#E0A21E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Wet your fingertip with clean water first.", "caption": ["Wet your fingertip", "with clean water"]},
+  "go": {"who": ["mia"], "say": "Now touch the shell!", "caption": ["NOW TOUCH THE SHELL"]},
+  "win": {"who": ["leo"], "say": "Got it!", "caption": ["Got it!"]},
+  "why": {"who": ["mia"], "say": "Water makes the shell cling. Wash your hands after.", "caption": ["Water makes it cling", "Wash hands after"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.6], "f": [880], "vol": 0.12},
+    {"sound": "plop", "at": ["act0", 0.9], "f": [420], "vol": 0.16},
+    {"sound": "squeak", "at": ["act0", 1.4], "d": 0.25, "f": [1300], "vol": 0.04},
+    {"sound": "note", "at": ["open", 0.05], "count": 2, "every": 0.18, "d": 0.3, "f": [84, 88], "vol": 0.07}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}

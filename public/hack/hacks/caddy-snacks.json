@@ -1,0 +1,19 @@
+{
+  "name": ["ROAD TRIP", "SNACKS"],
+  "color": "#2FA7A0",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 3.0,
+  "tip": {"who": ["mia"], "say": "Pack road trip snacks in a shower caddy.", "caption": ["Pack snacks in", "a shower caddy"]},
+  "go": {"who": ["leo"], "say": "Load it up!", "caption": ["LOAD IT UP!"]},
+  "win": {"who": ["mia"], "say": "Nothing tips over!", "caption": ["Nothing tips over!"]},
+  "why": {"who": ["leo"], "say": "The dividers keep every drink standing up.", "caption": ["Dividers keep drinks", "standing up"]},
+  "beats": ["SHARP TURN!"],
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.4], "count": 4, "every": 0.2, "f": [700, 600, 760, 640], "vol": 0.1},
+    {"sound": "plop", "at": ["act0", 0.35], "count": 4, "every": 0.38, "f": [520, 600, 680, 760], "vol": 0.13},
+    {"sound": "hiss", "at": ["act0", 1.9], "d": 0.8, "f": [600], "vol": 0.05}
+  ],
+  "sources": ["https://reflectionsholidays.com.au/explore/camping-packing-hacks-internet-crap/"]
+}
