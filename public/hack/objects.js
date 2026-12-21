@@ -322,6 +322,44 @@
       head.add(mesh(new THREE.CylinderGeometry(0.06, 0.15, 0.1, 32), chrome, 0, -0.08, 0));
       head.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 32), mat(0x4A5560, 'gloss'), 0, -0.14, 0));
       return q;
+    },
+    /** Whole brown egg standing up. 0.2 wide, 0.27 tall. o.color. */
+    egg: function (o) {
+      return group([mesh(K.lathe([[0, 0], [0.07, 0.01], [0.1, 0.08], [0.095, 0.16], [0.06, 0.235], [0, 0.265]], 28), mat((o && o.color) || 0xE2B27E, 'gloss'))]);
+    },
+    /** Dark frying pan, handle toward +x. 0.5 wide pan, 0.86 with handle, 0.09 tall. */
+    fryPan: function () {
+      var dark = mat(0x2E333B, 'gloss'), q = group([mesh(K.lathe([[0, 0], [0.2, 0], [0.235, 0.02], [0.25, 0.085], [0.235, 0.085], [0.215, 0.025], [0, 0.02]], 40), dark)]);
+      var h = mesh(K.roundBox(0.34, 0.04, 0.07, 0.018), mat(0x8A5428, 'gloss'), 0.41, 0.07, 0); h.rotation.z = 0.1; q.add(h);
+      return q;
+    },
+    /** Tofu cube, 0.12 wide. o.color (pale cream by default). */
+    tofuCube: function (o) {
+      return group([mesh(K.roundBox(0.12, 0.12, 0.12, 0.025), mat((o && o.color) || 0xF6F0DC), 0, 0.06, 0)]);
+    },
+    /** Juice box with a straw. 0.13 wide, 0.3 tall with the straw. o.color. */
+    juiceBox: function (o) {
+      var c = (o && o.color) || 0xE8462E, q = group([mesh(K.roundBox(0.13, 0.2, 0.09, 0.02), mat(c, 'gloss'), 0, 0.1, 0),
+        mesh(K.roundBox(0.135, 0.06, 0.095, 0.02), mat(0xFFF6E8, 'gloss'), 0, 0.1, 0)]);
+      var st = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.12, 8), mat(0xFFFFFF, 'gloss'), 0.03, 0.24, 0); st.rotation.z = -0.25; q.add(st);
+      return q;
+    },
+    /** Plastic shower caddy: open tub (low front wall) with a middle divider and a carry handle. 0.62 wide, 0.4 tall. o.color. */
+    caddy: function (o) {
+      var m = mat((o && o.color) || 0x2FA7A0, 'gloss'), q = group([mesh(K.roundBox(0.62, 0.04, 0.32, 0.018), m, 0, 0.02, 0)]);
+      [[0, 0.06, 0.15, 0.62, 0.12, 0.03], [0, 0.1, -0.15, 0.62, 0.2, 0.03], [-0.3, 0.1, 0, 0.03, 0.2, 0.32], [0.3, 0.1, 0, 0.03, 0.2, 0.32]].forEach(function (p) {
+        q.add(mesh(K.roundBox(p[3], p[4], p[5], 0.012), m, p[0], p[1], p[2])); });
+      q.add(mesh(K.roundBox(0.03, 0.3, 0.3, 0.012), m, 0, 0.15, 0));
+      var h = mesh(new THREE.TorusGeometry(0.1, 0.022, 8, 24, Math.PI), m, 0, 0.3, 0); q.add(h);
+      return q;
+    },
+    /** Folded white dryer sheet lying flat. 0.22 wide. */
+    dryerSheet: function () {
+      return group([mesh(K.roundBox(0.22, 0.02, 0.17, 0.008), mat(0xFAFAF4), 0, 0.01, 0), mesh(K.roundBox(0.2, 0.015, 0.15, 0.006), mat(0xE7F1FA), 0.01, 0.027, -0.005)]);
+    },
+    /** Plain white cleaning sponge block. 0.2 wide, 0.09 tall. */
+    magicSponge: function () {
+      return group([mesh(K.roundBox(0.2, 0.09, 0.12, 0.03), mat(0xFCFCFA), 0, 0.045, 0)]);
     }
   };
 })();

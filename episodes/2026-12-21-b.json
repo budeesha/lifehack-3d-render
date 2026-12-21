@@ -1,0 +1,9 @@
+{
+  "title": ["5 HANDY HACKS", "FOR BUSY DAYS"],
+  "hook": {"who": ["leo"], "say": "Eggshell in the bowl? Watch this!"},
+  "hacks": ["eggshell-finger", "caddy-snacks", "sneaker-sponge", "tofu-brine", "dryer-sheet-glass"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which hack saves you the most time?", "caption": ["Which hack saves", "you the most time?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["egg", "caddy", "magicSponge", "fryPan", "dryerSheet"], "wall": "#F1ECFA", "tiles": "#BFE6D0", "cabinets": "#3B4F8C", "leo_top": "#E8662E", "leo_hat": "#2F8F4E", "mia_top": "#C2368A", "mia_apron": "#FFF6D6"},
+  "style": {"music_mood": "lofi", "progression": "chill", "bpm": 90, "music_transpose": -2, "seed": 71, "band_from_bar": 1, "melody_from_bar": 2}
+}
