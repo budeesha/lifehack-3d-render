@@ -1,0 +1,18 @@
+{
+  "name": ["WATER PLANTS", "WHILE AWAY"],
+  "color": "#3E9E1E",
+  "order": "act_first",
+  "setup": 0,
+  "lead": 2.6,
+  "act": 2.8,
+  "tip": {"who": ["leo"], "say": "Going away? Run cotton string from water into the soil.", "caption": ["Cotton string from", "a jar to the soil"]},
+  "go": {"who": ["mia"], "say": "It's drinking!", "caption": ["IT'S DRINKING!"]},
+  "win": {"who": ["leo"], "say": "Still green!", "caption": ["Still green!"]},
+  "why": {"who": ["mia"], "say": "Cotton slowly pulls water up into the soil.", "caption": ["Cotton slowly pulls", "water into the soil"]},
+  "beats": ["DAY 1", "DAY 2", "DAY 3"],
+  "sfx": [
+    {"sound": "plop", "at": ["act0", 0.1], "count": 5, "every": 0.5, "f": [520, 600, 560, 640, 580], "vol": 0.08},
+    {"sound": "note", "at": ["open", 0.1], "count": 2, "every": 0.2, "d": 0.3, "f": [79, 84], "vol": 0.07}
+  ],
+  "sources": ["https://www.reddit.com/r/plants/comments/127m4sl/when_traveling_a_hack_to_keep_the_plants_hydrated/"]
+}

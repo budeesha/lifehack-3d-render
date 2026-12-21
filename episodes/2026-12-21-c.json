@@ -1,0 +1,9 @@
+{
+  "title": ["5 EASY FIXES", "AROUND THE HOUSE"],
+  "hook": {"who": ["leo"], "say": "Put down that peeler!"},
+  "hacks": ["ginger-spoon", "bag-bandana", "soda-rug", "shower-vinegar", "string-plant"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which fix do you need first?", "caption": ["Which fix do", "you need first?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["ginger", "handbag", "sodaBox", "showerHead", "plant"], "wall": "#E3EEF8", "tiles": "#F6D28A", "cabinets": "#2F7A5A", "leo_top": "#C8283C", "leo_hat": "#3C3C8C", "mia_top": "#F28C28", "mia_apron": "#FFF7E6"},
+  "style": {"music_mood": "piano", "progression": "pop", "bpm": 100, "music_transpose": 1, "seed": 64, "band_from_bar": 1, "melody_from_bar": 2}
+}

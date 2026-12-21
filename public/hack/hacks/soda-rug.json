@@ -1,0 +1,19 @@
+{
+  "name": ["FRESHEN A", "SMELLY RUG"],
+  "color": "#E8741E",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 3.0,
+  "tip": {"who": ["mia"], "say": "Sprinkle baking soda on a smelly rug.", "caption": ["Sprinkle baking soda", "on a smelly rug"]},
+  "go": {"who": ["leo"], "say": "Wait ten minutes, then vacuum.", "caption": ["WAIT 10 MINUTES,", "THEN VACUUM"]},
+  "win": {"who": ["mia"], "say": "So fresh!", "caption": ["So fresh!"]},
+  "why": {"who": ["leo"], "say": "Baking soda soaks up smells stuck in the fibers.", "caption": ["Baking soda soaks up", "trapped smells"]},
+  "beats": ["10 MIN", "VACUUM"],
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.5], "count": 4, "every": 0.35, "d": 0.2, "f": [3200], "vol": 0.05},
+    {"sound": "hiss", "at": ["act0", 1.05], "d": 1.8, "f": [900], "vol": 0.06},
+    {"sound": "note", "at": ["open", 0.1], "count": 2, "every": 0.2, "d": 0.3, "f": [83, 88], "vol": 0.07}
+  ],
+  "sources": ["https://parade.com/home/tiktok-cleaning-hacks"]
+}

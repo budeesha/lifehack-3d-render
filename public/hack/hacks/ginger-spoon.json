@@ -1,0 +1,18 @@
+{
+  "name": ["PEEL GINGER", "WITH A SPOON"],
+  "color": "#C98A1E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Scrape ginger skin off with a spoon.", "caption": ["Scrape the skin off", "with a spoon"]},
+  "go": {"who": ["leo"], "say": "Just scrape it!", "caption": ["JUST SCRAPE!"]},
+  "win": {"who": ["mia"], "say": "Nothing wasted!", "caption": ["Nothing wasted!"]},
+  "why": {"who": ["leo"], "say": "The round edge follows every bump.", "caption": ["The round edge", "follows every bump"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.25], "f": [380], "vol": 0.14},
+    {"sound": "squeak", "at": ["act0", 0.1], "count": 5, "every": 0.5, "d": 0.25, "f": [900, 760, 900, 760, 900], "vol": 0.05},
+    {"sound": "note", "at": ["open", 0.1], "count": 2, "every": 0.2, "d": 0.3, "f": [84, 88], "vol": 0.07}
+  ],
+  "sources": ["https://medium.com/@atunt/i-tried-5-viral-life-hacks-heres-what-actually-worked-c12111d03995"]
+}
