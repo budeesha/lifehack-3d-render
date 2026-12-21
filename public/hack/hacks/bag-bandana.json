@@ -1,0 +1,18 @@
+{
+  "name": ["FIX A WORN", "BAG HANDLE"],
+  "color": "#1F4FB8",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.8,
+  "tip": {"who": ["leo"], "say": "Roll up a bandana and wrap the worn handle.", "caption": ["Roll up a bandana,", "wrap the handle"]},
+  "go": {"who": ["mia"], "say": "Wrap it tight!", "caption": ["WRAP IT TIGHT!"]},
+  "win": {"who": ["leo"], "say": "Looks brand new!", "caption": ["Looks brand new!"]},
+  "why": {"who": ["mia"], "say": "It hides the wear and gives a softer grip.", "caption": ["Hides the wear,", "softer grip"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.25], "f": [330], "vol": 0.14},
+    {"sound": "hiss", "at": ["act0", 0.05], "count": 6, "every": 0.45, "d": 0.25, "f": [1800], "vol": 0.04},
+    {"sound": "knock", "at": ["act1", 0], "f": [700], "vol": 0.18}
+  ],
+  "sources": ["https://www.carolynsbloomingcreations.com/blog/tag/how+to+wrap+purse+handles+with+scarf"]
+}

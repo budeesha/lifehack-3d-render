@@ -7,6 +7,7 @@
 | 2026-12-20-c | sugar-bowl-scrub, spoon-jar-lid, spice-twist, cold-bottle-bed, banana-box |
 | 2026-12-20-b | snack-bag-fold, onion-towel, olive-oil-steel, binder-clip-cables, lemon-water-jar |
 | 2026-12-21 | teabag-mirror, toothpaste-sneakers, rolled-shirts, bottle-gift-wrap, apple-potatoes |
+| 2026-12-21-c | ginger-spoon, bag-bandana, soda-rug, shower-vinegar, string-plant |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

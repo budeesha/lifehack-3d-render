@@ -1,0 +1,19 @@
+{
+  "name": ["UNCLOG A", "SHOWER HEAD"],
+  "color": "#2E8FB8",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Tie a bag of vinegar over your shower head.", "caption": ["Tie a bag of vinegar", "over the shower head"]},
+  "go": {"who": ["mia"], "say": "Leave it two hours.", "caption": ["LEAVE IT 2 HOURS"]},
+  "win": {"who": ["leo"], "say": "Full power!", "caption": ["Full power!"]},
+  "why": {"who": ["mia"], "say": "Vinegar dissolves the mineral crust in the holes.", "caption": ["Vinegar dissolves", "the mineral crust"]},
+  "beats": ["1 HOUR", "2 HOURS"],
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.2], "count": 3, "every": 0.5, "d": 0.2, "f": [2200], "vol": 0.04},
+    {"sound": "plop", "at": ["act0", 0.0], "f": [300], "vol": 0.16},
+    {"sound": "hiss", "at": ["open", 0.0], "d": 1.4, "f": [4200], "vol": 0.07}
+  ],
+  "sources": ["https://www.offthemeathook.com/2014/10/13/life-hacks-tried-bunch-viral-life-hacks-dont/"]
+}

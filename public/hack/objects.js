@@ -287,6 +287,41 @@
         mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.05, 16), dark, 0, 0.43, 0), K.ball(0.05, dark, 0, 0.47, 0)];
       [-1, 1].forEach(function (s) { parts.push(mesh(K.roundBox(0.1, 0.04, 0.07, 0.018), dark, s * 0.32, 0.25, 0)); });
       return group(parts);
+    },
+    /** Knobby ginger root lying along x. 0.6 wide, 0.22 tall. o.peeled shows the yellow inside. Lumps: [x, y, z, sx, sy, sz]. */
+    ginger: function (o) {
+      var m = (o && o.peeled) ? mat(0xF2C53D, 'gloss') : mat(0xB9824A);
+      return group(O.gingerLumps.map(function (p) { var b = K.ball(1, m, p[0], p[1], p[2]); b.scale.set(p[3], p[4], p[5]); return b; }));
+    },
+    gingerLumps: [[0, 0.085, 0, 0.19, 0.085, 0.1], [-0.2, 0.075, 0.03, 0.11, 0.07, 0.08], [0.17, 0.13, -0.02, 0.09, 0.075, 0.075], [0.04, 0.065, 0.11, 0.075, 0.055, 0.06], [0.22, 0.065, 0.06, 0.07, 0.06, 0.06]],
+    /** Handbag with a top handle. 0.56 wide, 0.53 tall. Parts: handle (torus arc). o.color, o.handle. */
+    handbag: function (o) {
+      o = o || {};
+      var gold = mat(0xF2B705, 'metal'), q = group([
+        mesh(K.roundBox(0.56, 0.34, 0.22, 0.07), mat(o.color || 0xB8323C, 'gloss'), 0, 0.17, 0),
+        mesh(K.roundBox(0.57, 0.1, 0.23, 0.045), mat(o.flap || 0x8E1F2C, 'gloss'), 0, 0.3, 0),
+        K.ball(0.035, gold, 0, 0.25, 0.12)]);
+      var h = mesh(new THREE.TorusGeometry(0.17, 0.03, 10, 32, Math.PI), mat(o.handle || 0x6A3E22), 0, 0.34, 0); h.name = 'handle'; q.add(h);
+      [-1, 1].forEach(function (s) { var r = mesh(new THREE.TorusGeometry(0.035, 0.012, 8, 16), gold, s * 0.17, 0.345, 0); r.rotation.y = Math.PI / 2; q.add(r); });
+      return q;
+    },
+    /** Orange baking soda box, no lettering. 0.2 wide, 0.28 tall. */
+    sodaBox: function () {
+      var disc = mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 24), mat(0x2F6FD6, 'gloss'), 0, 0.13, 0.056); disc.rotation.x = Math.PI / 2;
+      return group([mesh(K.roundBox(0.2, 0.28, 0.11, 0.025), mat(0xE8741E), 0, 0.14, 0), mesh(K.roundBox(0.205, 0.05, 0.115, 0.02), mat(0xFFF6E8), 0, 0.245, 0), disc]);
+    },
+    /** Chrome shower head on a stand pipe, head tilted toward the camera. 0.55 wide, 0.62 tall. Parts: head (group, spray goes along its -y). */
+    showerHead: function () {
+      var chrome = mat(0xC3CDD8, 'metal'), q = group([
+        mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.04, 28), chrome, 0.3, 0.02, 0),
+        mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.56, 16), chrome, 0.3, 0.3, 0),
+        K.ball(0.042, chrome, 0.3, 0.58, 0)]);
+      var arm = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 16), chrome, 0.15, 0.58, 0); arm.rotation.z = Math.PI / 2; q.add(arm);
+      var head = new THREE.Group(); head.name = 'head'; head.position.set(0, 0.58, 0); head.rotation.x = -0.75; q.add(head);
+      head.add(K.ball(0.04, chrome, 0, 0, 0));
+      head.add(mesh(new THREE.CylinderGeometry(0.06, 0.15, 0.1, 32), chrome, 0, -0.08, 0));
+      head.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 32), mat(0x4A5560, 'gloss'), 0, -0.14, 0));
+      return q;
     }
   };
 })();
