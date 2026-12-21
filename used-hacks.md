@@ -8,6 +8,7 @@
 | 2026-12-20-b | snack-bag-fold, onion-towel, olive-oil-steel, binder-clip-cables, lemon-water-jar |
 | 2026-12-21 | teabag-mirror, toothpaste-sneakers, rolled-shirts, bottle-gift-wrap, apple-potatoes |
 | 2026-12-21-c | ginger-spoon, bag-bandana, soda-rug, shower-vinegar, string-plant |
+| 2026-12-21-b | eggshell-finger, caddy-snacks, sneaker-sponge, tofu-brine, dryer-sheet-glass |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

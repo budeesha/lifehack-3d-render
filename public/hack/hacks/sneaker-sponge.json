@@ -8,7 +8,7 @@
   "tip": {"who": ["mia"], "say": "Dampen a plain white cleaning sponge.", "caption": ["Dampen a plain", "white sponge"]},
   "go": {"who": ["leo"], "say": "Rub the scuffs!", "caption": ["RUB THE SCUFFS!"]},
   "win": {"who": ["mia"], "say": "Bright white!", "caption": ["Bright white!"]},
-  "why": {"who": ["leo"], "say": "Fine grit lifts the dirt. Test a hidden spot first.", "caption": ["Fine grit lifts dirt", "Test a spot first"]},
+  "why": {"who": ["leo"], "say": "Tiny grit lifts the dirt. Test a hidden spot first.", "caption": ["Tiny grit lifts dirt", "Test a spot first"]},
   "sfx": [
     {"sound": "plop", "at": ["tip", 0.8], "count": 3, "every": 0.25, "f": [900, 820, 760], "vol": 0.1},
     {"sound": "squeak", "at": ["act0", 0.2], "count": 6, "every": 0.38, "d": 0.18, "f": [950, 1080, 950, 1080, 950, 1080], "vol": 0.045}
