@@ -1,19 +1,99 @@
 {
-  "name": ["PEEL AN EGG", "IN ONE GO"],
+  "name": [
+    "PEEL AN EGG",
+    "IN ONE GO"
+  ],
   "color": "#2F8FE0",
   "order": "go_first",
-  "setup": 1.9,
-  "lead": 2.4,
-  "act": 2.6,
-  "tip": {"who": ["mia"], "say": "Crack the egg, then slide a spoon under the shell.", "caption": ["Crack it, slide a", "spoon under the shell"]},
-  "go": {"who": ["leo"], "say": "Now turn the spoon!", "caption": ["TURN THE SPOON"]},
-  "win": {"who": ["leo"], "say": "So smooth!", "caption": ["So smooth!"]},
-  "why": {"who": ["mia"], "say": "The curved spoon hugs the egg without tearing it.", "caption": ["The curve hugs the", "egg without tearing"]},
+  "setup": 1.7,
+  "lead": 2.1,
+  "act": 2.2,
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Crack it, then slide a spoon under the shell.",
+    "caption": [
+      "Crack it, slide a",
+      "spoon under the shell"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Now turn the spoon!",
+    "caption": [
+      "TURN THE SPOON"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "So smooth!",
+    "caption": [
+      "So smooth!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "The curved spoon hugs the egg.",
+    "caption": [
+      "The curved spoon",
+      "hugs the egg"
+    ]
+  },
   "sfx": [
-    {"sound": "knock", "at": ["tip", 0.8], "f": [900], "vol": 0.26},
-    {"sound": "squeak", "at": ["act0", 0.3], "d": 1.6, "f": [520], "vol": 0.07},
-    {"sound": "plop", "at": ["act0", 1.5], "f": [380], "vol": 0.2},
-    {"sound": "plop", "at": ["open", 0.2], "f": [330], "vol": 0.2}
+    {
+      "sound": "knock",
+      "at": [
+        "tip",
+        0.8
+      ],
+      "f": [
+        900
+      ],
+      "vol": 0.26
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.3
+      ],
+      "d": 1.6,
+      "f": [
+        520
+      ],
+      "vol": 0.07
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        1.5
+      ],
+      "f": [
+        380
+      ],
+      "vol": 0.2
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "open",
+        0.2
+      ],
+      "f": [
+        330
+      ],
+      "vol": 0.2
+    }
   ],
-  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+  "sources": [
+    "https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"
+  ]
 }
