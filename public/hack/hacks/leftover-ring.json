@@ -1,0 +1,20 @@
+{
+  "name": ["RING YOUR", "LEFTOVERS"],
+  "color": "#D9580A",
+  "order": "go_first",
+  "setup": 2.4,
+  "lead": 2.8,
+  "act": 2.4,
+  "tip": {"who": ["mia"], "say": "Push a hole in the middle of your leftovers.", "caption": ["Push a hole in the", "middle of leftovers"]},
+  "go": {"who": ["leo"], "say": "Now heat it!", "caption": ["NOW HEAT IT!"]},
+  "win": {"who": ["leo"], "say": "Hot all over!", "caption": ["Hot all over!"]},
+  "why": {"who": ["mia"], "say": "The hole lets heat reach the thick middle.", "caption": ["Heat reaches the", "thick middle"]},
+  "sfx": [
+    {"sound": "squeak", "at": ["tip", 1.5], "d": 0.4, "f": [260], "vol": 0.08},
+    {"sound": "knock", "at": ["act0", 0.3], "f": [480], "vol": 0.26},
+    {"sound": "hiss", "at": ["act0", 0.5], "d": 1.6, "f": [160], "vol": 0.05},
+    {"sound": "bell", "at": ["act1", -0.6], "f": [1250], "vol": 0.2},
+    {"sound": "hiss", "at": ["open", 0.3], "d": 1.0, "f": [1800], "vol": 0.04}
+  ],
+  "sources": ["https://www.offthemeathook.com/2014/10/13/life-hacks-tried-bunch-viral-life-hacks-dont/"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": ["CLOTHES", "PILLOW"],
+  "color": "#2E7BD6",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.4,
+  "tip": {"who": ["leo"], "say": "Traveling? Stuff spare clothes into a pillowcase.", "caption": ["Stuff spare clothes", "into a pillowcase"]},
+  "go": {"who": ["mia"], "say": "Fold and stuff!", "caption": ["FOLD AND STUFF!"]},
+  "win": {"who": ["mia"], "say": "So comfy!", "caption": ["So comfy!"]},
+  "why": {"who": ["leo"], "say": "Soft clothes work like pillow stuffing.", "caption": ["Soft clothes work", "like stuffing"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.4], "f": [300], "vol": 0.16},
+    {"sound": "hiss", "at": ["act0", 0.2], "d": 0.5, "f": [700], "vol": 0.05},
+    {"sound": "plop", "at": ["act0", 0.4], "count": 4, "every": 0.45, "f": [240, 270, 300, 340], "vol": 0.14},
+    {"sound": "squeak", "at": ["open", 0.3], "d": 0.25, "f": [420], "vol": 0.06}
+  ],
+  "sources": ["https://bgexplores.com/travel/i-tried-tiktoks-most-viral-travel-hacks-do-they-actually-work/"]
+}

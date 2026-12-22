@@ -1,0 +1,9 @@
+{
+  "title": ["5 LITTLE", "LIFESAVERS"],
+  "hook": {"who": ["leo"], "say": "No blender? You can still make slushies!"},
+  "hacks": ["coffee-slush", "leftover-ring", "rod-pan-rack", "pillow-clothes", "diagonal-gift"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which one will you try first?", "caption": ["Which one will", "you try first?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["mug", "plate", "giftBox", "shirtRoll", "spoon"], "wall": "#EAF2FB", "tiles": "#F7D57E", "cabinets": "#2D4A7A", "leo_top": "#E0583A", "leo_hat": "#2E9B5A", "mia_top": "#8E3FB5", "mia_apron": "#DFF5E1"},
+  "style": {"music_mood": "bright", "progression": "pop", "bpm": 102, "music_transpose": 1, "seed": 57, "band_from_bar": 1, "melody_from_bar": 2}
+}
