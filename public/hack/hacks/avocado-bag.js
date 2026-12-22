@@ -33,7 +33,7 @@
       var ax = lerp(AX, BX - 0.08, aIn), ay = 0.17 + knock + sin(aIn * Math.PI) * 0.4, az = lerp(AZ, BZ, aIn);
       if (out > 0) { ax = lerp(BX - 0.08, AX + 0.08, out); ay = 0.17 + sin(out * Math.PI) * 0.45; az = lerp(BZ, AZ, out); }
       var hide = aIn === 1 && out === 0 && s > c.go;
-      avo.visible = !hide; avo.position.set(ax, ay, az); avo.rotation.set(0, 0, 0);
+      avo.visible = !hide; avo.position.set(ax, ay, az); avo.scale.setScalar(1 + 0.3 * split); avo.rotation.set(0, 0, 0);
       skin.color.copy(hard).lerp(ripe, ease(s, c.act0 + 0.4, c.act1 - 0.3));
       // the two halves fall open with the cut faces up
       ha.position.set(-split * 0.14, -split * 0.03, 0); ha.rotation.set(-split * 1.2, 0, 0);
@@ -45,7 +45,7 @@
       var fold = ease(s, c.act0, c.act0 + 0.35), unf = ease(s, c.act1 - 0.45, c.act1 - 0.15);
       flap.rotation.x = -Math.PI / 2 * (1 - fold) - Math.PI / 2 * unf * 1.0;
       bag.scale.set(1 + 0.015 * sin(s * 5) * fold * (1 - unf), 1, 1);
-      yes.position.set(-0.05, 0.45, 0.35); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.5, 0.4)));
+      yes.position.set(-0.62, 0.32, 0.3); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.5, 0.4)));
     } };
   };
 })();

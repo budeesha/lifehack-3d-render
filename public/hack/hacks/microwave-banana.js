@@ -17,7 +17,7 @@
     var yes = O.badge(true); g.add(yes);
     return { group: g, zoom: 0.8, update: function (s, c) {
       var shut = ease(s, c.act0, c.act0 + 0.35), op = ease(s, c.act1 - 0.6, c.act1 - 0.25), on = ease(s, c.act0 + 0.35, c.act0 + 0.5) * (1 - ease(s, c.act1 - 0.7, c.act1 - 0.6));
-      door.rotation.y = -1.9 * (1 - shut) - 1.9 * op; shadows(door, false);
+      door.rotation.y = -1.9 * (1 - shut) - 1.9 * op * (1 - ease(s, c.open + 0.1, c.open + 0.5)); shadows(door, false);
       glow.emissive.copy(warm).multiplyScalar(on * 0.9);
       var hopIn = ease(s, c.tip + 0.8, c.tip + 1.5), out = ease(s, c.act1 - 0.3, c.open + 0.25);
       var spin = 2.4 * Math.max(0, Math.min(s, c.act1 - 0.6) - (c.act0 + 0.35));

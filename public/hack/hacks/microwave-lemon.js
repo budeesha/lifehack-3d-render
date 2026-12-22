@@ -8,7 +8,7 @@
     var mw = O.microwave(); mw.position.set(MX, 0, MZ); g.add(mw);
     var door = mw.getObjectByName('door'), glow = mw.getObjectByName('glow').material, warm = new THREE.Color(0xFFC83A).convertSRGBToLinear();
     var bowl = O.bowl({ color: 0x2F8FE0, rim: 0xFFF3DC }); bowl.scale.setScalar(0.62); bowl.position.set(BX, 0, BZ); g.add(bowl);
-    var juiceM = clear(0xFFD21F, 0.92), juice = mesh(new THREE.CylinderGeometry(1, 1, 0.02, 36), juiceM, BX, 0.05, BZ); g.add(juice);
+    var juiceM = clear(0xF5B800, 0.95), juice = mesh(new THREE.CylinderGeometry(1, 1, 0.02, 36), juiceM, BX, 0.05, BZ); g.add(juice);
     var lemon = new THREE.Group(), lem = O.lemon({ centred: true }); lemon.add(lem); g.add(lemon);
     var drops = many(new THREE.SphereGeometry(0.024, 10, 8), mat(0xFFD21F, 'gloss'), 10); g.add(drops);
     var heat = many(new THREE.TorusGeometry(0.05, 0.01, 6, 20), mat(0xFF8A2A, 'gloss'), 4); g.add(heat);
@@ -17,7 +17,7 @@
     function rAt(y) { var p = [[0.04, 0.07], [0.08, 0.15], [0.155, 0.198], [0.2, 0.214]], k; if (y <= p[0][0]) return p[0][1]; for (k = 1; k < p.length; k++) if (y <= p[k][0]) return lerp(p[k - 1][1], p[k][1], (y - p[k - 1][0]) / (p[k][0] - p[k - 1][0])); return 0.214; }
     return { group: g, zoom: 0.8, update: function (s, c) {
       var shut = ease(s, c.act0, c.act0 + 0.35), op = ease(s, c.act1 - 0.6, c.act1 - 0.25), on = ease(s, c.act0 + 0.35, c.act0 + 0.5) * (1 - ease(s, c.act1 - 0.7, c.act1 - 0.6));
-      door.rotation.y = -1.9 * (1 - shut) - 1.9 * op; shadows(door, false);
+      door.rotation.y = -1.9 * (1 - shut) - 1.9 * op * (1 - ease(s, c.open + 0.1, c.open + 0.5)); shadows(door, false);
       glow.emissive.copy(warm).multiplyScalar(on * 0.9);
       // lemon: waits in front, hops onto the turntable, spins while heating, then flies over the bowl and gets squeezed
       var hopIn = ease(s, c.tip + 0.8, c.tip + 1.5), out = ease(s, c.act1 - 0.3, c.open + 0.25), sq = ease(s, c.open + 0.25, c.open + 0.9);

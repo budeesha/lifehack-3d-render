@@ -8,11 +8,11 @@
     var prof = [[0.001, 0], [0.07, 0.01], [0.1, 0.08], [0.095, 0.16], [0.06, 0.235], [0.001, 0.265]];
     var pts = new THREE.CatmullRomCurve3(prof.map(function (p) { return new THREE.Vector3(p[0], p[1], 0); }), false, 'catmullrom', 0.25).getPoints(36).map(function (v) { return new THREE.Vector2(Math.max(0.001, v.x), v.y); });
     var white = mesh(new THREE.LatheGeometry(pts, 36), mat(0xFFFCF2, 'gloss')); white.scale.setScalar(S * 0.96); white.position.y = 0.005; g.add(white);
-    var shellM = mat(0xE6BC8A, 'gloss').clone(); shellM.side = THREE.DoubleSide;
+    var shellM = mat(0xC98A4E, 'gloss').clone(); shellM.side = THREE.DoubleSide;
     function half(a0) { var q = new THREE.Group(), m = mesh(new THREE.LatheGeometry(pts, 20, a0, Math.PI), shellM); m.scale.setScalar(S); q.add(m); return q; }
     var right = half(0), left = half(Math.PI); g.add(right); g.add(left);
     // crack marks at the top end
-    var crack = many(new THREE.SphereGeometry(0.012, 8, 6), mat(0x6A4A2A), 9); right.add(crack);
+    var crack = many(new THREE.SphereGeometry(0.012, 8, 6), mat(0x4A2E18), 9); right.add(crack);
     for (i = 0; i < 9; i++) { var a = i * 0.7, rr = 0.05 + (i % 3) * 0.012; crack.set(i, sin(a) * rr * 0.6 + 0.02, 0.43 - (i % 3) * 0.015, cos(a) * rr, 1); }
     var pivot = new THREE.Group(); g.add(pivot);
     var spoon = O.spoon(); spoon.scale.setScalar(1.15); pivot.add(spoon);
@@ -25,8 +25,8 @@
       // spoon slides in at the side and goes all the way round under the shell
       var sIn = ease(s, c.go - 0.2, c.act0 + 0.2), turn = ease(s, c.act0 + 0.2, c.act1 - 0.2), sOut = ease(s, c.act1 - 0.2, c.open + 0.2);
       pivot.rotation.y = turn * Math.PI * 2;
-      spoon.position.set(lerp(0.75, 0.31, sIn) + sOut * 0.5, lerp(0.6, 0.32, sIn) + sOut * 0.3, 0.02); spoon.rotation.set(0, 0, 1.05);
-      spoon.visible = sOut < 1; shadows(spoon, false);
+      spoon.position.set(lerp(0.8, 0.31, sIn) + sOut * 0.5, lerp(0.2, 0.32, sIn) + sOut * 0.1, 0.02); spoon.rotation.set(0, 0, 1.05);
+      spoon.visible = sIn > 0 && sOut < 1; shadows(spoon, false);
       // the shell comes off in two big pieces
       var rOff = ease(s, c.act0 + 1.0, c.act0 + 1.5), lOff = ease(s, c.act1 - 0.35, c.open + 0.2);
       right.position.set(rOff * 0.42, tap + sin(rOff * Math.PI) * 0.3 - rOff * 0.04, rOff * 0.12); right.rotation.set(0, 0, -rOff * 1.35);
