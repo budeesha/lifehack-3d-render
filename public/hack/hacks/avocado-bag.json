@@ -1,0 +1,21 @@
+{
+  "name": ["RIPEN AN", "AVOCADO"],
+  "color": "#4E8F2A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Rock-hard avocado? Bag it with a ripe banana.", "caption": ["Bag a hard avocado", "with a ripe banana"]},
+  "go": {"who": ["leo"], "say": "Paper bag, fold it shut.", "caption": ["PAPER BAG, FOLD SHUT"]},
+  "win": {"who": ["mia"], "say": "Perfectly ripe!", "caption": ["Perfectly ripe!"]},
+  "why": {"who": ["leo"], "say": "The banana gives off a gas that speeds ripening.", "caption": ["Banana gas speeds", "up the ripening"]},
+  "beats": ["DAY 1", "DAY 2"],
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.62], "f": [340], "vol": 0.3},
+    {"sound": "plop", "at": ["tip", 1.4], "f": [240], "vol": 0.2},
+    {"sound": "plop", "at": ["tip", 1.8], "f": [300], "vol": 0.2},
+    {"sound": "squeak", "at": ["act0", 0.1], "d": 0.3, "f": [700], "vol": 0.08},
+    {"sound": "plop", "at": ["open", 0.25], "f": [260], "vol": 0.22}
+  ],
+  "sources": ["https://www.lemon8-app.com/@beercanchick/7468139460790731310?region=us"]
+}

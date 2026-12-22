@@ -360,6 +360,32 @@
     /** Plain white cleaning sponge block. 0.2 wide, 0.09 tall. */
     magicSponge: function () {
       return group([mesh(K.roundBox(0.2, 0.09, 0.12, 0.03), mat(0xFCFCFA), 0, 0.045, 0)]);
-    }
+    },
+    /** Toy microwave, 0.8 wide, 0.48 tall, 0.5 deep, front at z = 0.27. Cavity centre x = -0.075, floor y = 0.065.
+     *  Parts: door (group hinged on the left, rotation.y = -1.9 is open), glow (back panel; set material.emissive to light it), tray (turntable). */
+    microwave: function (o) {
+      o = o || {};
+      var W = 0.8, HT = 0.48, D = 0.5, PW = 0.2, CW = W - PW, shell = mat(o.color || 0xF4F4F0, 'gloss'), q = group([]), i;
+      [[W, 0.05, D, 0, 0.025, 0], [W, 0.05, D, 0, HT - 0.025, 0], [0.05, HT, D, -W / 2 + 0.025, HT / 2, 0], [PW, HT, D, W / 2 - PW / 2, HT / 2, 0], [W, HT, 0.04, 0, HT / 2, -D / 2 + 0.02]].forEach(function (p) {
+        q.add(mesh(K.roundBox(p[0], p[1], p[2], 0.022), shell, p[3], p[4], p[5])); });
+      var inner = mat(0xE9E1CC).clone(), back = mesh(K.roundBox(CW - 0.06, HT - 0.1, 0.02, 0.008), inner, -W / 2 + CW / 2 + 0.01, HT / 2, -D / 2 + 0.05); back.name = 'glow'; q.add(back);
+      var tray = mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.016, 36), clear(0xDDF2FF, 0.7), -0.075, 0.057, -0.02); tray.name = 'tray'; q.add(tray);
+      q.add(mesh(K.roundBox(0.14, 0.08, 0.02, 0.015), mat(0x24303A, 'gloss'), W / 2 - PW / 2, HT - 0.1, D / 2));
+      var btn = K.many(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 14), mat(0x9AA6B2, 'gloss'), 6);
+      for (i = 0; i < 6; i++) { btn.set(i, W / 2 - PW / 2 + (i % 3 - 1) * 0.045, HT - 0.19 - Math.floor(i / 3) * 0.05, D / 2 + 0.005, 1); }
+      btn.rotation.x = 0; q.add(btn);
+      var dial = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 24), mat(o.dial || 0xE0483C, 'gloss'), W / 2 - PW / 2, 0.11, D / 2 + 0.01); dial.rotation.x = Math.PI / 2; q.add(dial);
+      var door = new THREE.Group(); door.name = 'door'; door.position.set(-W / 2 + 0.005, 0, D / 2 + 0.025); q.add(door);
+      var fr = mat(o.frame || 0x3B4652, 'gloss');
+      [[CW, 0.07, 0, CW / 2, 0.035], [CW, 0.07, 0, CW / 2, HT - 0.035], [0.07, HT, 0, 0.035, HT / 2], [0.09, HT, 0, CW - 0.045, HT / 2]].forEach(function (p) { door.add(mesh(K.roundBox(p[0], p[1], 0.04, 0.018), fr, p[3], p[4], 0)); });
+      door.add(mesh(K.roundBox(CW - 0.15, HT - 0.13, 0.015, 0.006), clear(0x2C3E4C, 0.38), CW / 2 - 0.01, HT / 2, 0));
+      door.add(mesh(K.roundBox(0.03, 0.26, 0.05, 0.014), mat(0xC3CDD8, 'metal'), CW - 0.045, HT / 2, 0.035));
+      return q;
+    },
+    /** Avocado standing up, 0.3 wide, 0.36 tall. o.color (skin). */
+    avocado: function (o) {
+      return group([mesh(K.lathe(O.avocadoProfile, 30), mat((o && o.color) || 0x3F6E22, 'gloss'))]);
+    },
+    avocadoProfile: [[0, 0], [0.11, 0.025], [0.15, 0.1], [0.14, 0.2], [0.095, 0.29], [0.045, 0.345], [0, 0.36]]
   };
 })();

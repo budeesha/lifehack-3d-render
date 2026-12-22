@@ -1,0 +1,9 @@
+{
+  "title": ["5 KITCHEN", "SHORTCUTS"],
+  "hook": {"who": ["mia"], "say": "Stop squeezing lemons the hard way!"},
+  "hacks": ["microwave-lemon", "avocado-bag", "egg-spoon-peel", "microwave-banana", "shake-potatoes"],
+  "outro": {"ask": {"who": ["leo"], "say": "Which shortcut will you steal first?", "caption": ["Which shortcut will", "you steal first?"]}, "follow": {"who": ["mia"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["lemon", "avocado", "egg", "banana", "pot"], "wall": "#FDF3D8", "tiles": "#F2B8C6", "cabinets": "#5A3E8C", "leo_top": "#3E9B3A", "leo_hat": "#F28C28", "mia_top": "#2F6FD6", "mia_apron": "#FFE3EC"},
+  "style": {"music_mood": "pluck", "progression": "jazzy", "bpm": 94, "music_transpose": -3, "seed": 83, "band_from_bar": 1, "melody_from_bar": 2}
+}
