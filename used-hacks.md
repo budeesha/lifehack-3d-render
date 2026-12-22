@@ -10,6 +10,7 @@
 | 2026-12-21-c | ginger-spoon, bag-bandana, soda-rug, shower-vinegar, string-plant |
 | 2026-12-21-b | eggshell-finger, caddy-snacks, sneaker-sponge, tofu-brine, dryer-sheet-glass |
 | 2026-12-22 | microwave-lemon, avocado-bag, egg-spoon-peel, microwave-banana, shake-potatoes |
+| 2026-12-22-c | potato-salt-pan, microwave-herbs, magazine-gift-wrap, banana-stem-wrap, microwave-steam-clean |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
