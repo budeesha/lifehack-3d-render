@@ -1,0 +1,20 @@
+{
+  "name": ["TURN IT", "DIAGONAL"],
+  "color": "#B0124E",
+  "order": "go_first",
+  "setup": 2.4,
+  "lead": 2.8,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Small paper? Turn the box diagonal.", "caption": ["Small paper? Turn", "the box diagonal"]},
+  "go": {"who": ["leo"], "say": "Fold the corners in!", "caption": ["FOLD THE", "CORNERS IN!"]},
+  "win": {"who": ["mia"], "say": "No gaps!", "caption": ["No gaps!"]},
+  "why": {"who": ["leo"], "say": "The corners reach farther than the sides.", "caption": ["Corners reach", "farther than sides"]},
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.4], "d": 0.7, "f": [900], "vol": 0.05},
+    {"sound": "plop", "at": ["tip", 1.2], "f": [260], "vol": 0.18},
+    {"sound": "squeak", "at": ["tip", 1.8], "d": 0.3, "f": [500], "vol": 0.06},
+    {"sound": "knock", "at": ["act0", 0.3], "count": 4, "every": 0.5, "f": [700, 780, 860, 940], "vol": 0.14},
+    {"sound": "plop", "at": ["act1", -0.2], "f": [620], "vol": 0.12}
+  ],
+  "sources": ["https://www.independent.co.uk/life-style/gift-wrapping-hacks-tiktok-b1775705.html"]
+}

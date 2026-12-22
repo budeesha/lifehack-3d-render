@@ -1,0 +1,22 @@
+{
+  "name": ["FREEZER", "SLUSH"],
+  "color": "#6B3E1E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Freeze bottled iced coffee for thirty minutes.", "caption": ["Freeze bottled iced", "coffee for 30 min"]},
+  "go": {"who": ["leo"], "say": "Set a timer!", "caption": ["SET A TIMER!"]},
+  "win": {"who": ["leo"], "say": "Instant slushy!", "caption": ["Instant slushy!"]},
+  "why": {"who": ["mia"], "say": "Short freezing makes tiny ice crystals. Then stir.", "caption": ["Short freeze makes", "tiny ice crystals"]},
+  "beats": ["10 MIN", "20 MIN", "30 MIN"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.4], "f": [300], "vol": 0.16},
+    {"sound": "knock", "at": ["act0", 0.15], "f": [420], "vol": 0.26},
+    {"sound": "note", "at": ["act0", 0.7], "f": [76, 79, 84], "count": 3, "every": 0.6, "d": 0.2, "vol": 0.1},
+    {"sound": "knock", "at": ["act1", -0.35], "f": [460], "vol": 0.2},
+    {"sound": "hiss", "at": ["open", 0.2], "d": 0.3, "f": [2600], "vol": 0.08},
+    {"sound": "squeak", "at": ["open", 0.6], "d": 0.5, "f": [300, 340], "vol": 0.06, "count": 2, "every": 0.4}
+  ],
+  "sources": ["https://www.thekitchn.com/bottled-frappuccino-frozen-tiktok-23057202"]
+}

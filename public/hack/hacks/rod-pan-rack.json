@@ -1,0 +1,19 @@
+{
+  "name": ["ROD PAN", "RACK"],
+  "color": "#3E7A2A",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Twist tension rods into a cabinet, standing up.", "caption": ["Twist tension rods", "into a cabinet"]},
+  "go": {"who": ["mia"], "say": "Stand the pans up!", "caption": ["STAND THE", "PANS UP!"]},
+  "win": {"who": ["leo"], "say": "Slides right out!", "caption": ["Slides right out!"]},
+  "why": {"who": ["mia"], "say": "The rods make dividers, with no screws.", "caption": ["Rods make dividers,", "no screws"]},
+  "sfx": [
+    {"sound": "squeak", "at": ["tip", 1.0], "d": 0.3, "f": [700, 760, 820, 880], "vol": 0.06, "count": 4, "every": 0.3},
+    {"sound": "knock", "at": ["act0", 0.5], "count": 3, "every": 0.7, "f": [520, 600, 680], "vol": 0.2},
+    {"sound": "hiss", "at": ["open", 0.1], "d": 0.4, "f": [1200], "vol": 0.05},
+    {"sound": "hiss", "at": ["open", 0.7], "d": 0.4, "f": [1000], "vol": 0.05}
+  ],
+  "sources": ["https://homsee.com/blogs/news/i-tried-40-viral-storage-hacks-these-5-actually-work"]
+}
