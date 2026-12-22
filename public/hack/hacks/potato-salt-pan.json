@@ -1,0 +1,18 @@
+{
+  "name": ["POTATO", "PAN SCRUB"],
+  "color": "#B5651D",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Dip a cut potato in coarse salt.", "caption": ["Dip a cut potato", "in coarse salt"]},
+  "go": {"who": ["leo"], "say": "Scrub the pan!", "caption": ["SCRUB THE PAN!"]},
+  "win": {"who": ["mia"], "say": "So clean!", "caption": ["So clean!"]},
+  "why": {"who": ["leo"], "say": "Salt scrapes, the potato grips. Skip nonstick pans.", "caption": ["Salt scrapes, potato", "grips. Not nonstick!"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.7], "count": 5, "every": 0.12, "f": [1400, 1250, 1500, 1300, 1450], "vol": 0.06},
+    {"sound": "knock", "at": ["act0", 0.1], "f": [420], "vol": 0.24},
+    {"sound": "squeak", "at": ["act0", 0.3], "count": 5, "every": 0.4, "d": 0.2, "f": [700, 820, 700, 820, 700], "vol": 0.04}
+  ],
+  "sources": ["https://parade.com/food/clean-pan-with-potato-hack-tested"]
+}

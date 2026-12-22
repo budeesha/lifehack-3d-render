@@ -1,0 +1,21 @@
+{
+  "name": ["DRY HERBS", "FAST"],
+  "color": "#3E8E2E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Spread fresh herbs on a plate.", "caption": ["Spread fresh herbs", "on a plate"]},
+  "go": {"who": ["mia"], "say": "Two minutes!", "caption": ["2 MINUTES!"]},
+  "win": {"who": ["leo"], "say": "Crispy dry!", "caption": ["Crispy dry!"]},
+  "why": {"who": ["mia"], "say": "Heat pulls the water out of thin leaves.", "caption": ["Heat pulls water", "out of thin leaves"]},
+  "beats": ["1 MIN", "2 MIN"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.5], "f": [320], "vol": 0.18},
+    {"sound": "knock", "at": ["act0", 0.35], "f": [520], "vol": 0.26},
+    {"sound": "hiss", "at": ["act0", 0.5], "d": 1.4, "f": [200], "vol": 0.05},
+    {"sound": "bell", "at": ["act1", -0.65], "f": [1320], "vol": 0.2},
+    {"sound": "knock", "at": ["win", 0.5], "count": 4, "every": 0.12, "f": [1600, 1800, 1500, 1700], "vol": 0.08}
+  ],
+  "sources": ["https://spoonuniversity.com/school/uc-berkeley/testing-and-rating-viral-food-hacks-hack-or-wack/"]
+}

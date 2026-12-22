@@ -1,0 +1,20 @@
+{
+  "name": ["STEAM CLEAN", "MICROWAVE"],
+  "color": "#1F8F8A",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 3.2,
+  "tip": {"who": ["mia"], "say": "Microwave water with half a lemon.", "caption": ["Microwave water with", "half a lemon"]},
+  "go": {"who": ["leo"], "say": "Thirty seconds!", "caption": ["30 SECONDS!"]},
+  "win": {"who": ["mia"], "say": "Wipes right off!", "caption": ["Wipes right off!"]},
+  "why": {"who": ["leo"], "say": "Lemon steam loosens the dried-on mess.", "caption": ["Lemon steam loosens", "the dried-on mess"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.5], "f": [300], "vol": 0.18},
+    {"sound": "knock", "at": ["act0", 0.35], "f": [520], "vol": 0.26},
+    {"sound": "hiss", "at": ["act0", 0.5], "d": 1.1, "f": [160], "vol": 0.06},
+    {"sound": "bell", "at": ["act0", 1.5], "f": [1320], "vol": 0.2},
+    {"sound": "squeak", "at": ["act0", 2.2], "count": 4, "every": 0.25, "d": 0.14, "f": [950, 1080, 950, 1080], "vol": 0.045}
+  ],
+  "sources": ["https://www.heraldseries.co.uk/news/national/uk-today/26661056.tested-3-lemon-cleaning-hacks-around-home---work/"]
+}
