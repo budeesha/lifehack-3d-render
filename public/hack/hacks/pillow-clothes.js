@@ -21,7 +21,7 @@
       full /= 4;
       var squish = s > c.open && s < c.open + 0.6 ? sin((s - c.open) / 0.6 * Math.PI) : 0;
       cas.position.set(lerp(1.3, 0.18, slideCase), 0, 0.02); cas.visible = slideCase > 0;
-      var hy = 0.16 * Math.max(0.15, full) * (1 - squish * 0.2);
+      var hy = 0.19 * Math.max(0.15, full) * (1 - squish * 0.2);
       body.scale.set(PW / 2 * (1 + squish * 0.05), hy, PD / 2); body.position.y = hy;
       trim.scale.set(0.185, hy * 0.78, 0.2); trim.position.y = hy;
       for (i = 0; i < 6; i++) dots.set(i, -0.2 + (i % 3) * 0.17, hy * 1.9 + 0.005, -0.08 + Math.floor(i / 3) * 0.16, 0.9);
