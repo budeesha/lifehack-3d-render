@@ -386,6 +386,40 @@
     avocado: function (o) {
       return group([mesh(K.lathe(O.avocadoProfile, 30), mat((o && o.color) || 0x3F6E22, 'gloss'))]);
     },
-    avocadoProfile: [[0, 0], [0.11, 0.025], [0.15, 0.1], [0.14, 0.2], [0.095, 0.29], [0.045, 0.345], [0, 0.36]]
+    avocadoProfile: [[0, 0], [0.11, 0.025], [0.15, 0.1], [0.14, 0.2], [0.095, 0.29], [0.045, 0.345], [0, 0.36]],
+    /** Half a raw potato, cut face down on y = 0, dome up. 0.34 wide, 0.14 tall. Parts: skin, face. */
+    potatoHalf: function () {
+      var dome = mesh(new THREE.SphereGeometry(1, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xA8743E), 0, 0.016, 0); dome.scale.set(0.17, 0.12, 0.13); dome.name = 'skin';
+      var face = mesh(new THREE.CylinderGeometry(1, 1, 0.018, 30), mat(0xF2D064), 0, 0.009, 0); face.scale.set(0.17, 1, 0.13); face.name = 'face';
+      var eyes = K.many(new THREE.SphereGeometry(0.012, 8, 6), mat(0x6B4422), 3), i;
+      for (i = 0; i < 3; i++) eyes.set(i, -0.08 + i * 0.07, 0.09 + (i % 2) * 0.025, 0.085 - (i % 2) * 0.02, 1);
+      return group([dome, face, eyes]);
+    },
+    /** Standing sprig of fresh herbs, 0.26 wide, 0.36 tall. o.color (leaves). */
+    herbs: function (o) {
+      var leaf = mat((o && o.color) || 0x2F9E3A, 'gloss'), q = group([mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.34, 8), mat(0x4E7F22), 0, 0.17, 0)]), i;
+      var lg = new THREE.SphereGeometry(1, 14, 10); lg.scale(0.075, 0.022, 0.042); lg.translate(0.07, 0, 0);
+      for (i = 0; i < 7; i++) { var l = mesh(lg, leaf, 0, 0.08 + i * 0.04, 0), side = i % 2 ? 1 : -1; l.rotation.set(0, side > 0 ? 0 : Math.PI, side * (0.55 - i * 0.03)); l.rotation.y += i * 0.5; if (i === 6) { l.rotation.set(0, 0, 1.5); l.position.y = 0.33; } q.add(l); }
+      return q;
+    },
+    /** Small box wrapped in bright striped paper with a bow. 0.38 wide, 0.36 tall. */
+    giftBox: function () {
+      var cols = [0xB0124E, 0x0A6FB8, 0xE0A100], q = group([]), i;
+      for (i = 0; i < 3; i++) q.add(mesh(K.roundBox(0.36, 0.09, 0.3, 0.02), mat(cols[i], 'gloss'), 0, 0.045 + i * 0.09, 0));
+      q.add(mesh(K.roundBox(0.37, 0.03, 0.31, 0.012), mat(0x3E9A1E, "gloss"), 0, 0.27, 0));
+      [-1, 1].forEach(function (k) { var b = mesh(new THREE.TorusGeometry(0.05, 0.018, 8, 20), mat(0xFFFFFF, 'gloss'), k * 0.055, 0.32, 0); b.rotation.y = k * 0.4; b.scale.set(1, 0.75, 1); q.add(b); });
+      return q;
+    },
+    /** Bunch of 3 bananas fanned upward from a shared stem on the right (+x). 0.6 wide, 0.45 tall.
+     *  The shared peel material is bunch.peel (recolour it to ripen). Part: crown (stem joint). */
+    bananaBunch: function () {
+      var q = group([]), peel = mat(0xFFD21F, 'gloss').clone();
+      [0, -0.42, -0.84].forEach(function (a, j) {
+        var piv = new THREE.Group(), b = O.banana(); piv.position.set(0.02, 0.19, (j - 1) * -0.07); piv.rotation.z = a; b.position.set(-0.3, -0.19, 0);
+        b.getObjectByName('peel').material = peel; b.getObjectByName('peel').name = 'peel' + j; piv.add(b); q.add(piv);
+      });
+      var crown = mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 14), mat(0x7E8F2C), 0.07, 0.2, 0); crown.rotation.z = Math.PI / 2 - 0.5; crown.name = 'crown'; q.add(crown);
+      q.peel = peel; q.position.y = 0; return q;
+    }
   };
 })();

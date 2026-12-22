@@ -1,0 +1,9 @@
+{
+  "title": ["5 SNEAKY", "HOME TRICKS"],
+  "hook": {"who": ["leo"], "say": "Your pan needs a potato!"},
+  "hacks": ["potato-salt-pan", "microwave-herbs", "magazine-gift-wrap", "banana-stem-wrap", "microwave-steam-clean"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which trick surprised you most?", "caption": ["Which trick", "surprised you most?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["potatoHalf", "herbs", "giftBox", "bananaBunch", "lemon"], "wall": "#F9E6EE", "tiles": "#A8DCC8", "cabinets": "#2E6B6B", "leo_top": "#6A3FB5", "leo_hat": "#F2C230", "mia_top": "#2F80D9", "mia_apron": "#FFF2C2"},
+  "style": {"music_mood": "marimba", "progression": "jazzy", "bpm": 110, "music_transpose": 2, "seed": 36, "band_from_bar": 1, "melody_from_bar": 2}
+}

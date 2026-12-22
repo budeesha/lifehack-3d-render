@@ -1,0 +1,19 @@
+{
+  "name": ["FREE GIFT", "WRAP"],
+  "color": "#C2368A",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Wrap gifts in glossy magazine pages.", "caption": ["Wrap gifts in glossy", "magazine pages"]},
+  "go": {"who": ["leo"], "say": "Fold and tape!", "caption": ["FOLD AND TAPE!"]},
+  "win": {"who": ["mia"], "say": "So pretty!", "caption": ["So pretty!"]},
+  "why": {"who": ["leo"], "say": "Glossy pages fold neatly, and they're free.", "caption": ["Glossy pages fold", "neatly, for free"]},
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.5], "d": 0.8, "f": [900], "vol": 0.05},
+    {"sound": "plop", "at": ["tip", 1.5], "f": [260], "vol": 0.18},
+    {"sound": "knock", "at": ["act0", 0.5], "count": 5, "every": 0.42, "f": [700, 760, 820, 880, 940], "vol": 0.14},
+    {"sound": "squeak", "at": ["act1", -0.25], "d": 0.15, "f": [1300], "vol": 0.05}
+  ],
+  "sources": ["https://discover.hubpages.com/holidays/The-Inexpensive-Eco-Friendly-Giftwrapping-Trick"]
+}

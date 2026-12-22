@@ -1,0 +1,18 @@
+{
+  "name": ["WRAP THE", "STEMS"],
+  "color": "#C99A00",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Wrap the banana stems in plastic wrap.", "caption": ["Wrap banana stems", "in plastic wrap"]},
+  "go": {"who": ["mia"], "say": "Now we wait.", "caption": ["NOW WE WAIT..."]},
+  "win": {"who": ["leo"], "say": "Way less brown!", "caption": ["Way less brown!"]},
+  "why": {"who": ["mia"], "say": "Covered stems slow down the ripening gas.", "caption": ["Covered stems slow", "the ripening gas"]},
+  "beats": ["DAY 1", "DAY 2", "DAY 3"],
+  "sfx": [
+    {"sound": "squeak", "at": ["tip", 1.0], "count": 3, "every": 0.15, "d": 0.12, "f": [1100, 1250, 1400], "vol": 0.05},
+    {"sound": "note", "at": ["act0", 0.3], "count": 3, "every": 0.75, "d": 0.3, "f": [72, 76, 79], "vol": 0.1}
+  ],
+  "sources": ["https://www.kuwaitmoments.com/i-tested-7-methods-for-storing-bananas-and-found-a-winner-that-made-a-huge-difference-846017.html"]
+}
