@@ -9,6 +9,7 @@
 | 2026-12-21 | teabag-mirror, toothpaste-sneakers, rolled-shirts, bottle-gift-wrap, apple-potatoes |
 | 2026-12-21-c | ginger-spoon, bag-bandana, soda-rug, shower-vinegar, string-plant |
 | 2026-12-21-b | eggshell-finger, caddy-snacks, sneaker-sponge, tofu-brine, dryer-sheet-glass |
+| 2026-12-22 | microwave-lemon, avocado-bag, egg-spoon-peel, microwave-banana, shake-potatoes |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
