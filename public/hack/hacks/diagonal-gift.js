@@ -19,9 +19,9 @@
     for (i = 0; i < 4; i++) {
       var arm = new THREE.Group(); arm.rotation.y = i * HP; paper.add(arm);
       var hinge = new THREE.Group(); hinge.position.z = W / 2; arm.add(hinge);
-      hinge.add(mesh(K.roundBox(W, T, HB + T, 0.008), red, 0, T / 2, (HB + T) / 2));
+      hinge.add(mesh(K.roundBox(W, T, HB + 2 * T + 0.012, 0.008), red, 0, T / 2, (HB + 2 * T + 0.012) / 2));
       hinge.add(mesh(K.roundBox(W * 0.9, T * 1.1, 0.04, 0.008), gold, 0, T / 2, HB * 0.5));
-      var top = new THREE.Group(); top.position.z = HB + T; hinge.add(top);
+      var top = new THREE.Group(); top.position.z = HB + 2 * T + 0.012; hinge.add(top);
       top.add(mesh(triGeo, red, 0, 0, 0));
       flaps.push([hinge, top]);
     }
@@ -43,7 +43,7 @@
         var u0 = 0.18 * i, up = ease(s, a0 + L * u0, a0 + L * (u0 + 0.2)), over = ease(s, a0 + L * (u0 + 0.12), a0 + L * (u0 + 0.3));
         flaps[i][0].rotation.x = -HP * up; flaps[i][1].rotation.x = -HP * over;
       }
-      var b = K.pop(s, c.act1 - 0.2, 0.35); bow.position.set(0, HB + 2 * T + 0.01, 0); bow.rotation.y = Math.PI / 4; bow.scale.setScalar(Math.max(1e-3, b));
+      var b = K.pop(s, c.act1 - 0.2, 0.35); bow.position.set(0, HB + 2 * T + 0.02, 0); bow.rotation.y = Math.PI / 4; bow.scale.setScalar(Math.max(1e-3, b));
       yes.position.set(0.5, 0.5, 0.25); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.45, 0.4)));
     } };
   };
