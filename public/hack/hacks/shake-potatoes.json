@@ -1,0 +1,20 @@
+{
+  "name": ["CRISPIER", "POTATOES"],
+  "color": "#D2691E",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 2.6,
+  "tip": {"who": ["leo"], "say": "Drain the boiled potatoes, then put the lid back on.", "caption": ["Drain the potatoes,", "lid back on"]},
+  "go": {"who": ["mia"], "say": "Mitts on, now shake!", "caption": ["MITTS ON, SHAKE!"]},
+  "win": {"who": ["leo"], "say": "Extra crispy!", "caption": ["Extra crispy!"]},
+  "why": {"who": ["mia"], "say": "Rough, fluffy edges roast into a crispy crust.", "caption": ["Fluffy edges roast", "into a crispy crust"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.5], "count": 6, "every": 0.12, "f": [300, 340, 280, 360], "vol": 0.16},
+    {"sound": "knock", "at": ["act0", 0.15], "f": [620], "vol": 0.26},
+    {"sound": "knock", "at": ["act0", 0.3], "until": ["act1", -0.5], "every": 0.05, "f": [560, 900, 700, 820], "vol": 0.12},
+    {"sound": "plop", "at": ["open", 0.45], "count": 6, "every": 0.06, "f": [420, 480, 400, 520], "vol": 0.15},
+    {"sound": "hiss", "at": ["win", 0.0], "d": 1.2, "f": [2500], "vol": 0.04}
+  ],
+  "sources": ["https://www.reddit.com/r/foodhacks/comments/1vuc1jx/whats_a_random_person_told_me_to_try_this_food/"]
+}

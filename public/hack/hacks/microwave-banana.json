@@ -1,0 +1,116 @@
+{
+  "name": [
+    "SOFTEN A",
+    "GREEN BANANA"
+  ],
+  "color": "#5C9A1A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.5,
+  "act": 3.2,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Green banana for baking? Microwave it for one minute.",
+    "caption": [
+      "Microwave a green",
+      "banana for 1 minute"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "One minute, go!",
+    "caption": [
+      "ONE MINUTE!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "It mashes so easily!",
+    "caption": [
+      "Mashes easily!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "Heat breaks down the starch, so it turns soft.",
+    "caption": [
+      "Heat breaks starch",
+      "down, so it turns soft"
+    ]
+  },
+  "beats": [
+    "20 SEC",
+    "40 SEC",
+    "1 MIN"
+  ],
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        1.5
+      ],
+      "f": [
+        280
+      ],
+      "vol": 0.2
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.35
+      ],
+      "f": [
+        480
+      ],
+      "vol": 0.28
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        0.5
+      ],
+      "d": 1.8,
+      "f": [
+        160
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "bell",
+      "at": [
+        "act1",
+        -0.65
+      ],
+      "f": [
+        1250
+      ],
+      "vol": 0.2
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "open",
+        0.6
+      ],
+      "d": 0.3,
+      "f": [
+        300
+      ],
+      "vol": 0.12
+    }
+  ],
+  "sources": [
+    "https://spoonuniversity.com/school/uc-berkeley/testing-and-rating-viral-food-hacks-hack-or-wack/"
+  ]
+}
