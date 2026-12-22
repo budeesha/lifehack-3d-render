@@ -5,14 +5,14 @@
   ],
   "color": "#5C9A1A",
   "order": "go_first",
-  "setup": 2.0,
-  "lead": 2.5,
-  "act": 3.2,
+  "setup": 1.8,
+  "lead": 2.2,
+  "act": 2.5,
   "tip": {
     "who": [
       "leo"
     ],
-    "say": "Green banana for baking? Microwave it for one minute.",
+    "say": "Microwave a green banana for one minute.",
     "caption": [
       "Microwave a green",
       "banana for 1 minute"
@@ -40,10 +40,10 @@
     "who": [
       "leo"
     ],
-    "say": "Heat breaks down the starch, so it turns soft.",
+    "say": "Heat breaks down the starch.",
     "caption": [
-      "Heat breaks starch",
-      "down, so it turns soft"
+      "Heat breaks down",
+      "the starch"
     ]
   },
   "beats": [
