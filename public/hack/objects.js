@@ -390,7 +390,7 @@
     /** Half a raw potato, cut face down on y = 0, dome up. 0.34 wide, 0.14 tall. Parts: skin, face. */
     potatoHalf: function () {
       var dome = mesh(new THREE.SphereGeometry(1, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xA8743E), 0, 0.016, 0); dome.scale.set(0.17, 0.12, 0.13); dome.name = 'skin';
-      var face = mesh(new THREE.CylinderGeometry(1, 1, 0.018, 30), mat(0xF3E2A0), 0, 0.009, 0); face.scale.set(0.17, 1, 0.13); face.name = 'face';
+      var face = mesh(new THREE.CylinderGeometry(1, 1, 0.018, 30), mat(0xF2D064), 0, 0.009, 0); face.scale.set(0.17, 1, 0.13); face.name = 'face';
       var eyes = K.many(new THREE.SphereGeometry(0.012, 8, 6), mat(0x6B4422), 3), i;
       for (i = 0; i < 3; i++) eyes.set(i, -0.08 + i * 0.07, 0.09 + (i % 2) * 0.025, 0.085 - (i % 2) * 0.02, 1);
       return group([dome, face, eyes]);
