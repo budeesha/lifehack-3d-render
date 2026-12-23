@@ -35,7 +35,7 @@
   function shotAt(s) { for (var i = SHOTS.length - 1; i > 0; i--) if (s >= SHOTS[i].start) return i; return 0; }
 
   function contents() {
-    scene.add(H.rooms.kitchen());
+    var kitchen = H.rooms.kitchen(); scene.add(kitchen);
     function host(type, x) {
       var rig = H.createHost(type);
       rig.group.position.set(x, 0.3, 0.02);
@@ -79,7 +79,10 @@
       camera.position.set(x, y, z); camera.lookAt(0, K.lerp(1.42, 1.46, up), K.lerp(0.98, 0, up));
     }
 
+    var LOOKS = { magic: H.openings.magic, gift: H.openings.gift, sky: H.openings.sky };
+    var stage = LOOKS[SOUND.open] && LOOKS[SOUND.open]({ scene: scene, camera: camera, kitchen: kitchen, hosts: [a, b], props: props, pose: pose, mouth: mouth, shot: SHOTS[0], reveal: SOUND.reveal, end: H.INTRO });
     return function (s) {
+      if (stage) { if (s < H.INTRO) { props.forEach(function (p, i) { p.group.visible = i === 0; }); return stage.update(s); } stage.reset(); }
       if (SOUND.open === 'table') { if (s < H.INTRO) return opening(s); bits.visible = false; a.group.visible = b.group.visible = true; }
       var n = shotAt(s), c = SHOTS[n], prop = props[n], last = n === SHOTS.length - 1;
       var cheer = last ? 0 : ease(s, c.win - 0.1, c.win + 0.3) * (1 - ease(s, c.why - 0.35, c.why + 0.05)), act = last ? 0 : during(s, c.act0, c.act1), wave = last ? ease(s, LINES.follow.at - 0.1, LINES.follow.at + 0.3) : 0;
@@ -119,7 +122,7 @@
     ctx.save(); ctx.scale(W / 720, HT / 1280);
     var n = shotAt(t), c = SHOTS[n], i;
     function cap(key, y, size, from, to, fill, ink) { label(LINES[key].caption, y, size, between(t, from, to), fill, ink); }
-    label(SOUND.title, 215, 104, between(t, -1, SOUND.open === 'table' ? H.INTRO : SHOTS[0].tip - 0.05), null, '#FFD93B');
+    label(SOUND.title, 215, 104, between(t, -1, SOUND.open !== 'island' ? H.INTRO : SHOTS[0].tip - 0.05), null, '#FFD93B');
     if (n < SHOTS.length - 1) {
       var go = LINES['go' + n].at, tip = LINES['tip' + n].at;
       if (t > c.tip - 0.1) label([(n + 1) + ' of ' + (SHOTS.length - 1)], 74, 30, 1, c.color, '#FFFFFF');
@@ -129,7 +132,7 @@
       cap('why' + n, 1010, 44, c.why, c.end + 1, '#FFFDF6', '#3B2413');
       for (i = 0; i < c.beats.length; i++) { var d = (c.act1 - c.act0 - 0.55) / c.beats.length, at = c.act0 + 0.55 + i * d; label([c.beats[i]], 1010, 58, between(t, at, i < c.beats.length - 1 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
     } else { cap('ask', 205, 64, LINES.ask.at, LINES.follow.at - 0.05, null, '#FFD93B'); cap('follow', 205, 76, LINES.follow.at, 999, null, '#FFD93B'); }
-    for (i = SOUND.open === 'table' ? 0 : 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
+    for (i = SOUND.open !== 'island' ? 0 : 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
     ctx.restore();
   }
   /** Coloured panel with the hack's number, sweeping across at each change of scene. */
@@ -151,7 +154,7 @@
     var flash = 0, showRoom = contents(), showIsland = null;
     DUR = SOUND.dur;
     update = function (t) {
-      if (SOUND.open === 'table') { showRoom(t); return scene; }
+      if (SOUND.open !== 'island') { showRoom(t); return scene; }
       flash = ease(t, H.INTRO - 0.35, H.INTRO - 0.04) * (1 - ease(t, H.INTRO, H.INTRO + 0.4));
       if (t < H.INTRO) {
         if (!showIsland) showIsland = H.island(skyScene, camera);
@@ -163,6 +166,7 @@
     var drawCaptions = captions;
     captions = function (t) {
       if (flash > 0) { ctx.globalAlpha = flash; ctx.fillStyle = '#FFE9BC'; ctx.fillRect(0, 0, W, HT); ctx.globalAlpha = 1; }
+      if (H.openingLight && t < H.INTRO) { ctx.save(); ctx.scale(W / 720, HT / 1280); H.openingLight(ctx, t); ctx.restore(); }
       drawCaptions(t);
     };
   }
