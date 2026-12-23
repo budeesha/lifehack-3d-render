@@ -22,12 +22,12 @@
     var lidP = new THREE.Group(); lidP.position.set(0, 0.2, -0.2); bag.add(lidP);
     lidP.add(mesh(K.roundBox(0.62, 0.07, 0.4, 0.035), shell, 0, 0.035, 0.2));
     lidP.add(mesh(K.roundBox(0.2, 0.03, 0.05, 0.015), mat(0x2E333B, 'gloss'), 0, 0.08, 0.2));
-    var yes = O.badge(true); g.add(yes);
-    return { group: g, zoom: 0.95, update: function (s, c) {
+    var yes = O.badge(true); g.add(yes); g.scale.setScalar(1.2);
+    return { group: g, zoom: 1.1, update: function (s, c) {
       var a = c.act0, L = c.act1 - c.act0;
       var come = ease(s, a + 0.42 * L, a + 0.52 * L), close = ease(s, a + 0.82 * L, a + 0.92 * L);
       bag.position.set(lerp(1.4, 0, come), 0, 0); bag.visible = come > 0;
-      lidP.rotation.x = lerp(-1.5, 0, close);
+      lidP.rotation.x = lerp(-1.2, 0, close);
       for (i = 0; i < 9; i++) {
         var it = items[i], pin = K.pop(s, c.tip + 0.25 + i * 0.17, 0.35);
         // mix and match: each column (top, bottom, layer) hops up together, one column at a time
@@ -38,7 +38,7 @@
         it.position.set(x, y, z); it.scale.setScalar(Math.max(1e-3, pin * (1 - 0.25 * rise)));
         it.visible = close < 0.6; shadows(it, y < 0.02 || dd > 0.98);
       }
-      yes.position.set(0.47, 0.42, 0.2); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win - 0.05, 0.4)));
+      yes.position.set(0.42, 0.36, 0.2); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win - 0.05, 0.4)));
     } };
   };
 })();

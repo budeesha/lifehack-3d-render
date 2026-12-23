@@ -4,13 +4,13 @@
   var lerp = K.lerp, shadows = K.shadows, many = K.many, drop = K.drop;
 
   H.hacks['wine-stain'] = function () {
-    var g = new THREE.Group(), i, SX = -0.06, RED = new THREE.Color(0x7A1238), PALE = new THREE.Color(0xF4D6DE);
+    var g = new THREE.Group(), i, SX = -0.06, RED = new THREE.Color(0x4A0620), PALE = new THREE.Color(0xF4D6DE);
     // white cotton napkin with a blue border
     g.add(mesh(K.roundBox(0.86, 0.03, 0.56, 0.012), mat(0x3F7FD0), -0.02, 0.015, 0));
     g.add(mesh(K.roundBox(0.76, 0.035, 0.46, 0.012), mat(0xFBF8F2), -0.02, 0.018, 0));
-    var sm = mat(0x7A1238).clone(), stain = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.008, 28), sm, SX, 0.038, 0); g.add(stain);
+    var sm = mat(0x4A0620).clone(), stain = mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.008, 28), sm, SX, 0.038, 0); g.add(stain);
     var blobs = many(new THREE.CylinderGeometry(0.06, 0.06, 0.008, 16), sm, 4); g.add(blobs);
-    var redDrop = K.ball(0.05, mat(0x7A1238, 'gloss')); g.add(redDrop);
+    var redDrop = K.ball(0.06, mat(0x4A0620, 'gloss')); g.add(redDrop);
     var glass = O.wineGlass({ wine: 0xF2D04A }); g.add(glass);
     var wine = glass.getObjectByName('wine');
     var stream = mesh(new THREE.CylinderGeometry(0.018, 0.024, 1, 12), mat(0xF2D04A, 'gloss')); g.add(stream); shadows(stream, false);
@@ -20,7 +20,7 @@
     towel.add(mesh(K.roundBox(0.26, 0.01, 0.2, 0.005), mat(0xD4E9F7), 0, 0.062, 0));
     var tint = mesh(K.roundBox(0.2, 0.012, 0.14, 0.005), mat(0xD889A4), 0, 0.002, 0); towel.add(tint);
     var yes = O.badge(true); g.add(yes);
-    return { group: g, zoom: 1.05, update: function (s, c) {
+    return { group: g, zoom: 1.2, update: function (s, c) {
       var a = c.act0, L = c.act1 - c.act0;
       // the spill: a red drop lands and spreads
       var land = c.tip + 0.5, spread = ease(s, land, land + 0.6);
@@ -40,7 +40,7 @@
       sm.color.copy(RED).lerp(PALE, fade);
       var sz = Math.max(1e-3, spread * (1 - fade * 0.45)); stain.scale.set(sz * (1 + poured * 0.15), 1, sz * 0.8);
       stain.visible = blobs.visible = spread > 0;
-      for (i = 0; i < 4; i++) blobs.set(i, SX + cos(i * 1.6 + 0.4) * 0.15 * sz, 0.0385, sin(i * 1.6 + 0.4) * 0.11 * sz, sz * (0.8 + (i % 2) * 0.3));
+      for (i = 0; i < 4; i++) blobs.set(i, SX + cos(i * 1.6 + 0.4) * 0.19 * sz, 0.0385, sin(i * 1.6 + 0.4) * 0.14 * sz, sz * (0.8 + (i % 2) * 0.3));
       yes.position.set(-0.46, 0.36, 0.2); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win - 0.05, 0.4)));
     } };
   };

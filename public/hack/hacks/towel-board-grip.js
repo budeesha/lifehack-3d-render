@@ -20,11 +20,11 @@
     towel.add(mesh(K.roundBox(0.82, 0.03, 0.54, 0.012), mat(0xF6FBFF), 0, 0.015, 0));
     var wet = many(new THREE.CylinderGeometry(0.07, 0.07, 0.006, 16), mat(0x8CC8F0), 6); towel.add(wet);
     for (i = 0; i < 6; i++) wet.set(i, -0.3 + (i % 3) * 0.3 + (i > 2 ? 0.08 : 0), 0.031, i > 2 ? 0.19 : -0.19, 1);
-    var lines = many(K.roundBox(0.12, 0.03, 0.03, 0.012), mat(0x6A6A78), 4); g.add(lines); lines.castShadow = false;
+    var lines = many(K.roundBox(0.18, 0.035, 0.035, 0.015), mat(0x6A6A78), 4); g.add(lines); lines.castShadow = false;
     var no = O.badge(false), yes = O.badge(true); g.add(no, yes);
-    function chopY(s, a, n) { if (s < a || s > a + n * 0.38) return 0.4; var p = (s - a) / 0.38; return 0.12 + 0.28 * (0.5 + 0.5 * cos(p * Math.PI * 2)); }
+    function chopY(s, a, n) { if (s < a || s > a + n * 0.38) return 0.3; var p = (s - a) / 0.38; return 0.12 + 0.18 * (0.5 + 0.5 * cos(p * Math.PI * 2)); }
     function cuts(s, a, n) { return Math.max(0, Math.min(n, Math.floor((s - a) / 0.38 + 0.5))); }
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.15, update: function (s, c) {
       var a = c.act0, t0 = c.tip + 0.15, a1 = a + 0.95;
       var n = cuts(s, t0, 4) + cuts(s, a1, 4), ky = Math.min(chopY(s, t0, 4), chopY(s, a1, 4));
       // before: each chop shoves the board sideways
