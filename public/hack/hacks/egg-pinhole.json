@@ -6,7 +6,7 @@
   "color": "#D9822B",
   "order": "go_first",
   "setup": 2.0,
-  "lead": 2.6,
+  "lead": 3.0,
   "act": 2.2,
   "tip": {
     "who": [
@@ -41,7 +41,7 @@
     "who": [
       "leo"
     ],
-    "say": "Trapped air escapes. Grown-ups handle the pin.",
+    "say": "Trapped air escapes. Adults handle the pin.",
     "caption": [
       "Trapped air escapes.",
       "Adults use the pin!"

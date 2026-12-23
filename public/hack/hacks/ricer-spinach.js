@@ -24,12 +24,12 @@
     var puck = new THREE.Group(); [[0, 0.06, 0, 0.08], [0.06, 0.05, 0.02, 0.06], [-0.05, 0.05, 0.03, 0.06], [0.01, 0.1, 0.01, 0.055]].forEach(function (p, n) { puck.add(mesh(new THREE.SphereGeometry(p[3], 12, 10), mat(n % 2 ? 0x2D7A2F : 0x236B26), p[0], p[1], p[2])); }); g.add(puck);
     var plate = O.plate(); g.add(plate);
     var yes = O.badge(true); g.add(yes);
-    var RY = 0.25, RA = -1.15;
+    var RY = 0.25, RA = -1.5;
     return { group: g, zoom: 0.95, update: function (s, c) {
       ric.position.set(0, RY, 0); ric.rotation.y = RA;
       // ricer arrives with the tip
       var come = ease(s, c.tip + 0.1, c.tip + 0.6), leave = ease(s, c.open - 0.2, c.open + 0.3);
-      ric.position.y = RY + (1 - come) * 0.6 + leave * 0.5; ric.position.x = leave * -0.05;
+      ric.position.y = RY + (1 - come) * 0.3; ric.scale.setScalar(Math.max(1e-3, 1 - leave));
       ric.visible = come > 0 && leave < 1; shadows(ric, false);
       // handles open, then squeeze shut
       var press = ease(s, c.act0, c.act1 - 0.3);

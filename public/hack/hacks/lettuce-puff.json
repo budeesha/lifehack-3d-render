@@ -7,15 +7,15 @@
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
-  "act": 2.6,
+  "act": 2.4,
   "tip": {
     "who": [
       "leo"
     ],
-    "say": "Limp salad leaves? Put them in a zip bag.",
+    "say": "Floppy greens? Put them in a zip bag.",
     "caption": [
-      "Limp salad leaves?",
-      "Put them in a zip bag"
+      "Floppy greens? Put",
+      "them in a zip bag"
     ]
   },
   "go": {
@@ -41,7 +41,7 @@
     "who": [
       "mia"
     ],
-    "say": "Your breath helps slow wilting. Only for your own food.",
+    "say": "Breath helps slow wilting. Your own food only.",
     "caption": [
       "Helps slow wilting.",
       "Your own food only!"

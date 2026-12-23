@@ -7,12 +7,12 @@
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
-  "act": 2.6,
+  "act": 2.4,
   "tip": {
     "who": [
       "leo"
     ],
-    "say": "Crusty pan? Scrunch up some foil into a ball.",
+    "say": "Crusty pan? Scrunch foil into a ball.",
     "caption": [
       "Crusty pan? Scrunch",
       "foil into a ball"

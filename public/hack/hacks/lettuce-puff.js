@@ -29,14 +29,14 @@
       var k2 = K.pop(s, c.tip + 0.5, 0.4), blow = ease(s, c.act0 + 0.05, c.act0 + 0.6);
       puff.scale.set(Math.max(1e-3, k2 * lerp(1, 1.15, blow)), Math.max(1e-3, k2 * lerp(1, 1.12, blow)), Math.max(1e-3, k2 * lerp(0.4, 1.05, blow))); puff.visible = k2 > 0;
       // lettuce: squashed in the flat bag, full in the puffed one
-      limp.position.set(0, 0.03, 0); crisp.position.set(0, 0.03, 0); crisp.scale.set(0.95, 0.95, lerp(0.6, 0.85, blow));
+      limp.position.set(0, 0.05, 0); crisp.position.set(0, 0.05, 0); crisp.scale.set(0.75, 0.75, lerp(0.6, 0.75, blow));
       // flat bag: sealed from the start; puffed bag: slider zips across after the puff
       flat.userData.slider.position.x = 0.17;
       puff.userData.slider.position.x = lerp(-0.17, 0.17, ease(s, c.act0 + 0.65, c.act0 + 0.95));
       for (i = 0; i < 7; i++) { var q = K.clamp01((s - c.act0 - i * 0.07) / 0.4); air.set(i, RX + sin(i * 2) * 0.05, 0.72 - q * 0.36, 0.02, q > 0 && q < 1 ? 1.4 - q * 0.6 : 1e-4); }
       // days pass: the flat-bag lettuce wilts and browns, the puffed one stays crisp
       var wilt = ease(s, c.act0 + 1.1, c.act1);
-      limp.scale.set(0.95 + wilt * 0.1, 0.95 * (1 - wilt * 0.4), 0.6);
+      limp.scale.set(0.75 + wilt * 0.12, 0.75 * (1 - wilt * 0.45), 0.6);
       limpMats.forEach(function (p) { p[0].color.copy(p[1]).lerp(brown, wilt * 0.75); });
       no.position.set(LX, 0.58, 0.15); no.scale.setScalar(Math.max(1e-3, K.pop(s, c.open + 0.05, 0.4)));
       yes.position.set(RX, 0.62, 0.15); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.35, 0.4)));

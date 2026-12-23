@@ -1,20 +1,112 @@
 {
-  "name": ["BEACH", "CASH SAFE"],
+  "name": [
+    "BEACH",
+    "CASH SAFE"
+  ],
   "color": "#E0457B",
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
   "act": 2.2,
-  "tip": {"who": ["mia"], "say": "Beach day? Rinse out an empty lotion bottle.", "caption": ["Beach day? Rinse an", "empty lotion bottle"]},
-  "go": {"who": ["leo"], "say": "Roll the cash inside!", "caption": ["ROLL THE CASH", "INSIDE!"]},
-  "win": {"who": ["mia"], "say": "Totally hidden!", "caption": ["Totally hidden!"]},
-  "why": {"who": ["leo"], "say": "It just looks like lotion. Dry it first.", "caption": ["Looks like lotion.", "Dry it out first!"]},
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Beach day? Rinse an empty lotion bottle.",
+    "caption": [
+      "Beach day? Rinse an",
+      "empty lotion bottle"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Roll the cash inside!",
+    "caption": [
+      "ROLL THE CASH",
+      "INSIDE!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "Totally hidden!",
+    "caption": [
+      "Totally hidden!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "It just looks like lotion. Dry it first.",
+    "caption": [
+      "Looks like lotion.",
+      "Dry it out first!"
+    ]
+  },
   "sfx": [
-    {"sound": "plop", "at": ["tip", 0.5], "f": [520], "vol": 0.18},
-    {"sound": "hiss", "at": ["tip", 1.0], "d": 0.5, "f": [1600], "vol": 0.05},
-    {"sound": "squeak", "at": ["act0", 0.2], "d": 0.3, "f": [900], "vol": 0.05},
-    {"sound": "plop", "at": ["act0", 1.0], "f": [300], "vol": 0.22},
-    {"sound": "knock", "at": ["act0", 1.7], "f": [800], "vol": 0.2}
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        0.5
+      ],
+      "f": [
+        520
+      ],
+      "vol": 0.18
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "tip",
+        1.0
+      ],
+      "d": 0.5,
+      "f": [
+        1600
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.2
+      ],
+      "d": 0.3,
+      "f": [
+        900
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        1.0
+      ],
+      "f": [
+        300
+      ],
+      "vol": 0.22
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        1.7
+      ],
+      "f": [
+        800
+      ],
+      "vol": 0.2
+    }
   ],
-  "sources": ["https://www.offthemeathook.com/2014/10/13/life-hacks-tried-bunch-viral-life-hacks-dont/"]
+  "sources": [
+    "https://www.offthemeathook.com/2014/10/13/life-hacks-tried-bunch-viral-life-hacks-dont/"
+  ]
 }

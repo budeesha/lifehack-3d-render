@@ -28,15 +28,15 @@
     var PX = -0.06, PZ = -0.08, LX = -0.12, LZ = 0.26, OUTX = 0.4, R = 0.1 * EK, HL = 0.265 * EK / 2;
     return { group: g, zoom: 1.0, update: function (s, c) {
       // problem egg (cracked, leaking) during the tip
-      var kb = K.pop(s, c.tip + 0.1, 0.4) * (1 - ease(s, c.go - 0.1, c.go + 0.2));
+      var kb = K.pop(s, c.tip + 0.1, 0.4) * (1 - ease(s, c.go - 0.25, c.go + 0.05));
       bad.position.set(-0.05, 0, 0.12); bad.rotation.z = 0.15; bad.scale.setScalar(Math.max(1e-3, kb * EK)); bad.visible = kb > 0.001;
       white.position.set(0.02, 0.005, 0.16); white.scale.set(Math.max(1e-3, kb * 1.3), 0.2, Math.max(1e-3, kb)); white.visible = kb > 0.001;
       no.position.set(-0.05, 0.55, 0.2); no.scale.setScalar(Math.max(1e-3, K.pop(s, c.tip + 0.6, 0.4) * (1 - ease(s, c.go - 0.2, c.go + 0.1))));
       // fresh egg lies on its side, wide end to the right; the pin comes in from the right and pricks it
-      var ke = K.pop(s, c.go + 0.15, 0.4);
-      var pinIn = ease(s, c.go + 0.5, c.go + 1.0), pinOut = ease(s, c.go + 1.3, c.go + 1.6);
+      var ke = K.pop(s, c.go + 0.05, 0.35);
+      var pinIn = ease(s, c.go + 0.35, c.go + 0.7), pinOut = ease(s, c.go + 0.95, c.go + 1.2);
       var tipX = LX + HL + 0.02 - 0.035 * pinIn, PL = 0.16 * 2.0;
-      var kp = K.pop(s, c.go + 0.35, 0.35) * (1 - ease(s, c.act0 - 0.3, c.act0));
+      var kp = K.pop(s, c.go + 0.15, 0.3) * (1 - ease(s, Math.max(c.go + 1.2, c.act0 - 0.3), Math.max(c.go + 1.45, c.act0)));
       pin.rotation.set(0, 0, Math.PI / 2); pin.position.set(tipX + PL + 0.25 * (1 - pinIn) + 0.25 * pinOut, R, LZ);
       pin.scale.setScalar(Math.max(1e-3, kp * 2.0)); pin.visible = kp > 0.001; shadows(pin, false);
       // pot arrives just before the egg goes in
