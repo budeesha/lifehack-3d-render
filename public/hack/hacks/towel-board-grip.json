@@ -1,19 +1,113 @@
 {
-  "name": ["NO-SLIP", "BOARD"],
+  "name": [
+    "NO-SLIP",
+    "BOARD"
+  ],
   "color": "#3D6FD1",
   "order": "go_first",
-  "setup": 2.0,
-  "lead": 2.6,
-  "act": 2.6,
-  "tip": {"who": ["leo"], "say": "Board sliding around? Put a damp paper towel under it.", "caption": ["Put a damp paper", "towel under it"]},
-  "go": {"who": ["mia"], "say": "Slide it under!", "caption": ["SLIDE IT UNDER!"]},
-  "win": {"who": ["mia"], "say": "Rock solid!", "caption": ["Rock solid!"]},
-  "why": {"who": ["leo"], "say": "The damp towel grips both the counter and the board.", "caption": ["Damp towel grips", "counter and board"]},
+  "setup": 1.6,
+  "lead": 2.1,
+  "act": 2.2,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Sliding board? Put a damp paper towel under it.",
+    "caption": [
+      "Put a damp paper",
+      "towel under it"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Slide it under!",
+    "caption": [
+      "SLIDE IT UNDER!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "Rock solid!",
+    "caption": [
+      "Rock solid!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "The damp towel grips the counter.",
+    "caption": [
+      "The damp towel",
+      "grips the counter"
+    ]
+  },
   "sfx": [
-    {"sound": "knock", "at": ["tip", 0.3], "count": 4, "every": 0.38, "f": [1500, 1350, 1550, 1400], "vol": 0.12},
-    {"sound": "squeak", "at": ["tip", 0.45], "count": 3, "every": 0.38, "f": [300, 280, 320], "vol": 0.06, "d": 0.18},
-    {"sound": "plop", "at": ["act0", 0.6], "f": [240], "vol": 0.2},
-    {"sound": "knock", "at": ["act0", 1.0], "count": 4, "every": 0.38, "f": [1500, 1400, 1550, 1450], "vol": 0.12}
+    {
+      "sound": "knock",
+      "at": [
+        "tip",
+        0.3
+      ],
+      "count": 4,
+      "every": 0.38,
+      "f": [
+        1500,
+        1350,
+        1550,
+        1400
+      ],
+      "vol": 0.12
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "tip",
+        0.45
+      ],
+      "count": 3,
+      "every": 0.38,
+      "f": [
+        300,
+        280,
+        320
+      ],
+      "vol": 0.06,
+      "d": 0.18
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        0.6
+      ],
+      "f": [
+        240
+      ],
+      "vol": 0.2
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.8
+      ],
+      "count": 4,
+      "every": 0.38,
+      "f": [
+        1500,
+        1400,
+        1550,
+        1450
+      ],
+      "vol": 0.12
+    }
   ],
-  "sources": ["https://www.designyourhome.ca/my-idiah-kitchen-hacks-put-to-the-test/"]
+  "sources": [
+    "https://www.designyourhome.ca/my-idiah-kitchen-hacks-put-to-the-test/"
+  ]
 }

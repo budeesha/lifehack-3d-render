@@ -25,7 +25,7 @@
     function chopY(s, a, n) { if (s < a || s > a + n * 0.38) return 0.3; var p = (s - a) / 0.38; return 0.12 + 0.18 * (0.5 + 0.5 * cos(p * Math.PI * 2)); }
     function cuts(s, a, n) { return Math.max(0, Math.min(n, Math.floor((s - a) / 0.38 + 0.5))); }
     return { group: g, zoom: 1.15, update: function (s, c) {
-      var a = c.act0, t0 = c.tip + 0.15, a1 = a + 0.95;
+      var a = c.act0, t0 = c.tip + 0.15, a1 = a + 0.8;
       var n = cuts(s, t0, 4) + cuts(s, a1, 4), ky = Math.min(chopY(s, t0, 4), chopY(s, a1, 4));
       // before: each chop shoves the board sideways
       var slide = 0, k; for (k = 0; k < 4; k++) slide += ease(s, t0 + 0.38 * k + 0.12, t0 + 0.38 * k + 0.3) * (k % 2 ? -0.07 : 0.1);
