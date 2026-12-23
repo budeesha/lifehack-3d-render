@@ -26,6 +26,7 @@
     var bub = many(new THREE.SphereGeometry(0.02, 10, 8), mat(0xFFFFFF, 'gloss'), 14); kettle.add(bub); bub.castShadow = false;
     var moon = new THREE.Group(); moon.add(mesh(new THREE.SphereGeometry(0.08, 18, 14), mat(0xFFE27A, 'gloss'))); var bite = mesh(new THREE.SphereGeometry(0.075, 18, 14), mat(0x2A4E8C, 'gloss'), 0.045, 0.03, 0.03); moon.add(bite); shadows(moon, false); g.add(moon);
     var yes = O.badge(true); g.add(yes);
+    g.scale.setScalar(1.15);
     return { group: g, zoom: 1.1, update: function (s, c) {
       var lidOff = ease(s, c.tip + 0.1, c.tip + 0.5), lt = c.go + 0.2;
       lid.position.set(lerp(0, 0.42, lidOff), s < lt - 0.3 ? lerp(0.52, 0.02, lidOff) : drop(s, lt, 0.52, 0.4), 0.12 * lidOff);
@@ -49,7 +50,7 @@
       var out = ease(s, c.open - 0.3, c.open);
       wedges.forEach(function (w) { if (out > 0) w.visible = false; });
       water.material.opacity = 0.45 + melt * 0.1;
-      yes.position.set(-0.42, 0.42, 0.3); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.5, 0.4)));
+      yes.position.set(-0.4, 0.38, 0.3); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.5, 0.4)));
     } };
   };
 })();

@@ -10,8 +10,9 @@
     var halves = [-1, 1].map(function (k) {
       var h = new THREE.Group();
       var dome = mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0x2F5A16, 'gloss')); dome.scale.set(0.13, 0.11, 0.17); h.add(dome);
-      var face = mesh(new THREE.CylinderGeometry(1, 1, 0.02, 26), mat(0xB8D94A, 'gloss')); face.scale.set(0.125, 1, 0.165); h.add(face);
+      var face = mesh(new THREE.CylinderGeometry(1, 1, 0.02, 26), mat(0x9CCB2E, 'gloss')); face.scale.set(0.125, 1, 0.165); h.add(face);
       var ring = mesh(new THREE.CylinderGeometry(1, 1, 0.022, 26), mat(0xE6EE8A, 'gloss')); ring.scale.set(0.06, 1, 0.075); h.add(ring);
+      if (k > 0) h.add(mesh(new THREE.SphereGeometry(0.065, 18, 14), mat(0x7A4A22, 'gloss'), 0, 0.02, 0));
       h.userData.k = k; g.add(h); return h;
     });
     // diced cubes appear where the halves were
