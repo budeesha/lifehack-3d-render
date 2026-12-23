@@ -1,18 +1,93 @@
 {
-  "name": ["FOIL BALL", "SCRUBBER"],
+  "name": [
+    "FOIL BALL",
+    "SCRUBBER"
+  ],
   "color": "#5B6B7E",
   "order": "go_first",
   "setup": 1.8,
   "lead": 2.4,
   "act": 2.6,
-  "tip": {"who": ["leo"], "say": "Burnt-on food? Crumple some foil into a ball.", "caption": ["Burnt-on food? Crumple", "foil into a ball"]},
-  "go": {"who": ["mia"], "say": "Scrub with warm water!", "caption": ["SCRUB WITH", "WARM WATER!"]},
-  "win": {"who": ["leo"], "say": "Shiny again!", "caption": ["Shiny again!"]},
-  "why": {"who": ["mia"], "say": "Foil works like steel wool. Never on nonstick!", "caption": ["Works like steel wool.", "Never on nonstick!"]},
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Crusty pan? Scrunch up some foil into a ball.",
+    "caption": [
+      "Crusty pan? Scrunch",
+      "foil into a ball"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Scrub with warm water!",
+    "caption": [
+      "SCRUB WITH",
+      "WARM WATER!"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "Shiny again!",
+    "caption": [
+      "Shiny again!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "Foil works like steel wool. Never on non-stick!",
+    "caption": [
+      "Works like steel wool.",
+      "Never on nonstick!"
+    ]
+  },
   "sfx": [
-    {"sound": "hiss", "at": ["tip", 0.9], "d": 0.6, "f": [2400], "vol": 0.05},
-    {"sound": "knock", "at": ["act0", 0.1], "f": [520], "vol": 0.22},
-    {"sound": "hiss", "at": ["act0", 0.3], "count": 4, "every": 0.5, "d": 0.3, "f": [3000, 2600], "vol": 0.05}
+    {
+      "sound": "hiss",
+      "at": [
+        "tip",
+        0.9
+      ],
+      "d": 0.6,
+      "f": [
+        2400
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.1
+      ],
+      "f": [
+        520
+      ],
+      "vol": 0.22
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        0.3
+      ],
+      "count": 4,
+      "every": 0.5,
+      "d": 0.3,
+      "f": [
+        3000,
+        2600
+      ],
+      "vol": 0.05
+    }
   ],
-  "sources": ["https://getorganizedhq.com/viralcleaninghacks/"]
+  "sources": [
+    "https://getorganizedhq.com/viralcleaninghacks/"
+  ]
 }

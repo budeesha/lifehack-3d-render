@@ -25,33 +25,30 @@
     var bub = many(new THREE.SphereGeometry(0.025, 10, 8), mat(0xFFFFFF, 'gloss'), NB); pot.add(bub); bub.castShadow = false;
     var steam = many(new THREE.SphereGeometry(0.05, 10, 8), K.clear(0xFFFFFF, 0.6), 5); pot.add(steam); steam.castShadow = false;
     var yes = O.badge(true); g.add(yes);
-    var PX = -0.08, PINX = 0.4, EX = 0.12, OUTX = 0.4;
+    var PX = -0.06, PZ = -0.08, LX = -0.12, LZ = 0.26, OUTX = 0.4, R = 0.1 * EK, HL = 0.265 * EK / 2;
     return { group: g, zoom: 1.0, update: function (s, c) {
-      // problem egg
-      var kb = K.pop(s, c.tip + 0.1, 0.4) * (1 - ease(s, c.go + 0.2, c.go + 0.5));
-      bad.position.set(-0.32, 0, 0.12); bad.rotation.z = 0.15; bad.scale.setScalar(Math.max(1e-3, kb * EK)); bad.visible = kb > 0.001;
-      white.position.set(-0.26, 0.005, 0.16); white.scale.set(Math.max(1e-3, kb * 1.3), 0.2, Math.max(1e-3, kb)); white.visible = kb > 0.001;
-      no.position.set(-0.32, 0.58, 0.2); no.scale.setScalar(Math.max(1e-3, K.pop(s, c.tip + 0.6, 0.4) * (1 - ease(s, c.go + 0.1, c.go + 0.4))));
-      // pin appears, point up
-      var kp = K.pop(s, c.tip + 1.0, 0.4) * (1 - ease(s, c.act0, c.act0 + 0.25));
-      pin.position.set(PINX, 0, 0.18); pin.scale.setScalar(Math.max(1e-3, kp * 1.4)); pin.visible = kp > 0.001;
-      // pot arrives once the cracked egg is gone
-      var kq = K.pop(s, c.go + 0.6, 0.45);
-      pot.position.set(PX, 0, -0.06); pot.scale.setScalar(Math.max(1e-3, kq)); pot.visible = kq > 0.001;
-      // egg: sits, moves over the pin and touches it, then goes into the pot and later jumps out
-      var ke = K.pop(s, c.tip + 0.5, 0.4), x = EX, y = 0, z = 0.16, poke = 0;
-      var toPin = ease(s, c.go + 0.2, c.go + 0.7), back = ease(s, c.go + 1.4, c.go + 1.8);
-      x = lerp(EX, PINX, toPin); y = sin(toPin * Math.PI) * 0.15;
-      z = lerp(0.16, 0.18, toPin);
-      if (toPin >= 1) { poke = sin(K.clamp01((s - c.go - 0.75) / 0.5) * Math.PI); y = 0.2 * 1.4 - 0.02 - poke * 0.03 + (1 - poke) * 0.02; y = lerp(0.28, 0.26, poke); }
-      if (toPin >= 1 && back > 0) { y = lerp(0.26, 0.34, back); }
-      var fly = ease(s, c.act0 - 0.1, c.act0 + 0.4), out = ease(s, c.open - 0.35, c.open + 0.15);
-      if (fly > 0) { x = lerp(PINX, PX, fly); z = lerp(0.18, -0.06, fly); y = lerp(0.34, 0.12, fly) + sin(fly * Math.PI) * 0.35; }
+      // problem egg (cracked, leaking) during the tip
+      var kb = K.pop(s, c.tip + 0.1, 0.4) * (1 - ease(s, c.go - 0.1, c.go + 0.2));
+      bad.position.set(-0.05, 0, 0.12); bad.rotation.z = 0.15; bad.scale.setScalar(Math.max(1e-3, kb * EK)); bad.visible = kb > 0.001;
+      white.position.set(0.02, 0.005, 0.16); white.scale.set(Math.max(1e-3, kb * 1.3), 0.2, Math.max(1e-3, kb)); white.visible = kb > 0.001;
+      no.position.set(-0.05, 0.55, 0.2); no.scale.setScalar(Math.max(1e-3, K.pop(s, c.tip + 0.6, 0.4) * (1 - ease(s, c.go - 0.2, c.go + 0.1))));
+      // fresh egg lies on its side, wide end to the right; the pin comes in from the right and pricks it
+      var ke = K.pop(s, c.go + 0.15, 0.4);
+      var pinIn = ease(s, c.go + 0.5, c.go + 1.0), pinOut = ease(s, c.go + 1.3, c.go + 1.6);
+      var tipX = LX + HL + 0.02 - 0.035 * pinIn, PL = 0.16 * 2.0;
+      var kp = K.pop(s, c.go + 0.35, 0.35) * (1 - ease(s, c.act0 - 0.3, c.act0));
+      pin.rotation.set(0, 0, Math.PI / 2); pin.position.set(tipX + PL + 0.25 * (1 - pinIn) + 0.25 * pinOut, R, LZ);
+      pin.scale.setScalar(Math.max(1e-3, kp * 2.0)); pin.visible = kp > 0.001; shadows(pin, false);
+      // pot arrives just before the egg goes in
+      var kq = K.pop(s, c.act0 - 0.45, 0.45);
+      pot.position.set(PX, 0, PZ); pot.scale.setScalar(Math.max(1e-3, kq)); pot.visible = kq > 0.001;
+      var fly = ease(s, c.act0 - 0.05, c.act0 + 0.45), out = ease(s, c.open - 0.35, c.open + 0.15);
+      // lying pose: origin (wide end) at the right
+      var x = lerp(LX + HL, PX, fly), y = lerp(R, 0.12, fly) + sin(fly * Math.PI) * 0.4, z = lerp(LZ, PZ, fly), rz = lerp(Math.PI / 2, 0, fly);
       if (fly >= 1) y = 0.12 + 0.01 * sin(s * 12);
-      if (out > 0) { x = lerp(PX, OUTX, out); z = lerp(-0.06, 0.18, out); y = lerp(0.12, 0, out) + sin(out * Math.PI) * 0.45; }
-      egg.position.set(x, y, z); egg.scale.setScalar(Math.max(1e-3, ke * EK)); egg.visible = ke > 0.001;
-      egg.rotation.set(0, 0, 0);
-      shadows(egg, y < 0.02 || (fly >= 1 && out === 0));
+      if (out > 0) { x = lerp(PX, OUTX, out); z = lerp(PZ, 0.2, out); y = lerp(0.12, 0, out) + sin(out * Math.PI) * 0.45; rz = 0; }
+      egg.position.set(x, y, z); egg.rotation.set(0, 0, rz); egg.scale.setScalar(Math.max(1e-3, ke * EK)); egg.visible = ke > 0.001;
+      shadows(egg, (fly === 0) || (fly >= 1 && out === 0) || out >= 1);
       // boiling
       var boil = ease(s, c.act0 + 0.4, c.act0 + 0.6) * (1 - ease(s, c.open + 0.3, c.open + 0.6));
       for (i = 0; i < NB; i++) { var q = (s * 1.8 + i / NB) % 1, a = i * 2.4; bub.set(i, cos(a) * (0.08 + (i % 4) * 0.045), 0.25, sin(a) * (0.08 + (i % 4) * 0.045), Math.max(1e-4, boil * sin(q * Math.PI))); }

@@ -18,13 +18,13 @@
     var burnt = many(sg, mat(0x2A1A10), N), bp = []; burnt.castShadow = false; pan.add(burnt);
     for (i = 0; i < N; i++) { var a = i * 2.39 + r() * 0.5, d = 0.03 + r() * 0.17; bp.push([cos(a) * d, sin(a) * d, 0.04 + r() * 0.03]); }
     // flat foil sheet that crumples into a ball
-    var sheet = mesh(K.roundBox(0.34, 0.012, 0.26, 0.005), mat(0xD9DEE6, 'metal')); g.add(sheet);
+    var sheet = mesh(K.roundBox(0.4, 0.012, 0.3, 0.005), mat(0xD9DEE6, 'metal')); g.add(sheet);
     var ball = O.foilBall(); g.add(ball);
     var stars = [0, 1].map(function () { var q = new THREE.Group(); [[0.035, 0.13], [0.13, 0.035]].forEach(function (dd) { var m = mesh(new THREE.OctahedronGeometry(1, 0), mat(0xFFF6B0, 'gloss')); m.scale.set(dd[0], dd[1], 0.022); q.add(m); }); shadows(q, false); g.add(q); return q; });
     var yes = O.badge(true); g.add(yes);
     var c0 = Math.cos(TH), s0 = Math.sin(TH);
     function toW(lx, ly, lz) { return [PX + lx, LIFT + ly * c0 - lz * s0, PZ + ly * s0 + lz * c0]; }
-    var A = [0.4, 0, 0.36];
+    var A = [0.42, 0, 0.24];
     return { group: g, zoom: 1.0, update: function (s, c) {
       var L = c.act1 - c.act0, prog = K.clamp01((s - c.act0 - 0.1) / (L - 0.45));
       // sheet appears, then crumples
