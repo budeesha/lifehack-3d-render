@@ -1,0 +1,112 @@
+{
+  "name": [
+    "PUFF FOR",
+    "CRISP LEAVES"
+  ],
+  "color": "#4FA83D",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.4,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Floppy greens? Put them in a zip bag.",
+    "caption": [
+      "Floppy greens? Put",
+      "them in a zip bag"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Blow one puff, then seal!",
+    "caption": [
+      "ONE PUFF,",
+      "THEN SEAL!"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "Still crunchy!",
+    "caption": [
+      "Still crunchy!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "Breath helps slow wilting. Your own food only.",
+    "caption": [
+      "Helps slow wilting.",
+      "Your own food only!"
+    ]
+  },
+  "beats": [
+    "DAY 1",
+    "DAY 4"
+  ],
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        0.6
+      ],
+      "count": 2,
+      "every": 0.2,
+      "f": [
+        420,
+        500
+      ],
+      "vol": 0.15
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        0.05
+      ],
+      "d": 0.6,
+      "f": [
+        700
+      ],
+      "vol": 0.08
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.75
+      ],
+      "d": 0.3,
+      "f": [
+        1300
+      ],
+      "vol": 0.04
+    },
+    {
+      "sound": "note",
+      "at": [
+        "act0",
+        1.2
+      ],
+      "count": 2,
+      "every": 0.6,
+      "d": 0.3,
+      "f": [
+        76,
+        79
+      ],
+      "vol": 0.08
+    }
+  ],
+  "sources": [
+    "https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"
+  ]
+}

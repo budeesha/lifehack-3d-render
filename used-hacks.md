@@ -14,6 +14,7 @@
 | 2026-12-22-b | coffee-slush, leftover-ring, rod-pan-rack, pillow-clothes, diagonal-gift |
 | 2026-12-23 | avocado-masher, lemon-kettle, water-cup-reheat, sock-mesh-bag, jam-jar-lemonade |
 | 2026-12-23-c | honey-oil-cup, tongs-lemon, towel-board-grip, sudoku-pack, wine-stain |
+| 2026-12-23-b | lotion-cash, foil-scrub, ricer-spinach, lettuce-puff, egg-pinhole |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

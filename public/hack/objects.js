@@ -438,6 +438,63 @@
         mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.02, 28), clear(0xE8F6FF, 0.6), 0, 0.01, 0)]);
       var w = mesh(K.lathe([[0, 0.215], [0.065, 0.222], [0.11, 0.27], [0.122, 0.33], [0, 0.33]], 28), clear((o && o.wine) || 0xF0D35A, 0.88)); w.name = 'wine'; q.add(w);
       return q;
+    },
+    /** Squeeze lotion bottle with a flip cap. 0.3 wide, 0.56 tall. o.color body, o.cap; parts: bottle_body, bottle_cap. */
+    lotionBottle: function (o) {
+      o = o || {};
+      var body = mesh(K.lathe([[0, 0], [0.12, 0], [0.145, 0.04], [0.15, 0.3], [0.13, 0.42], [0.08, 0.47], [0.075, 0.48], [0, 0.48]], 36), mat(o.color || 0xFFB4C8, 'gloss'));
+      body.scale.set(1, 1, 0.75); body.name = 'bottle_body';
+      var band = mesh(new THREE.CylinderGeometry(0.152, 0.152, 0.12, 36), mat(o.band || 0x2BB3A8, 'gloss'), 0, 0.17, 0); band.scale.set(1, 1, 0.75); band.name = 'bottle_band';
+      var cap = new THREE.Group(); cap.name = 'bottle_cap'; cap.position.y = 0.475;
+      cap.add(mesh(new THREE.CylinderGeometry(0.082, 0.085, 0.08, 28), mat(o.cap || 0xFFFFFF, 'gloss'), 0, 0.04, 0));
+      cap.add(K.ball(0.03, mat(o.cap || 0xFFFFFF, 'gloss'), 0, 0.085, 0));
+      return group([body, band, cap]);
+    },
+    /** Rolled-up paper money with a paper band. 0.1 wide, 0.26 long, standing up. */
+    cashRoll: function () {
+      var q = group([mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.26, 24), mat(0x5FA35A, 'gloss'), 0, 0.13, 0),
+        mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.06, 24), mat(0xF2E3B3), 0, 0.13, 0),
+        mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.262, 18), mat(0x3E7D3B), 0, 0.13, 0)]);
+      return q;
+    },
+    /** Crumpled ball of kitchen foil, 0.2 wide, resting on y = 0. */
+    foilBall: function () {
+      var g = new THREE.IcosahedronGeometry(0.1, 2), p = g.attributes.position, r = K.rng(77), v = new THREE.Vector3(), i;
+      var bumps = []; for (i = 0; i < 14; i++) bumps.push([new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), (r() - 0.5) * 0.05]);
+      for (i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); var n = v.clone().normalize(), d = 0; bumps.forEach(function (b) { d += b[1] * Math.max(0, n.dot(b[0]) - 0.6) * 2.5; }); v.copy(n.multiplyScalar(0.1 + d)); p.setXYZ(i, v.x, v.y, v.z); }
+      g = g.toNonIndexed(); g.computeVertexNormals();
+      return group([mesh(g, mat(0xD9DEE6, 'metal'), 0, 0.1, 0)]);
+    },
+    /** Head of lettuce, 0.34 wide, 0.28 tall. o.color for the leaves. */
+    lettuce: function (o) {
+      var green = mat((o && o.color) || 0x5DBB3A, 'gloss'), pale = mat(0xBFE57A, 'gloss'), q = group([K.ball(0.12, pale, 0, 0.13, 0)]), i;
+      var lg = new THREE.SphereGeometry(1, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55); lg.scale(0.13, 0.15, 0.13);
+      for (i = 0; i < 6; i++) { var a = i / 6 * Math.PI * 2, l = mesh(lg, green, Math.cos(a) * 0.07, 0.02, Math.sin(a) * 0.07); l.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); q.add(l); }
+      return q;
+    },
+    /** Push pin: round red head and a short steel point pointing up. 0.08 wide, 0.16 tall. */
+    pushPin: function () {
+      return group([mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.05, 20), mat(0xE0303A, 'gloss'), 0, 0.025, 0),
+        mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.05, 16), mat(0xE0303A, 'gloss'), 0, 0.07, 0),
+        mesh(new THREE.ConeGeometry(0.008, 0.07, 10), mat(0xC9D2DC, 'metal'), 0, 0.13, 0)]);
+    },
+    /** Potato ricer: steel basket on the left, two long handles toward +x, lower one fixed. 0.62 wide, 0.36 tall.
+     *  Part: ricer_top (upper handle + plunger, hinged at the basket top, rotate .rotation.z negative to press). */
+    ricer: function () {
+      var steel = mat(0xB4BFCB, 'metal'), grip = mat(0xE5484D, 'gloss'), q = group([]), i;
+      var basket = mesh(K.lathe([[0.1, 0], [0.12, 0.02], [0.13, 0.2], [0.14, 0.22]], 32), steel, 0, 0.12, 0); basket.material = steel.clone(); basket.material.side = THREE.DoubleSide; q.add(basket);
+      q.add(mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.012, 28), mat(0x5B6570, 'metal'), 0, 0.126, 0));
+      var holes = K.many(new THREE.SphereGeometry(0.012, 8, 6), mat(0x3A4048), 18); q.add(holes); holes.castShadow = false;
+      for (i = 0; i < 18; i++) { var a = i / 18 * Math.PI * 2, h = 0.17 + (i % 3) * 0.045; holes.set(i, Math.cos(a) * 0.127, h, Math.sin(a) * 0.127, 1); }
+      var low = mesh(K.roundBox(0.44, 0.04, 0.06, 0.018), steel, 0.35, 0.3, 0); q.add(low);
+      var lowGrip = mesh(K.roundBox(0.22, 0.06, 0.08, 0.03), grip, 0.48, 0.3, 0); q.add(lowGrip);
+      var top = new THREE.Group(); top.name = 'ricer_top'; top.position.set(-0.13, 0.36, 0); q.add(top);
+      top.add(mesh(K.roundBox(0.7, 0.04, 0.06, 0.018), steel, 0.35, 0.02, 0));
+      top.add(mesh(K.roundBox(0.22, 0.06, 0.08, 0.03), grip, 0.61, 0.02, 0));
+      var plunger = new THREE.Group(); plunger.name = 'ricer_plunger'; top.add(plunger); plunger.position.set(0.13, 0, 0);
+      plunger.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.08, 10), steel, 0, -0.03, 0));
+      plunger.add(mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.025, 28), mat(0x8C97A3, 'metal'), 0, -0.075, 0));
+      return q;
     }
   };
 })();
