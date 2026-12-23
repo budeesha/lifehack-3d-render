@@ -13,6 +13,7 @@
 | 2026-12-22-c | potato-salt-pan, microwave-herbs, magazine-gift-wrap, banana-stem-wrap, microwave-steam-clean |
 | 2026-12-22-b | coffee-slush, leftover-ring, rod-pan-rack, pillow-clothes, diagonal-gift |
 | 2026-12-23 | avocado-masher, lemon-kettle, water-cup-reheat, sock-mesh-bag, jam-jar-lemonade |
+| 2026-12-23-c | honey-oil-cup, tongs-lemon, towel-board-grip, sudoku-pack, wine-stain |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

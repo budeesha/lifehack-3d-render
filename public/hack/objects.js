@@ -420,6 +420,24 @@
       });
       var crown = mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 14), mat(0x7E8F2C), 0.07, 0.2, 0); crown.rotation.z = Math.PI / 2 - 0.5; crown.name = 'crown'; q.add(crown);
       q.peel = peel; q.position.y = 0; return q;
+    },
+    /** Clear measuring cup with red marks and a red handle toward -x. 0.42 wide with handle, 0.32 tall. Inside radius about 0.14. */
+    measuringCup: function () {
+      var red = mat(0xD3303C, 'gloss'), q = group([mesh(K.lathe([[0, 0.012], [0.135, 0.012], [0.15, 0.04], [0.16, 0.31]], 36), clear(0xDFF3FF, 0.32))]);
+      var rim = mesh(new THREE.TorusGeometry(0.16, 0.012, 10, 36), clear(0xFFFFFF, 0.7), 0, 0.31, 0); rim.rotation.x = Math.PI / 2; q.add(rim);
+      q.add(mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 32), clear(0xDFF3FF, 0.5), 0, 0.012, 0));
+      var h = mesh(new THREE.TorusGeometry(0.085, 0.028, 10, 24, Math.PI), red, -0.17, 0.17, 0); h.rotation.z = Math.PI / 2; q.add(h);
+      [0.1, 0.17, 0.24].forEach(function (y, i) { var b = mesh(K.roundBox(i === 1 ? 0.08 : 0.05, 0.018, 0.02, 0.008), red, 0.03, y, 0.152); q.add(b); });
+      return q;
+    },
+    /** Stemmed wine glass, 0.26 wide, 0.46 tall. o.wine (hex) fills the bowl; part: wine. */
+    wineGlass: function (o) {
+      var glass = clear(0xE8F6FF, 0.32), q = group([
+        mesh(K.lathe([[0, 0.2], [0.07, 0.21], [0.12, 0.27], [0.13, 0.36], [0.115, 0.46]], 32), glass),
+        mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.2, 12), clear(0xE8F6FF, 0.6), 0, 0.1, 0),
+        mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.02, 28), clear(0xE8F6FF, 0.6), 0, 0.01, 0)]);
+      var w = mesh(K.lathe([[0, 0.215], [0.065, 0.222], [0.11, 0.27], [0.122, 0.33], [0, 0.33]], 28), clear((o && o.wine) || 0xF0D35A, 0.88)); w.name = 'wine'; q.add(w);
+      return q;
     }
   };
 })();

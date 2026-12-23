@@ -1,0 +1,18 @@
+{
+  "name": ["WINE ON", "WINE"],
+  "color": "#A3234F",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 3.2,
+  "tip": {"who": ["leo"], "say": "Red wine spill? Pour a little white wine on it.", "caption": ["Pour a little white", "wine on a red spill"]},
+  "go": {"who": ["mia"], "say": "Pour, then blot gently!", "caption": ["POUR, THEN BLOT!"]},
+  "win": {"who": ["leo"], "say": "It's fading away!", "caption": ["It's fading away!"]},
+  "why": {"who": ["mia"], "say": "White wine thins the red, so it blots out. Then rinse.", "caption": ["Thins the red so it", "blots out. Then rinse"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.5], "f": [180], "vol": 0.22},
+    {"sound": "hiss", "at": ["act0", 0.4], "f": [1200], "vol": 0.05, "d": 0.8},
+    {"sound": "plop", "at": ["act0", 1.6], "count": 3, "every": 0.5, "f": [260, 240, 280], "vol": 0.14}
+  ],
+  "sources": ["https://theorganisedhousewife.com.au/cleaning/best-home-hacks-from-my-readers/"]
+}

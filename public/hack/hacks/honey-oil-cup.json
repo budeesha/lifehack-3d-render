@@ -1,0 +1,20 @@
+{
+  "name": ["HONEY", "SLIDES OUT"],
+  "color": "#D9820B",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 3.6,
+  "tip": {"who": ["leo"], "say": "Spray the cup with oil before the honey.", "caption": ["Spray the cup with", "oil before the honey"]},
+  "go": {"who": ["mia"], "say": "Spray, then pour!", "caption": ["SPRAY, THEN POUR!"]},
+  "win": {"who": ["mia"], "say": "It slides right out!", "caption": ["It slides right out!"]},
+  "why": {"who": ["leo"], "say": "A thin layer of oil keeps the honey from sticking.", "caption": ["Thin oil layer stops", "the honey sticking"]},
+  "beats": ["SPRAY", "POUR", "TIP"],
+  "sfx": [
+    {"sound": "squeak", "at": ["tip", 0.9], "f": [380], "vol": 0.06, "d": 0.35},
+    {"sound": "hiss", "at": ["act0", 0.35], "f": [3200], "vol": 0.07, "d": 0.8},
+    {"sound": "hiss", "at": ["act0", 1.6], "f": [900], "vol": 0.05, "d": 0.8},
+    {"sound": "plop", "at": ["act0", 3.2], "f": [200], "vol": 0.22}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}

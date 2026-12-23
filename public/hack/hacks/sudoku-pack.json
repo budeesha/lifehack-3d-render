@@ -1,0 +1,20 @@
+{
+  "name": ["3x3 PACKING", "GRID"],
+  "color": "#8E3FB8",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.8,
+  "act": 3.4,
+  "tip": {"who": ["mia"], "say": "Packing light? Lay out three tops, bottoms and layers.", "caption": ["3 tops, 3 bottoms,", "3 layers in a grid"]},
+  "go": {"who": ["leo"], "say": "Mix and match!", "caption": ["MIX AND MATCH!"]},
+  "win": {"who": ["mia"], "say": "Twenty-seven outfits!", "caption": ["27 outfits!"]},
+  "why": {"who": ["leo"], "say": "Every piece goes with the others, so nine items go far.", "caption": ["Every piece matches,", "so 9 items go far"]},
+  "beats": ["9 PIECES", "27 OUTFITS"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.3], "count": 9, "every": 0.17, "f": [400, 450, 500, 430, 480, 530, 460, 510, 560], "vol": 0.1},
+    {"sound": "note", "at": ["act0", 0.2], "count": 3, "every": 0.4, "f": [72, 76, 79], "vol": 0.08, "d": 0.2},
+    {"sound": "plop", "at": ["act0", 1.7], "count": 9, "every": 0.1, "f": [300, 320, 340, 360, 380, 400, 420, 440, 460], "vol": 0.08},
+    {"sound": "knock", "at": ["act0", 3.0], "f": [900], "vol": 0.14}
+  ],
+  "sources": ["https://www.apartmenttherapy.com/sudoku-packing-method-37544410"]
+}

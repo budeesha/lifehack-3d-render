@@ -1,0 +1,18 @@
+{
+  "name": ["TONG", "JUICER"],
+  "color": "#2F9E5A",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "No juicer? Grab your kitchen tongs.", "caption": ["No juicer? Grab", "your kitchen tongs"]},
+  "go": {"who": ["leo"], "say": "Squeeze the handles!", "caption": ["SQUEEZE!"]},
+  "win": {"who": ["leo"], "say": "So much juice!", "caption": ["So much juice!"]},
+  "why": {"who": ["mia"], "say": "Tongs give your hand extra squeezing power.", "caption": ["Tongs give extra", "squeezing power"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 1.1], "f": [1700], "vol": 0.1},
+    {"sound": "squeak", "at": ["act0", 0.6], "f": [520, 560, 600], "vol": 0.06, "d": 0.25, "count": 3, "every": 0.55},
+    {"sound": "plop", "at": ["act0", 0.7], "f": [460, 520, 480, 560], "vol": 0.1, "count": 7, "every": 0.24}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}
