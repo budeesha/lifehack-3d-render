@@ -9,7 +9,7 @@ mkdir -p results
 for _ in $(seq 36); do
   if get status.json; then
     cat results/status.json; echo; get log.txt
-    for id in $(node -e 'const r=require("./request.json"),e=require("./episodes/"+r.episode+".json");console.log(((r.hacks&&r.hacks.length)?r.hacks:e.hacks).join(" "))'); do get "sheet-$id.jpg"; done
+    for id in $(node -e 'const r=require("./request.json"),e=require("./episodes/"+r.episode+".json");console.log(((r.hacks&&r.hacks.length)?r.hacks:e.hacks).concat("opening").join(" "))'); do get "sheet-$id.jpg"; done
     get contact.jpg; get video.mp4 && echo "VIDEO $URL/video.mp4"
     ls -la results
     grep -q '"result":"success"' results/status.json && exit 0

@@ -53,17 +53,25 @@
   }
 
   /** Returns update(t) for 0..H.INTRO seconds. */
-  H.INTRO = 2.7;
+  H.INTRO = (window.HACK_SOUND && window.HACK_SOUND.intro) || 2.7;
   H.island = function (scene, camera) {
     var World = window.GAME.World, level = window.GAME.cloneLevel ? window.GAME.cloneLevel(1) : window.GAME.LEVELS[0];
     level.gearRows = []; World.init(scene); World.buildLevel(level);
     var house = cottage(); house.group.scale.setScalar(1.25); house.group.position.set(0, 0.02, -1.6); scene.add(house.group);
-    var eye = new THREE.CatmullRomCurve3([[25, 19, 37], [17, 12, 29], [5, 4.6, 17], [0, 1.95, 8], [0, 1.75, 1.6]].map(function (p) { return new THREE.Vector3().fromArray(p); }), false, 'centripetal');
+    // Camera paths. All of them end by going in through the door.
+    var PATHS = {
+      'island': [[25, 19, 37], [17, 12, 29], [5, 4.6, 17], [0, 1.95, 8], [0, 1.75, 1.6]],
+      'island-top': [[2, 46, 13], [5, 31, 21], [4, 12, 20], [0, 2.3, 9], [0, 1.75, 1.6]],       // falls from straight above
+      'island-low': [[-23, 1.3, 25], [-14, 1.5, 20], [-5, 1.7, 14], [0, 1.8, 7.5], [0, 1.75, 1.6]], // skims over the ground from the left
+      'island-side': [[-33, 13, 15], [-24, 9, 23], [-9, 4.4, 19], [0, 2, 8.5], [0, 1.75, 1.6]],   // from the far left
+      'island-orbit': [[21, 13, -27], [33, 11, 2], [19, 7, 23], [2, 2.4, 11], [0, 1.75, 1.6]]     // around from behind
+    }, look = (window.HACK_SOUND && window.HACK_SOUND.open) || 'island', k = H.INTRO / 2.7;
+    var eye = new THREE.CatmullRomCurve3((PATHS[look] || PATHS.island).map(function (p) { return new THREE.Vector3().fromArray(p); }), false, 'centripetal');
     var aim = new THREE.CatmullRomCurve3([[0, 0.5, 0], [0, 1.2, 0], [0, 2.2, 0], [0, 1.8, 0], [0, 1.7, -4]].map(function (p) { return new THREE.Vector3().fromArray(p); }));
     return function (t) {
       World.update(1 / 30, t + 2);
       var u = K.clamp01(t / H.INTRO); u = u * u * (1.9 - 0.9 * u); // gentle start, confident arrival
-      house.door.rotation.y = -1.9 * K.ease(t, 1.45, 2.2);
+      house.door.rotation.y = -1.9 * K.ease(t, 1.45 * k, 2.2 * k);
       camera.fov = 46 - 4 * u; camera.updateProjectionMatrix();
       camera.position.copy(eye.getPoint(u)); camera.lookAt(aim.getPoint(u));
     };
