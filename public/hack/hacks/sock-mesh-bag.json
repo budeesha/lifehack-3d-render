@@ -1,0 +1,19 @@
+{
+  "name": ["NO MORE", "LOST SOCKS"],
+  "color": "#B0124E",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.8,
+  "act": 2.2,
+  "tip": {"who": ["leo"], "say": "Losing socks? Zip them into a mesh bag.", "caption": ["Losing socks? Zip", "them in a mesh bag"]},
+  "go": {"who": ["mia"], "say": "Now wash it!", "caption": ["NOW WASH IT!"]},
+  "win": {"who": ["mia"], "say": "Every pair is back!", "caption": ["Every pair is back!"]},
+  "why": {"who": ["leo"], "say": "The bag keeps small socks together.", "caption": ["The bag keeps small", "socks together"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.9], "count": 6, "every": 0.2, "f": [330, 370, 300, 400, 350, 420], "vol": 0.16},
+    {"sound": "squeak", "at": ["go", 0.1], "d": 0.35, "f": [600], "vol": 0.1},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 1.8, "f": [500], "vol": 0.05},
+    {"sound": "plop", "at": ["open", 0.0], "count": 3, "every": 0.2, "f": [440, 500, 560], "vol": 0.18}
+  ],
+  "sources": ["https://theorganisedhousewife.com.au/cleaning/best-home-hacks-from-my-readers/"]
+}

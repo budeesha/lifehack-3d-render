@@ -1,0 +1,19 @@
+{
+  "name": ["MASHER", "AVOCADO"],
+  "color": "#3F8A1F",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.0,
+  "tip": {"who": ["mia"], "say": "Need diced avocado? Grab a potato masher.", "caption": ["Diced avocado?", "Grab a potato masher"]},
+  "go": {"who": ["leo"], "say": "Press it down!", "caption": ["PRESS IT DOWN!"]},
+  "win": {"who": ["leo"], "say": "Perfect little cubes!", "caption": ["Perfect little cubes!"]},
+  "why": {"who": ["mia"], "say": "The grid slices the soft avocado evenly.", "caption": ["The grid slices", "soft avocado evenly"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.7], "count": 2, "every": 0.35, "f": [300, 340], "vol": 0.2},
+    {"sound": "squeak", "at": ["act0", 0.45], "d": 0.25, "f": [220], "vol": 0.1},
+    {"sound": "squeak", "at": ["act0", 1.35], "d": 0.25, "f": [250], "vol": 0.1},
+    {"sound": "plop", "at": ["act0", 0.5], "count": 4, "every": 0.12, "f": [420, 380, 460, 400], "vol": 0.1}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}
