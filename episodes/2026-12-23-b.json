@@ -1,0 +1,9 @@
+{
+  "title": ["5 CRAFTY", "LITTLE HACKS"],
+  "hook": {"who": ["leo"], "say": "Hiding cash at the beach? Watch this!"},
+  "hacks": ["lotion-cash", "foil-scrub", "ricer-spinach", "lettuce-puff", "egg-pinhole"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which one will you use first?", "caption": ["Which one will", "you use first?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["lotionBottle", "foilBall", "ricer", "lettuce", "egg"], "wall": "#E3EEFB", "tiles": "#F4C95D", "cabinets": "#5B2A6E", "leo_top": "#D9481C", "leo_hat": "#1E6B52", "mia_top": "#12857A", "mia_apron": "#FFEFF4"},
+  "style": {"music_mood": "bright", "progression": "chill", "bpm": 106, "music_transpose": 2, "seed": 233, "band_from_bar": 1, "melody_from_bar": 2}
+}

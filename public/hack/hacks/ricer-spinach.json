@@ -1,0 +1,19 @@
+{
+  "name": ["RICER", "SPINACH"],
+  "color": "#2E8B3A",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.2,
+  "tip": {"who": ["mia"], "say": "Soggy cooked spinach? Grab a potato ricer.", "caption": ["Soggy spinach? Grab", "a potato ricer"]},
+  "go": {"who": ["leo"], "say": "Squeeze the handles!", "caption": ["SQUEEZE THE", "HANDLES!"]},
+  "win": {"who": ["mia"], "say": "No more soggy!", "caption": ["No more soggy!"]},
+  "why": {"who": ["leo"], "say": "Water squirts out the holes. Let it cool first.", "caption": ["Water squirts out.", "Let it cool first!"]},
+  "beats": ["SQUEEZE", "DRY!"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.8], "count": 3, "every": 0.15, "f": [260, 300, 240], "vol": 0.2},
+    {"sound": "squeak", "at": ["act0", 0.1], "d": 0.5, "f": [500], "vol": 0.05},
+    {"sound": "plop", "at": ["act0", 0.4], "until": ["act1", -0.3], "every": 0.12, "f": [900, 1100, 1000, 1200], "vol": 0.08}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}

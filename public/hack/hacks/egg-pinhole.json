@@ -1,0 +1,20 @@
+{
+  "name": ["NO-CRACK", "BOILED EGGS"],
+  "color": "#D9822B",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 2.2,
+  "tip": {"who": ["mia"], "say": "Eggs crack in the pot? Grab a clean pin.", "caption": ["Eggs crack when boiled?", "Grab a clean pin"]},
+  "go": {"who": ["leo"], "say": "Poke the wide end!", "caption": ["POKE THE", "WIDE END!"]},
+  "win": {"who": ["mia"], "say": "Not one crack!", "caption": ["Not one crack!"]},
+  "why": {"who": ["leo"], "say": "Trapped air escapes. Grown-ups handle the pin.", "caption": ["Trapped air escapes.", "Adults use the pin!"]},
+  "beats": ["BOIL"],
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.5], "f": [1500], "vol": 0.15},
+    {"sound": "bell", "at": ["go", 1.0], "f": [2600], "vol": 0.06},
+    {"sound": "plop", "at": ["act0", 0.4], "f": [260], "vol": 0.25},
+    {"sound": "plop", "at": ["act0", 0.7], "until": ["act1", -0.2], "every": 0.15, "f": [700, 850, 760, 900], "vol": 0.07}
+  ],
+  "sources": ["https://food52.com/story/18016-we-tested-21-viral-internet-food-hacks-some-really-do-work"]
+}
