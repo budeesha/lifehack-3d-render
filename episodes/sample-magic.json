@@ -1,0 +1,76 @@
+{
+ "title": [
+  "NO PEELER?",
+  "NO JUICER?"
+ ],
+ "hook": {
+  "who": [
+   "mia"
+  ],
+  "say": "No peeler? No juicer? No problem!"
+ },
+ "hacks": [
+  "mango-glass",
+  "tongs-lemon"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "mia"
+   ],
+   "say": "Which one will you try?",
+   "caption": [
+    "Which one will",
+    "you try?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "leo"
+   ],
+   "say": "Follow for more!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "mug",
+   "jar",
+   "bowl",
+   "pot",
+   "plant"
+  ],
+  "wall": "#E3EEFB",
+  "tiles": "#F4C95D",
+  "cabinets": "#5B2A6E",
+  "leo_top": "#D9481C",
+  "leo_hat": "#1E6B52",
+  "mia_top": "#12857A",
+  "mia_apron": "#FFEFF4"
+ },
+ "style": {
+  "music_mood": "bright",
+  "progression": "chill",
+  "bpm": 106,
+  "music_transpose": 2,
+  "seed": 233,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ },
+ "open": "magic"
+}

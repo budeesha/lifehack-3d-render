@@ -28,7 +28,7 @@
   scene.add(sun, sun.target, new THREE.HemisphereLight(0xCFE8FF, 0xA8743C, 0.55));
 
   // Times and mouth shapes measured from the recorded voices (sound/make_sound.py)
-  var SOUND = window.HACK_SOUND, LINES = SOUND.lines, SHOTS = SOUND.hacks.concat([{ id: 'outro', start: SOUND.outroStart, end: SOUND.dur + 1, name: null, color: '#F2705E' }]);
+  var ISLAND = /^island/.test(window.HACK_SOUND.open || 'island'), SOUND = window.HACK_SOUND, LINES = SOUND.lines, SHOTS = SOUND.hacks.concat([{ id: 'outro', start: SOUND.outroStart, end: SOUND.dur + 1, name: null, color: '#F2705E' }]);
   function mouth(who, s) { var m = SOUND.mouth[who], i = s * 30, k = Math.floor(i), v = m[k] || 0; return v + ((m[k + 1] || 0) - v) * (i - k); }
   function during(s, a, b) { return ease(s, a - 0.1, a + 0.2) * (1 - ease(s, b - 0.1, b + 0.2)); }
   function talking(s, who) { var v = 0; for (var k in LINES) if (LINES[k].who.indexOf(who) >= 0) v = Math.max(v, during(s, LINES[k].at, LINES[k].end)); return v; }
@@ -122,7 +122,7 @@
     ctx.save(); ctx.scale(W / 720, HT / 1280);
     var n = shotAt(t), c = SHOTS[n], i;
     function cap(key, y, size, from, to, fill, ink) { label(LINES[key].caption, y, size, between(t, from, to), fill, ink); }
-    label(SOUND.title, 215, 104, between(t, -1, SOUND.open !== 'island' ? H.INTRO : SHOTS[0].tip - 0.05), null, '#FFD93B');
+    label(SOUND.title, 215, 104, between(t, -1, !ISLAND ? H.INTRO : SHOTS[0].tip - 0.05), null, '#FFD93B');
     if (n < SHOTS.length - 1) {
       var go = LINES['go' + n].at, tip = LINES['tip' + n].at;
       if (t > c.tip - 0.1) label([(n + 1) + ' of ' + (SHOTS.length - 1)], 74, 30, 1, c.color, '#FFFFFF');
@@ -132,7 +132,7 @@
       cap('why' + n, 1010, 44, c.why, c.end + 1, '#FFFDF6', '#3B2413');
       for (i = 0; i < c.beats.length; i++) { var d = (c.act1 - c.act0 - 0.55) / c.beats.length, at = c.act0 + 0.55 + i * d; label([c.beats[i]], 1010, 58, between(t, at, i < c.beats.length - 1 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
     } else { cap('ask', 205, 64, LINES.ask.at, LINES.follow.at - 0.05, null, '#FFD93B'); cap('follow', 205, 76, LINES.follow.at, 999, null, '#FFD93B'); }
-    for (i = SOUND.open !== 'island' ? 0 : 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
+    for (i = !ISLAND ? 0 : 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
     ctx.restore();
   }
   /** Coloured panel with the hack's number, sweeping across at each change of scene. */
@@ -154,7 +154,7 @@
     var flash = 0, showRoom = contents(), showIsland = null;
     DUR = SOUND.dur;
     update = function (t) {
-      if (SOUND.open !== 'island') { showRoom(t); return scene; }
+      if (!ISLAND) { showRoom(t); return scene; }
       flash = ease(t, H.INTRO - 0.35, H.INTRO - 0.04) * (1 - ease(t, H.INTRO, H.INTRO + 0.4));
       if (t < H.INTRO) {
         if (!showIsland) showIsland = H.island(skyScene, camera);
