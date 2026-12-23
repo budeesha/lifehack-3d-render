@@ -5,7 +5,7 @@
 
   H.hacks['avocado-masher'] = function () {
     var g = new THREE.Group(), i, r = K.rng(29), N = 40;
-    var bowl = O.bowl({ color: 0xD9480F, rim: 0xFFF3DC }); bowl.scale.setScalar(1.15); g.add(bowl);
+    var bowl = O.plate({ r: 0.4, rim: 0xD9480F }); g.add(bowl);
     // two avocado halves, flat face up, pit hole showing
     var halves = [-1, 1].map(function (k) {
       var h = new THREE.Group();
@@ -30,10 +30,10 @@
     masher.add(mesh(new THREE.SphereGeometry(0.04, 14, 10), mat(0x1E6FC4, 'gloss'), 0, 0.52, 0));
     g.add(masher);
     var yes = O.badge(true); g.add(yes);
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.15, update: function (s, c) {
       halves.forEach(function (h, j) {
         var t = c.tip + 0.7 + j * 0.35; h.visible = s > t - 0.45;
-        h.position.set(h.userData.k * 0.13, drop(s, t, 0.2, 0.5), 0); h.rotation.set(0, h.userData.k * 0.3, 0); shadows(h, s > t);
+        h.position.set(h.userData.k * 0.15, drop(s, t, 0.16, 0.5), 0); h.rotation.set(0.75, h.userData.k * 0.25, 0); shadows(h, s > t);
       });
       // masher comes down twice
       var come = ease(s, c.go, c.act0 + 0.2), leave = ease(s, c.act1 - 0.1, c.act1 + 0.4);
@@ -41,15 +41,15 @@
       var p2 = ease(s, c.act0 + 1.15, c.act0 + 1.4) - ease(s, c.act0 + 1.6, c.act0 + 1.85);
       var press = Math.max(p1, p2);
       masher.visible = come > 0 && leave < 1;
-      masher.position.set(leave * 0.7, lerp(0.75, 0.5, come) - press * 0.27 + leave * 0.2, 0.02); masher.rotation.set(0.25 * (1 - press), 0, -leave * 0.6);
+      masher.position.set(leave * 0.7, lerp(0.7, 0.45, come) - press * 0.3 + leave * 0.2, 0.02); masher.rotation.set(0.25 * (1 - press), 0, -leave * 0.6);
       shadows(masher, false);
       var cut = ease(s, c.act0 + 0.4, c.act0 + 0.5), fall = ease(s, c.act0 + 1.4, c.act1 + 0.2);
       halves.forEach(function (h) { h.scale.set(1, 1 - cut * 0.4, 1); if (cut >= 1) h.visible = false; });
       for (i = 0; i < N; i++) {
         var p = pts[i], k = cut >= 1 ? 1 : 0;
         // cubes start in two grid patches and settle into a heap
-        var gx = (p[0] < 0 ? -0.13 : 0.13) + Math.round(p[0] * 10 % 1 * 2) * 0.07 - 0.035, gz = Math.round(p[1] * 6) * 0.07 * 0.6;
-        dummy.position.set(lerp(gx, p[0] * 0.95, fall), lerp(0.17, 0.12 + p[2] * 0.08, fall), lerp(gz, p[1] * 0.9, fall));
+        var gx = (p[0] < 0 ? -0.15 : 0.15) + Math.round(p[0] * 10 % 1 * 2) * 0.07 - 0.035, gz = Math.round(p[1] * 6) * 0.07 * 0.6;
+        dummy.position.set(lerp(gx, p[0] * 1.2, fall), lerp(0.13, 0.08 + p[2] * 0.07, fall), lerp(gz, p[1] * 0.9 + 0.04, fall));
         dummy.rotation.set(p[3] * fall, p[3], 0); dummy.scale.setScalar(Math.max(1e-4, k)); dummy.updateMatrix(); cubes.setMatrixAt(i, dummy.matrix);
       }
       cubes.instanceMatrix.needsUpdate = true;

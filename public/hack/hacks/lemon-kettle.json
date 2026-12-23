@@ -5,7 +5,7 @@
   "setup": 2.0,
   "lead": 2.6,
   "act": 2.4,
-  "tip": {"who": ["leo"], "say": "Chalky kettle? Drop in four lemon wedges.", "caption": ["Chalky kettle? Drop", "in 4 lemon wedges"]},
+  "tip": {"who": ["leo"], "say": "White crust in your kettle? Add lemon wedges.", "caption": ["Crusty kettle? Add", "4 lemon wedges"]},
   "go": {"who": ["mia"], "say": "Boil and leave overnight.", "caption": ["BOIL, LEAVE", "OVERNIGHT!"]},
   "win": {"who": ["mia"], "say": "Sparkling clean!", "caption": ["Sparkling clean!"]},
   "why": {"who": ["leo"], "say": "Lemon acid melts the scale. Rinse well after.", "caption": ["Lemon acid melts the", "scale. Rinse well!"]},

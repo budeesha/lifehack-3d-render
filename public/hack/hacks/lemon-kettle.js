@@ -21,12 +21,12 @@
     var crust = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 32), mat(0xEDE8D6), 0, 0.085, 0); kettle.add(crust);
     var dummy = new THREE.Object3D();
     // lemon wedges
-    var wg = new THREE.SphereGeometry(0.11, 18, 10, 0, Math.PI / 2.2, 0, Math.PI / 2);
-    var wedges = [0, 1, 2, 3].map(function (k) { var w = new THREE.Group(); w.add(mesh(wg, mat(0xFFC21A, 'gloss'))); w.userData.k = k; g.add(w); return w; });
+    var wg = new THREE.SphereGeometry(0.15, 18, 10, 0, Math.PI / 1.8, 0, Math.PI / 2);
+    var wedges = [0, 1, 2, 3].map(function (k) { var w = new THREE.Group(); w.add(mesh(wg, mat(0xFFB800, 'gloss'))); w.userData.k = k; g.add(w); return w; });
     var bub = many(new THREE.SphereGeometry(0.02, 10, 8), mat(0xFFFFFF, 'gloss'), 14); kettle.add(bub); bub.castShadow = false;
     var moon = new THREE.Group(); moon.add(mesh(new THREE.SphereGeometry(0.08, 18, 14), mat(0xFFE27A, 'gloss'))); var bite = mesh(new THREE.SphereGeometry(0.075, 18, 14), mat(0x2A4E8C, 'gloss'), 0.045, 0.03, 0.03); moon.add(bite); shadows(moon, false); g.add(moon);
     var yes = O.badge(true); g.add(yes);
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.1, update: function (s, c) {
       var lidOff = ease(s, c.tip + 0.1, c.tip + 0.5), lt = c.go + 0.2;
       lid.position.set(lerp(0, 0.42, lidOff), s < lt - 0.3 ? lerp(0.52, 0.02, lidOff) : drop(s, lt, 0.52, 0.4), 0.12 * lidOff);
       if (s >= lt - 0.3) lid.position.x = lerp(0.42, 0, ease(s, lt - 0.3, lt)), lid.position.z = 0;
