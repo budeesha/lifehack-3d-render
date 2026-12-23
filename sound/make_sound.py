@@ -17,7 +17,7 @@ def load_hack(name):
         for line in h[k]['caption']: assert len(line) <= 24, f'{name}: caption line too long (24 letters at most): {line}'
     return h
 EP['hacks'] = [load_hack(n) for n in EP['hacks']]
-SR, FPS, INTRO = 44100, 30, 2.7   # INTRO matches HACK.INTRO in island.js
+SR, FPS, INTRO = 44100, 30, 2.7   # length of the island opening
 
 # ---------- voices ----------
 kokoro = Kokoro(os.path.join(ASSETS, 'kokoro-v1.0.onnx'), os.path.join(ASSETS, 'voices-v1.0.bin'))
@@ -36,7 +36,10 @@ clips = {k: {w: speak(w, l['say']) for w in l['who']} for k, l in LINES.items()}
 L = {k: max(len(a) for a in c.values()) / SR for k, c in clips.items()}
 
 # ---------- timeline: every action waits for the words ----------
-T, hacks, at = {'hook': 0.25}, [], INTRO
+OPEN = EP.get('open', 'island'); assert OPEN in ('island', 'table'), 'open must be island or table'
+REVEAL = 1.0   # table opening: when the first trick's result shows and the hosts jump up
+if OPEN == 'table': INTRO = float(np.clip(0.1 + L['hook'] + 0.3, 2.2, 3.4))
+T, hacks, at = {'hook': 0.1 if OPEN == 'table' else 0.25}, [], INTRO
 for i, h in enumerate(EP['hacks']):
     c = {'start': at}; n = {k: L[f'{k}{i}'] for k in ('tip', 'go', 'win', 'why')}
     c['tip'] = max(at + 0.45, T['hook'] + L['hook'] + 0.25) if i == 0 else at + 0.4
@@ -80,16 +83,21 @@ def tone(f, d, decay, parts=((1, 1),)): u = secs(d); return sum(v * np.sin(2 * n
 def plop(f): u = secs(0.16); return np.sin(2 * np.pi * np.cumsum(f * (0.7 + 0.9 * u / 0.16)) / SR) * np.exp(-u * 26) * np.minimum(1, u / 0.002)
 def bell(f): return tone(f, 1.6, 3.2, ((1, 1), (2.76, 0.35), (5.4, 0.12)))
 def knock(f): u = secs(0.07); return (0.7 * np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.41 * u) + 0.35 * band(rng.standard_normal(len(u)), 1500, 6000)) * np.exp(-u * 70)
-# flight: wind that swells as the camera dives
-u = secs(INTRO + 0.4); swell = np.interp(u, [0, 0.4, 1.9, 2.5, INTRO + 0.4], [0.0, 0.35, 0.8, 1.0, 0]); noise = rng.standard_normal(len(u))
-add(0, (band(noise, 180, 700) * (1 - swell * 0.4) + band(noise, 600, 2600) * swell * 0.6) * swell, 0.17)
-# door: a small wooden creak and a chime
-u = secs(0.6); f = 95 + 60 * np.sin(np.pi * u / 0.6) + 10 * np.sin(2 * np.pi * 9 * u); ph = np.cumsum(f) / SR % 1
-add(1.5, band(np.exp(-ph * 14) - 0.07, 500, 2400) * np.sin(np.pi * u / 0.6) ** 0.7, 0.10)
-for i, f in enumerate((1046.5, 1318.5, 1568.0)): add(2.25 + i * 0.09, bell(f), 0.055)
+if OPEN == 'island':
+  # flight: wind that swells as the camera dives
+  u = secs(INTRO + 0.4); swell = np.interp(u, [0, 0.4, 1.9, 2.5, INTRO + 0.4], [0.0, 0.35, 0.8, 1.0, 0]); noise = rng.standard_normal(len(u))
+  add(0, (band(noise, 180, 700) * (1 - swell * 0.4) + band(noise, 600, 2600) * swell * 0.6) * swell, 0.17)
+  # door: a small wooden creak and a chime
+  u = secs(0.6); f = 95 + 60 * np.sin(np.pi * u / 0.6) + 10 * np.sin(2 * np.pi * 9 * u); ph = np.cumsum(f) / SR % 1
+  add(1.5, band(np.exp(-ph * 14) - 0.07, 500, 2400) * np.sin(np.pi * u / 0.6) ** 0.7, 0.10)
+  for i, f in enumerate((1046.5, 1318.5, 1568.0)): add(2.25 + i * 0.09, bell(f), 0.055)
 def note(m, d=0.5): return tone(440 * 2 ** ((m - 69) / 12), d, 9, ((1, 1), (4, 0.25)))
 def hiss(d, lo, hi): u = secs(d); return band(rng.standard_normal(len(u)), lo, hi) * np.sin(np.pi * u / d)
 def squeak(f, d): u = secs(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + 0.25 * u / d + 0.02 * np.sin(2 * np.pi * 31 * u))) / SR) * np.sin(np.pi * u / d)
+if OPEN == 'table':   # the trick speeds by, the result pops, the hosts jump up
+    add(0, hiss(0.9, 500, 3500), 0.12); add(REVEAL - 0.06, plop(520), 0.24); add(REVEAL + 0.05, plop(700), 0.2)
+    for k, m in enumerate((72, 76, 79, 84)): add(REVEAL + 0.02 + k * 0.07, note(m, 0.8), 0.09)
+    add(INTRO - 0.42, hiss(0.8, 400, 3000), 0.14)
 SOUNDS = {'plop': lambda f, d: plop(f), 'knock': lambda f, d: knock(f), 'bell': lambda f, d: bell(f), 'note': lambda f, d: note(f, d or 0.5),
           'hiss': lambda f, d: hiss(d or 0.5, f, min(f * 4, 12000)), 'squeak': lambda f, d: squeak(f, d or 0.2)}
 def play(fx_list, c):
@@ -124,7 +132,7 @@ sf.write(os.path.join(WD, 'voice.wav'), voice / np.abs(voice).max() * 0.9, SR)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(WD, 'raw.wav'), '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{DUR}', '-ar', str(SR * 160 // 147), os.path.join(WD, 'mix.wav')], check=True)
 
 r3 = lambda d: {k: (round(float(v), 3) if not isinstance(v, str) else v) for k, v in d.items()}
-out = {'dur': round(float(DUR), 4), 'title': EP['title'], 'look': EP.get('look', {}), 'outroStart': round(float(OUT['start']), 3),
+out = {'dur': round(float(DUR), 4), 'open': OPEN, 'intro': round(INTRO, 3), 'reveal': REVEAL, 'title': EP['title'], 'look': EP.get('look', {}), 'outroStart': round(float(OUT['start']), 3),
        'hacks': [{**r3(c), 'name': h['name'], 'color': h['color'], 'beats': h.get('beats', [])} for c, h in zip(hacks, EP['hacks'])],
        'lines': {k: {'who': l['who'], 'at': round(float(T[k]), 3), 'end': round(float(T[k] + L[k]), 3), 'caption': l.get('caption')} for k, l in LINES.items()},
        'mouth': {w: mouth(a) for w, a in per.items()}}

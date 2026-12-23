@@ -53,7 +53,7 @@
   }
 
   /** Returns update(t) for 0..H.INTRO seconds. */
-  H.INTRO = 2.7;
+  H.INTRO = (window.HACK_SOUND && window.HACK_SOUND.intro) || 2.7;
   H.island = function (scene, camera) {
     var World = window.GAME.World, level = window.GAME.cloneLevel ? window.GAME.cloneLevel(1) : window.GAME.LEVELS[0];
     level.gearRows = []; World.init(scene); World.buildLevel(level);

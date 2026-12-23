@@ -57,7 +57,30 @@
     }
     var props = SHOTS.map(function (c) { var p = H.hacks[c.id](); p.group.position.set(0, H.TABLE_Y, 0.98); p.group.visible = false; scene.add(p.group); return p; });
 
+    // Opening "table": the first trick at double speed in close-up, then the hosts jump up from behind the table with the result
+    var bits = K.many(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), 90), rand = K.rng(41), bit = [], tint = new THREE.Color();
+    for (var j = 0; j < 90; j++) {
+      bit.push([(rand() - 0.5) * 3.4, 2.6 + rand() * 2.4, -0.5 - rand() * 0.6, 0.026 + rand() * 0.022, rand() * 0.12]);
+      bits.setColorAt(j, tint.setHex([0xF2705E, 0xFFD046, 0x1FA6A0, 0x84C416, 0x7A4FB5][j % 5]).convertSRGBToLinear());
+    }
+    bits.visible = false; bits.castShadow = false; scene.add(bits);
+    function opening(t) {
+      var c = SHOTS[0], P = SOUND.reveal, up = ease(t, P, P + 0.45), s = t < P ? K.lerp(c.act0 - 0.1, c.open, t / P) : Math.min(c.open + t - P, c.why - 0.05);
+      [a, b].forEach(function (r, i) {
+        var at = P - 0.1 + i * 0.1, who = i ? 'mia' : 'leo', cheer = ease(t, at + 0.05, at + 0.3);
+        pose(r, t, 0, mouth(who, t), cheer, 0, 0, i * 2);
+        r.group.position.y += (K.pop(t, at, 0.42) - 1) * 1.5; r.group.visible = t > at;
+      });
+      props.forEach(function (p, i) { p.group.visible = i === 0; });
+      props[0].update(s, c);
+      bits.visible = t > P;
+      bit.forEach(function (p, i) { var v = Math.max(0, t - P - p[4]); bits.set(i, p[0] * Math.min(1, 0.25 + v), 1.2 + p[1] * v - 2.6 * v * v, p[2], v > 0 ? p[3] : 0); });
+      var x = K.lerp(0.75 - 0.5 * t / P, 0, up), y = K.lerp(2.15, 3.0, up), z = K.lerp(5.2 - 0.35 * Math.min(1, t / P), 8.8 - 0.25 * Math.max(0, t - P), up);
+      camera.position.set(x, y, z); camera.lookAt(0, K.lerp(1.42, 1.46, up), K.lerp(0.98, 0, up));
+    }
+
     return function (s) {
+      if (SOUND.open === 'table') { if (s < H.INTRO) return opening(s); bits.visible = false; a.group.visible = b.group.visible = true; }
       var n = shotAt(s), c = SHOTS[n], prop = props[n], last = n === SHOTS.length - 1;
       var cheer = last ? 0 : ease(s, c.win - 0.1, c.win + 0.3) * (1 - ease(s, c.why - 0.35, c.why + 0.05)), act = last ? 0 : during(s, c.act0, c.act1), wave = last ? ease(s, LINES.follow.at - 0.1, LINES.follow.at + 0.3) : 0;
       pose(a, s, talking(s, 'leo') * (1 - cheer), mouth('leo', s), cheer, act, wave, 0);
@@ -96,7 +119,7 @@
     ctx.save(); ctx.scale(W / 720, HT / 1280);
     var n = shotAt(t), c = SHOTS[n], i;
     function cap(key, y, size, from, to, fill, ink) { label(LINES[key].caption, y, size, between(t, from, to), fill, ink); }
-    label(SOUND.title, 215, 104, between(t, -1, SHOTS[0].tip - 0.05), null, '#FFD93B');
+    label(SOUND.title, 215, 104, between(t, -1, SOUND.open === 'table' ? H.INTRO : SHOTS[0].tip - 0.05), null, '#FFD93B');
     if (n < SHOTS.length - 1) {
       var go = LINES['go' + n].at, tip = LINES['tip' + n].at;
       if (t > c.tip - 0.1) label([(n + 1) + ' of ' + (SHOTS.length - 1)], 74, 30, 1, c.color, '#FFFFFF');
@@ -106,7 +129,7 @@
       cap('why' + n, 1010, 44, c.why, c.end + 1, '#FFFDF6', '#3B2413');
       for (i = 0; i < c.beats.length; i++) { var d = (c.act1 - c.act0 - 0.55) / c.beats.length, at = c.act0 + 0.55 + i * d; label([c.beats[i]], 1010, 58, between(t, at, i < c.beats.length - 1 ? at + d : c.win), '#1FA6A0', '#FFFFFF'); }
     } else { cap('ask', 205, 64, LINES.ask.at, LINES.follow.at - 0.05, null, '#FFD93B'); cap('follow', 205, 76, LINES.follow.at, 999, null, '#FFD93B'); }
-    for (i = 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
+    for (i = SOUND.open === 'table' ? 0 : 1; i < SHOTS.length; i++) wipe(t - SHOTS[i].start, i);
     ctx.restore();
   }
   /** Coloured panel with the hack's number, sweeping across at each change of scene. */
@@ -128,6 +151,7 @@
     var flash = 0, showRoom = contents(), showIsland = null;
     DUR = SOUND.dur;
     update = function (t) {
+      if (SOUND.open === 'table') { showRoom(t); return scene; }
       flash = ease(t, H.INTRO - 0.35, H.INTRO - 0.04) * (1 - ease(t, H.INTRO, H.INTRO + 0.4));
       if (t < H.INTRO) {
         if (!showIsland) showIsland = H.island(skyScene, camera);
