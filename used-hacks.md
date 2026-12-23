@@ -12,6 +12,7 @@
 | 2026-12-22 | microwave-lemon, avocado-bag, egg-spoon-peel, microwave-banana, shake-potatoes |
 | 2026-12-22-c | potato-salt-pan, microwave-herbs, magazine-gift-wrap, banana-stem-wrap, microwave-steam-clean |
 | 2026-12-22-b | coffee-slush, leftover-ring, rod-pan-rack, pillow-clothes, diagonal-gift |
+| 2026-12-23 | avocado-masher, lemon-kettle, water-cup-reheat, sock-mesh-bag, jam-jar-lemonade |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 

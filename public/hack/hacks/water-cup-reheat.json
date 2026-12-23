@@ -1,0 +1,19 @@
+{
+  "name": ["WATER CUP", "REHEAT"],
+  "color": "#2D6BD1",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.8,
+  "act": 2.4,
+  "tip": {"who": ["mia"], "say": "Dry leftovers? Add a little bowl of water.", "caption": ["Dry leftovers? Add a", "little bowl of water"]},
+  "go": {"who": ["leo"], "say": "Heat them together!", "caption": ["HEAT THEM", "TOGETHER!"]},
+  "win": {"who": ["leo"], "say": "Soft and fluffy!", "caption": ["Soft and fluffy!"]},
+  "why": {"who": ["mia"], "say": "The steam puts moisture back into the food.", "caption": ["Steam puts moisture", "back into the food"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 1.2], "f": [380], "vol": 0.2},
+    {"sound": "knock", "at": ["act0", 0.3], "f": [480], "vol": 0.26},
+    {"sound": "hiss", "at": ["act0", 0.5], "d": 1.6, "f": [200], "vol": 0.05},
+    {"sound": "bell", "at": ["act1", -0.6], "f": [1250], "vol": 0.2}
+  ],
+  "sources": ["https://www.offthemeathook.com/2014/10/13/life-hacks-tried-bunch-viral-life-hacks-dont/"]
+}

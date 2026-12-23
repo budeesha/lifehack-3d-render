@@ -1,0 +1,19 @@
+{
+  "name": ["JAM JAR", "LEMONADE"],
+  "color": "#E0457B",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.8,
+  "act": 2.0,
+  "tip": {"who": ["mia"], "say": "Almost empty jam jar? Add lemon juice and water.", "caption": ["Empty jam jar? Add", "lemon juice + water"]},
+  "go": {"who": ["leo"], "say": "Lid on and shake!", "caption": ["LID ON AND SHAKE!"]},
+  "win": {"who": ["leo"], "say": "Pink lemonade!", "caption": ["Pink lemonade!"]},
+  "why": {"who": ["mia"], "say": "Shaking melts the leftover jam into the drink.", "caption": ["Shaking mixes the", "leftover jam in"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.9], "count": 3, "every": 0.2, "f": [500, 540, 580], "vol": 0.15},
+    {"sound": "hiss", "at": ["tip", 1.7], "d": 0.8, "f": [700], "vol": 0.05},
+    {"sound": "knock", "at": ["go", 0.3], "f": [800], "vol": 0.22},
+    {"sound": "knock", "at": ["act0", 0.1], "until": ["act1", -0.2], "every": 0.22, "f": [520, 600], "vol": 0.12}
+  ],
+  "sources": ["https://www.youtube.com/watch?v=-E1w8I604yQ"]
+}

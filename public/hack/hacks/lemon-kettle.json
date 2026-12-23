@@ -1,0 +1,20 @@
+{
+  "name": ["LEMON", "KETTLE"],
+  "color": "#0A7EA8",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.6,
+  "act": 2.4,
+  "tip": {"who": ["leo"], "say": "White crust in your kettle? Add lemon wedges.", "caption": ["White crust in kettle?", "Add lemon wedges"]},
+  "go": {"who": ["mia"], "say": "Boil and leave overnight.", "caption": ["BOIL, LEAVE", "OVERNIGHT!"]},
+  "win": {"who": ["mia"], "say": "Sparkling clean!", "caption": ["Sparkling clean!"]},
+  "why": {"who": ["leo"], "say": "Lemon acid melts the scale. Rinse well after.", "caption": ["Lemon acid melts the", "scale. Rinse well!"]},
+  "beats": ["BOIL", "OVERNIGHT"],
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.8], "count": 4, "every": 0.25, "f": [300, 340, 280, 360], "vol": 0.2},
+    {"sound": "knock", "at": ["go", 0.2], "f": [700], "vol": 0.2},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 1.1, "f": [900], "vol": 0.06},
+    {"sound": "note", "at": ["act0", 1.4], "d": 0.5, "f": [72], "vol": 0.08}
+  ],
+  "sources": ["https://theorganisedhousewife.com.au/cleaning/best-home-hacks-from-my-readers/"]
+}

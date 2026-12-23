@@ -1,0 +1,9 @@
+{
+  "title": ["5 SURPRISING", "HOME HACKS"],
+  "hook": {"who": ["leo"], "say": "Dicing avocado? Skip the knife!"},
+  "hacks": ["avocado-masher", "lemon-kettle", "water-cup-reheat", "sock-mesh-bag", "jam-jar-lemonade"],
+  "outro": {"ask": {"who": ["mia"], "say": "Which one surprised you most?", "caption": ["Which one surprised", "you most?"]}, "follow": {"who": ["leo"], "say": "Follow us for more easy hacks!", "caption": ["FOLLOW", "FOR MORE HACKS"]}},
+  "voices": {"leo": {"voice": "am_puck", "speed": 1.0, "pitch": 1.07}, "mia": {"voice": "af_heart", "speed": 1.0, "pitch": 1.05}},
+  "look": {"table": ["avocado", "lemon", "plate", "bowl", "jar"], "wall": "#EEF4D8", "tiles": "#9AD3E6", "cabinets": "#8A3B2E", "leo_top": "#2A6FDB", "leo_hat": "#F2B705", "mia_top": "#D62869", "mia_apron": "#FFF4E0"},
+  "style": {"music_mood": "piano", "progression": "chill", "bpm": 88, "music_transpose": -1, "seed": 92, "band_from_bar": 1, "melody_from_bar": 2}
+}
