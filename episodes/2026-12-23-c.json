@@ -1,0 +1,78 @@
+{
+  "title": [
+    "5 NO-MESS",
+    "HOME HACKS"
+  ],
+  "hook": {
+    "who": [
+      "mia"
+    ],
+    "say": "Honey stuck in the cup? Try this!"
+  },
+  "hacks": [
+    "honey-oil-cup",
+    "tongs-lemon",
+    "towel-board-grip",
+    "sudoku-pack",
+    "wine-stain"
+  ],
+  "outro": {
+    "ask": {
+      "who": [
+        "mia"
+      ],
+      "say": "Which mess will you fix first?",
+      "caption": [
+        "Which mess will",
+        "you fix first?"
+      ]
+    },
+    "follow": {
+      "who": [
+        "leo"
+      ],
+      "say": "Follow us for more easy hacks!",
+      "caption": [
+        "FOLLOW",
+        "FOR MORE HACKS"
+      ]
+    }
+  },
+  "voices": {
+    "leo": {
+      "voice": "am_puck",
+      "speed": 1.0,
+      "pitch": 1.07
+    },
+    "mia": {
+      "voice": "af_heart",
+      "speed": 1.0,
+      "pitch": 1.05
+    }
+  },
+  "look": {
+    "table": [
+      "measuringCup",
+      "lemon",
+      "oilBottle",
+      "wineGlass",
+      "shirtRoll"
+    ],
+    "wall": "#FCE8E0",
+    "tiles": "#C9B6EA",
+    "cabinets": "#1F5F73",
+    "leo_top": "#F2A516",
+    "leo_hat": "#A3234F",
+    "mia_top": "#3A9E3A",
+    "mia_apron": "#FFF4D6"
+  },
+  "style": {
+    "music_mood": "lofi",
+    "progression": "pop",
+    "bpm": 96,
+    "music_transpose": 3,
+    "seed": 141,
+    "band_from_bar": 1,
+    "melody_from_bar": 2
+  }
+}
