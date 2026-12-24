@@ -1,0 +1,18 @@
+{
+  "name": ["PILL BOX", "SPICE KIT"],
+  "color": "#C2410C",
+  "order": "go_first",
+  "setup": 1.9,
+  "lead": 2.5,
+  "act": 2.8,
+  "tip": {"who": ["leo"], "say": "Packing for a trip? Grab a brand-new pill organizer.", "caption": ["Packing for a trip?", "Grab a NEW pill box"]},
+  "go": {"who": ["mia"], "say": "Fill every little box!", "caption": ["FILL EVERY BOX!"]},
+  "win": {"who": ["leo"], "say": "Pocket spice kit!", "caption": ["Pocket spice kit!"]},
+  "why": {"who": ["mia"], "say": "Each lid snaps shut. Keep it just for food.", "caption": ["Each lid snaps shut.", "Keep it just for food"]},
+  "sfx": [
+    {"sound": "knock", "at": ["tip", 0.2], "count": 4, "every": 0.12, "f": [620, 700, 660, 740], "vol": 0.1},
+    {"sound": "hiss", "at": ["act0", 0.25], "count": 4, "every": 0.6, "d": 0.45, "f": [4200, 3800, 4500, 4000], "vol": 0.06},
+    {"sound": "knock", "at": ["open", 0.1], "count": 4, "every": 0.12, "f": [900, 980, 1060, 1140], "vol": 0.2}
+  ],
+  "sources": ["https://reflectionsholidays.com.au/explore/camping-packing-hacks-internet-crap/"]
+}

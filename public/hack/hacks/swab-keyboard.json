@@ -1,0 +1,19 @@
+{
+  "name": ["KEYBOARD", "DUST TRICK"],
+  "color": "#0F8A7E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.6,
+  "tip": {"who": ["mia"], "say": "Dusty keyboard? Grab a dry cotton swab.", "caption": ["Dusty keyboard? Grab", "a dry cotton swab"]},
+  "go": {"who": ["leo"], "say": "Slide it between the keys!", "caption": ["SLIDE IT BETWEEN", "THE KEYS!"]},
+  "win": {"who": ["mia"], "say": "Look, no dust!", "caption": ["Look, no dust!"]},
+  "why": {"who": ["leo"], "say": "Skinny tips fit the gaps. Switch it off first.", "caption": ["Skinny tips fit gaps.", "Switch it off first"]},
+  "sfx": [
+    {"sound": "plop", "at": ["go", -0.3], "f": [620], "vol": 0.14},
+    {"sound": "hiss", "at": ["act0", 0.1], "d": 1.0, "f": [3200], "vol": 0.05},
+    {"sound": "hiss", "at": ["act0", 1.4], "d": 1.0, "f": [3600], "vol": 0.05},
+    {"sound": "knock", "at": ["act0", 0.2], "count": 8, "every": 0.28, "f": [980, 1100, 1040, 1180], "vol": 0.05}
+  ],
+  "sources": ["https://www.choice.com.au/home-and-living/laundry-and-cleaning/surface-cleaners/articles/best-spring-cleaning-hacks"]
+}

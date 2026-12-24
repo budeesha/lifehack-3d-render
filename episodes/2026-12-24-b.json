@@ -1,0 +1,75 @@
+{
+ "title": [
+  "SPICES IN A",
+  "PILL BOX?"
+ ],
+ "hook": {
+  "who": [
+   "mia"
+  ],
+  "say": "Spices in a pill box? Watch this!"
+ },
+ "hacks": [
+  "pill-box-spices",
+  "swab-keyboard"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "leo"
+   ],
+   "say": "Which one will you try?",
+   "caption": [
+    "Which one will",
+    "you try?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "mia"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "spiceJar",
+   "mug",
+   "plant",
+   "juiceBox",
+   "caddy"
+  ],
+  "wall": "#FFE9D2",
+  "tiles": "#8FD0C7",
+  "cabinets": "#27496D",
+  "leo_top": "#2F6FD0",
+  "leo_hat": "#C23B22",
+  "mia_top": "#8A3FA0",
+  "mia_apron": "#FFF6DC"
+ },
+ "style": {
+  "music_mood": "marimba",
+  "progression": "pop",
+  "bpm": 100,
+  "music_transpose": -1,
+  "seed": 241,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}
