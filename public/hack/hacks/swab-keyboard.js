@@ -5,9 +5,9 @@
 
   H.hacks['swab-keyboard'] = function () {
     var g = new THREE.Group(), r = K.rng(83), i, j, P = 0.155, C = 6, TILT = 0.55, GZ = [-P / 2, P / 2], TOP = 0.09;
-    var kb = new THREE.Group(); kb.rotation.x = TILT; kb.position.set(0, 0.2, 0.02); g.add(kb);
+    var kb = new THREE.Group(); kb.rotation.x = TILT; kb.position.set(0, 0.15, 0.02); g.add(kb);
     kb.add(mesh(K.roundBox(C * P + 0.07, 0.09, 3 * P + 0.07, 0.035), mat(0x22408F, 'gloss'), 0, 0.045, 0));
-    var stand = mesh(K.roundBox(0.7, 0.26, 0.06, 0.03), mat(0x22408F, 'gloss'), 0, 0.13, -0.17); g.add(stand);
+    var stand = mesh(K.roundBox(0.7, 0.2, 0.06, 0.03), mat(0x22408F, 'gloss'), 0, 0.1, -0.15); g.add(stand);
     var geo = K.roundBox(0.108, 0.07, 0.108, 0.026), white = many(geo, mat(0xF3EEE2, 'gloss'), 3 * C); kb.add(white);
     var col = new THREE.Color();
     for (j = 0; j < 3; j++) for (i = 0; i < C; i++) { white.set(j * C + i, (i - (C - 1) / 2) * P, TOP + 0.03, (j - 1) * P, 1); white.setColorAt(j * C + i, col.setHex(i === 0 && j === 0 ? 0xF0643C : i === C - 1 && j === 2 ? 0x2FB3A2 : 0xFFFFFF).convertSRGBToLinear()); }
@@ -24,8 +24,8 @@
     for (i = 0; i < 9; i++) fluff.add(ball(0.03 + r() * 0.014, mat(0xA79A86), (r() - 0.5) * 0.07, 0.005 + r() * 0.07, (r() - 0.5) * 0.07));
     var no = O.badge(false), yes = O.badge(true); g.add(no, yes);
     var c0 = Math.cos(TILT), s0 = Math.sin(TILT);
-    function world(x, y, z) { return [x, 0.2 + y * c0 - z * s0, 0.02 + y * s0 + z * c0]; }
-    return { group: g, zoom: 1.12, update: function (s, c) {
+    function world(x, y, z) { return [x, 0.15 + y * c0 - z * s0, 0.02 + y * s0 + z * c0]; }
+    return { group: g, zoom: 1.3, update: function (s, c) {
       var a0 = c.act0 + 0.1, half = (c.act1 - c.act0 - 0.3) / 2, i;
       function passed(d) { var u = d[3] ? (0.46 - d[0]) / 0.92 : (d[0] + 0.46) / 0.92; return a0 + (d[3] ? half + 0.1 : 0) + u * (half - 0.05); }
       for (i = 0; i < dp.length; i++) { var d = dp[i], w = 1 - ease(s, passed(d) - 0.03, passed(d) + 0.09); dust.set(i, d[0], TOP + 0.012 + d[2] * 0.6, d[1], d[2] * w); }
@@ -36,7 +36,7 @@
       var E = [-0.6, 0.5, 0.25];
       swab.visible = s > c.go - 0.5;
       swab.position.set(lerp(lerp(-0.95, q[0], inn), E[0], out), lerp(q[1] + (1 - inn) * 0.15, E[1], out) + sin(out * Math.PI) * 0.06, lerp(q[2], E[2], out));
-      swab.rotation.set(lerp(0.35, 0, out), 0, lerp(-0.35 + work * sin(s * 13) * 0.08, Math.PI + 0.12, out)); shadows(swab, false);
+      swab.rotation.set(lerp(0.75, 0, out), 0, lerp(-0.2 + work * sin(s * 13) * 0.08, Math.PI + 0.12, out)); shadows(swab, false);
       var got = ease(s, a0, a0 + 2 * half); fluff.visible = got > 0.02; fluff.scale.setScalar(Math.max(1e-3, 0.4 + got * 0.75));
       no.position.set(0.56, 0.5, 0.2); no.scale.setScalar(Math.max(1e-3, K.pop(s, c.tip + 0.9, 0.35) * (1 - ease(s, c.go - 0.3, c.go))));
       yes.position.set(0.56, 0.5, 0.2); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.5, 0.4)));

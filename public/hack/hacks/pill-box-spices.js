@@ -17,13 +17,13 @@
       var f = new THREE.Group(); f.position.set(X(k), 0.035, 0); f.add(mesh(K.roundBox(P - 0.03, 0.09, 0.24, 0.02), mat(SPICE[k]), 0, 0.045, 0));
       var dome = mesh(new THREE.SphereGeometry(1, 20, 12), mat(SPICE[k]), 0, 0.085, 0); dome.scale.set(0.09, 0.035, 0.11); f.add(dome); box.add(f); fills.push(f);
       var lid = new THREE.Group(); lid.position.set(X(k), 0.165, -0.14);
-      lid.add(mesh(K.roundBox(P - 0.015, 0.025, 0.29, 0.011), clear(0xDDF1FF, 0.38), 0, 0.012, 0.145), mesh(K.roundBox(0.1, 0.035, 0.045, 0.014), mat(0xFFFFFF, 'gloss'), 0, 0.012, 0.3)); box.add(lid); lids.push(lid);
+      lid.add(mesh(K.roundBox(P - 0.015, 0.025, 0.29, 0.011), clear(0xBFE3FF, 0.16), 0, 0.012, 0.145), mesh(K.roundBox(0.1, 0.035, 0.045, 0.014), mat(0xFFFFFF, 'gloss'), 0, 0.012, 0.3)); box.add(lid); lids.push(lid);
       var hold = new THREE.Group(), jar = O.spiceJar({ fill: SPICE[k], cap: 0xFFF6E8 }); jar.scale.setScalar(JS); jar.position.y = -CAP; hold.add(jar); g.add(hold); jars.push(hold);
     }
-    var N = 22, dust = many(new THREE.SphereGeometry(0.015, 8, 6), mat(0xFFFFFF), 4 * N), dp = [], col = new THREE.Color(); g.add(dust);
+    var N = 22, dust = many(new THREE.SphereGeometry(0.021, 8, 6), mat(0xFFFFFF), 4 * N), dp = [], col = new THREE.Color(); g.add(dust);
     for (i = 0; i < 4 * N; i++) { dp.push([(r() - 0.5) * 0.09, (r() - 0.5) * 0.07, r()]); dust.setColorAt(i, col.setHex(SPICE[Math.floor(i / N)]).convertSRGBToLinear()); }
     var no = O.badge(false), yes = O.badge(true); g.add(no, yes);
-    return { group: g, zoom: 1.1, update: function (s, c) {
+    return { group: g, zoom: 1.3, update: function (s, c) {
       var step = (c.act1 - c.act0 - 0.95) / 3, shown = K.pop(s, c.go - 0.45, 0.45), lift = ease(s, c.open + 0.6, c.open + 1.0) * 0.06, k, i;
       box.visible = shown > 0; box.scale.setScalar(Math.max(1e-3, shown)); box.position.set(0, 0.06 + lift, BZ);
       for (k = 0; k < 4; k++) {

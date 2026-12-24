@@ -5,9 +5,9 @@
   "setup": 1.9,
   "lead": 2.5,
   "act": 2.8,
-  "tip": {"who": ["leo"], "say": "Packing for a trip? Grab a brand-new pill organizer.", "caption": ["Going on a trip? Get a", "NEW pill organizer"]},
+  "tip": {"who": ["leo"], "say": "Packing for a trip? Grab a brand-new pill organizer.", "caption": ["Packing for a trip?", "Grab a NEW pill box"]},
   "go": {"who": ["mia"], "say": "Fill every little box!", "caption": ["FILL EVERY BOX!"]},
-  "win": {"who": ["leo"], "say": "Tiny spice kit!", "caption": ["Tiny spice kit!"]},
+  "win": {"who": ["leo"], "say": "Pocket spice kit!", "caption": ["Pocket spice kit!"]},
   "why": {"who": ["mia"], "say": "Each lid snaps shut. Keep it just for food.", "caption": ["Each lid snaps shut.", "Keep it just for food"]},
   "sfx": [
     {"sound": "knock", "at": ["tip", 0.2], "count": 4, "every": 0.12, "f": [620, 700, 660, 740], "vol": 0.1},
