@@ -1,0 +1,122 @@
+{
+  "name": [
+    "SHINY",
+    "SILVER"
+  ],
+  "color": "#5B6B8C",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 2.6,
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Dab plain white toothpaste on the dull ring.",
+    "caption": [
+      "Dab white toothpaste",
+      "on the dull ring"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Brush it gently!",
+    "caption": [
+      "BRUSH IT GENTLY"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "It sparkles!",
+    "caption": [
+      "It sparkles!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "Mild grit lifts tarnish. Skip pearls and soft gems.",
+    "caption": [
+      "Mild grit lifts tarnish",
+      "Skip pearls, soft gems"
+    ]
+  },
+  "beats": [
+    "1 MIN, RINSE"
+  ],
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        0.5
+      ],
+      "count": 7,
+      "every": 0.183,
+      "f": [
+        620,
+        680,
+        740,
+        660,
+        720,
+        780,
+        700
+      ],
+      "vol": 0.1
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        0.6
+      ],
+      "d": 1.8,
+      "f": [
+        3600
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.7
+      ],
+      "count": 5,
+      "every": 0.33,
+      "d": 0.15,
+      "f": [
+        1100,
+        1250,
+        1100,
+        1250,
+        1100
+      ],
+      "vol": 0.04
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "count": 3,
+      "every": 0.12,
+      "d": 0.25,
+      "f": [
+        84,
+        88,
+        91
+      ],
+      "vol": 0.08
+    }
+  ],
+  "sources": [
+    "https://clutterbug.me/2020/11/9-weird-cleaning-hacks-that-actually-work-and-1-epic-fail.html"
+  ]
+}

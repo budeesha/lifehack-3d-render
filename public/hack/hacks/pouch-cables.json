@@ -1,0 +1,101 @@
+{
+  "name": [
+    "TRAVEL",
+    "CORDS"
+  ],
+  "color": "#2E8C6E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 2.6,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Wind up each cord and give it its own loop.",
+    "caption": [
+      "Wind up each cord,",
+      "give it its own loop"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Tuck them in!",
+    "caption": [
+      "TUCK THEM IN!"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "No more knots!",
+    "caption": [
+      "No more knots!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "Separate loops stop cords from twisting together.",
+    "caption": [
+      "Separate loops stop",
+      "cords from twisting"
+    ]
+  },
+  "sfx": [
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.4
+      ],
+      "count": 3,
+      "every": 0.78,
+      "f": [
+        420,
+        470,
+        520
+      ],
+      "vol": 0.12
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.1
+      ],
+      "count": 3,
+      "every": 0.78,
+      "d": 0.18,
+      "f": [
+        700,
+        800,
+        900
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "count": 3,
+      "every": 0.12,
+      "d": 0.25,
+      "f": [
+        79,
+        83,
+        86
+      ],
+      "vol": 0.08
+    }
+  ],
+  "sources": [
+    "https://www.cathaypacific.com/cx/en_CN/inspiration/shopping/travel-packing-hacks-suitcase.html"
+  ]
+}

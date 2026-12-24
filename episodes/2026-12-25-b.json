@@ -1,0 +1,75 @@
+{
+ "title": [
+  "DULL SILVER?",
+  "CORD KNOTS?"
+ ],
+ "hook": {
+  "who": [
+   "mia"
+  ],
+  "say": "Dull rings and messy cords? Watch!"
+ },
+ "hacks": [
+  "toothpaste-silver",
+  "pouch-cables"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "leo"
+   ],
+   "say": "Silver or cords, which one first?",
+   "caption": [
+    "Silver or cords?",
+    "Which one first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "mia"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "toothpasteTube",
+   "binderClip",
+   "plant",
+   "mug",
+   "giftBox"
+  ],
+  "wall": "#E3F1F7",
+  "tiles": "#E86A6A",
+  "cabinets": "#4B3A6B",
+  "leo_top": "#1F8A5B",
+  "leo_hat": "#F2B134",
+  "mia_top": "#D9467A",
+  "mia_apron": "#FFFFFF"
+ },
+ "style": {
+  "music_mood": "lofi",
+  "progression": "chill",
+  "bpm": 104,
+  "music_transpose": 2,
+  "seed": 513,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}
