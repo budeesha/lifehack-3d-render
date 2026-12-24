@@ -1,0 +1,7 @@
+test/
+t2/
+t3/
+*.log
+mix.wav
+frames/
+__pycache__/
