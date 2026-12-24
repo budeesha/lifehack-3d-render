@@ -1,0 +1,109 @@
+{
+  "name": [
+    "CLEAN GLASS",
+    "STOVETOP"
+  ],
+  "color": "#2C7A8C",
+  "order": "go_first",
+  "setup": 2.5,
+  "lead": 3.1,
+  "act": 2.4,
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Burnt rings? Sprinkle on baking soda.",
+    "caption": [
+      "Burnt rings? Sprinkle",
+      "on baking soda"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Scrub with a damp sponge!",
+    "caption": [
+      "SCRUB WITH A",
+      "DAMP SPONGE!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "Spotless!",
+    "caption": [
+      "Spotless!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "Soda scrubs gently. Only clean a cool stove!",
+    "caption": [
+      "Soda scrubs gently.",
+      "Wait till it's cool!"
+    ]
+  },
+  "sfx": [
+    {
+      "sound": "hiss",
+      "at": [
+        "tip",
+        0.95
+      ],
+      "f": [
+        3200
+      ],
+      "vol": 0.05,
+      "d": 0.9
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        0.05
+      ],
+      "f": [
+        380
+      ],
+      "vol": 0.18
+    },
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.25
+      ],
+      "f": [
+        700,
+        820
+      ],
+      "vol": 0.05,
+      "d": 0.25,
+      "count": 4,
+      "every": 0.48
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "f": [
+        84,
+        88,
+        91
+      ],
+      "vol": 0.08,
+      "d": 0.25,
+      "count": 3,
+      "every": 0.15
+    }
+  ],
+  "sources": [
+    "https://clutterbug.me/2020/11/9-weird-cleaning-hacks-that-actually-work-and-1-epic-fail.html"
+  ]
+}

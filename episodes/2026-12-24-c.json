@@ -1,0 +1,75 @@
+{
+ "title": [
+  "BURNT STOVE?",
+  "STALE NUTS?"
+ ],
+ "hook": {
+  "who": [
+   "leo"
+  ],
+  "say": "Quick fixes for your stove and snacks!"
+ },
+ "hacks": [
+  "stovetop-soda",
+  "freezer-nuts"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "mia"
+   ],
+   "say": "Stove or nuts, which will you try first?",
+   "caption": [
+    "Stove or nuts? Which",
+    "will you try first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "leo"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "sodaBox",
+   "sponge",
+   "jar",
+   "snackBag",
+   "bowl"
+  ],
+  "wall": "#ECE4F6",
+  "tiles": "#F2A65A",
+  "cabinets": "#2E5E4E",
+  "leo_top": "#C8352E",
+  "leo_hat": "#1F4E9A",
+  "mia_top": "#E0A21B",
+  "mia_apron": "#F5FBFF"
+ },
+ "style": {
+  "music_mood": "pluck",
+  "progression": "jazzy",
+  "bpm": 92,
+  "music_transpose": -2,
+  "seed": 377,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}

@@ -16,6 +16,7 @@
 | 2026-12-23-c | honey-oil-cup, tongs-lemon, towel-board-grip, sudoku-pack, wine-stain |
 | 2026-12-23-b | lotion-cash, foil-scrub, ricer-spinach, lettuce-puff, egg-pinhole |
 | 2026-12-24-b | pill-box-spices, swab-keyboard |
+| 2026-12-24-c | stovetop-soda, freezer-nuts |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
