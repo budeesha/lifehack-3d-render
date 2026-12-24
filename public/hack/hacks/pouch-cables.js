@@ -21,8 +21,8 @@
     });
     // the knotted tangle: three cable loops wound through each other
     var knot = COL.map(function (c, k) {
-      var pts = [], j; for (j = 0; j < 9; j++) { var a = j / 9 * Math.PI * 2 + k; pts.push(V(cos(a) * (0.1 + r() * 0.07), 0.08 + r() * 0.12, sin(a) * (0.08 + r() * 0.06))); }
-      var m = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 80, 0.022, 8, true), mat(c, 'gloss')); g.add(m); return m;
+      var pts = [], j; for (j = 0; j < 9; j++) { var a = j / 9 * Math.PI * 2 + k; pts.push(V(cos(a) * (0.15 + r() * 0.1), 0.04 + r() * 0.22, sin(a) * (0.1 + r() * 0.07))); }
+      var m = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 80, 0.027, 8, true), mat(c, 'gloss')); g.add(m); return m;
     });
     // neat coils, each with its plug
     var coils = COL.map(function (c) {
