@@ -1,0 +1,123 @@
+{
+  "name": [
+    "FREEZE",
+    "YOUR NUTS"
+  ],
+  "color": "#8E5A2E",
+  "order": "go_first",
+  "setup": 2.6,
+  "lead": 3.3,
+  "act": 2.6,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Stale nuts? Pour them into a glass jar.",
+    "caption": [
+      "Stale nuts? Pour them",
+      "into a glass jar"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Now freeze the jar!",
+    "caption": [
+      "NOW FREEZE",
+      "THE JAR!"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "Still crunchy!",
+    "caption": [
+      "Still crunchy!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "Cold keeps the oils in nuts from going bad.",
+    "caption": [
+      "Cold keeps nut oils",
+      "from going bad"
+    ]
+  },
+  "beats": [
+    "1 MONTH",
+    "3 MONTHS"
+  ],
+  "sfx": [
+    {
+      "sound": "plop",
+      "at": [
+        "tip",
+        0.9
+      ],
+      "f": [
+        620,
+        700,
+        560,
+        660
+      ],
+      "vol": 0.08,
+      "count": 7,
+      "every": 0.12
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "tip",
+        2.35
+      ],
+      "f": [
+        520
+      ],
+      "vol": 0.16
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.3
+      ],
+      "f": [
+        260
+      ],
+      "vol": 0.28
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        0.5
+      ],
+      "f": [
+        3000
+      ],
+      "vol": 0.04,
+      "d": 1.4
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "open",
+        0.8
+      ],
+      "f": [
+        900,
+        760
+      ],
+      "vol": 0.12,
+      "count": 2,
+      "every": 0.12
+    }
+  ],
+  "sources": [
+    "https://www.youtube.com/watch?v=_pND7bpqpWY"
+  ]
+}
