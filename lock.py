@@ -174,7 +174,7 @@ def state(t):
     wig = T['bad_turn']; s['turn'] = 0
     if wig < t < wig + 1.0: s['turn'] = 2.6 * abs(math.sin((t - wig) * math.pi * 3))
     s['turn'] += 90 * ease(t, T['turn'], T['turn'] + 1.2)
-    s['balls'] = ease(t, T['turn'] + .95, T['turn'] + 1.25)
+    s['balls'] = ease(t, T['balls'], T['balls'] + .45)
     s['pop'] = spring_out(t, T['pop']); s['swing'] = ease(t, T['pop'] + .45, T['pop'] + 1.5)
     s['aligned'] = t >= gi + 2.5 and t < T['turn'] + .3; s['stuck'] = wig - .1 < t < wig + 1.1
     s['line'] = s['aligned'] or s['stuck']

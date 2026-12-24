@@ -21,7 +21,7 @@ at = {'hook': .15}; at['pins'] = max(3.1, at['hook'] + L['hook'] + .35)
 T = {'slice': 1.5}
 at['bad'] = at['pins'] + L['pins'] + .45; T['bad_in'] = at['bad'] - .5; T['bad_turn'] = T['bad_in'] + 1.75; T['bad_out'] = max(T['bad_turn'] + 1.2, at['bad'] + L['bad'] + .1)
 T['good_in'] = T['bad_out'] + .85; at['good'] = T['good_in'] + .35; T['turn'] = max(T['good_in'] + 3.1, at['good'] + L['good'] + .35)
-at['turn'] = T['turn'] - .1; at['pop'] = at['turn'] + L['turn'] + .2; T['pop'] = max(T['turn'] + 1.5, at['pop'] + L['pop'] * .66); T['end'] = round(max(T['pop'] + 2.4, at['pop'] + L['pop'] + .7), 2)
+at['turn'] = T['turn'] - .1; at['pop'] = at['turn'] + L['turn'] + .2; T['pop'] = max(T['turn'] + 1.5, at['pop'] + L['pop'] * .66); T['balls'] = max(T['turn'] + 1.25, at['pop'] + .55); T['end'] = round(max(T['pop'] + 2.4, at['pop'] + L['pop'] + .7), 2)
 T['camera'] = [[0, 'wide', 1], [T['slice'], 'inside', 1.4], [at['pins'] - .1, 'pins', 1.2], [T['bad_in'] - .3, 'low', .9], [T['bad_in'] + 1.0, 'pins', .8],
                [T['bad_out'] + .1, 'low', .8], [T['good_in'] + 1.1, 'gap', 1.2], [T['turn'] - .35, 'turn', .8], [T['pop'] - .15, 'end', .8]]
 T['captions'] = []
@@ -53,7 +53,7 @@ for i, t in enumerate(passes(T['good_in'], 2.6)): put(fx, t, click(1 + .07 * i),
 put(fx, T['good_in'] + 2.5, ring([1318, 1976, 2637], .9, 6), .10)
 for i in range(3): put(fx, T['bad_turn'] + .10 + i / 3, thud(), .34)
 put(fx, T['bad_out'], slide(.6), .10)
-put(fx, T['turn'] + .1, slide(1.0, 700, 3500), .12); put(fx, T['turn'] + 1.15, click(.6), .4); put(fx, T['turn'] + 1.22, click(.7), .3)
+put(fx, T['turn'] + .1, slide(1.0, 700, 3500), .12); put(fx, T['turn'] + 1.15, click(.6), .3); put(fx, T['balls'] + .4, click(.8), .45); put(fx, T['balls'] + .47, click(.7), .35)
 put(fx, T['pop'], thud(), .6); put(fx, T['pop'], ring([1180, 1870, 2960, 4210], 1.3, 5), .16); put(fx, T['pop'], click(.55), .5)
 beat = 60 / 96; notes = [[57, 64, 69, 72], [53, 60, 65, 69], [48, 55, 64, 67], [55, 62, 67, 71]]; t0 = 0; b = 0
 while t0 < T['end']:
