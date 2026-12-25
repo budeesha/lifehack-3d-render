@@ -6,15 +6,17 @@
   H.hacks['blot-not-rub'] = function () {
     var g = new THREE.Group(), i, CY = 0.16, XL = -0.24, XR = 0.24, STAIN = 0x5A1460;
     // plump sofa cushion with piping
-    g.add(mesh(K.roundBox(1.0, CY, 0.56, 0.055), mat(0xE0A82E), 0, CY / 2, 0));
-    [-0.36, 0, 0.36].forEach(function (x) { g.add(mesh(new THREE.SphereGeometry(0.022, 12, 10), mat(0xB07A12, 'gloss'), x, CY + 0.004, -0.17)); });
+    g.add(mesh(K.roundBox(1.0, CY, 0.56, 0.07), mat(0xE0A82E), 0, CY / 2, 0));
+    g.add(mesh(K.roundBox(1.16, 0.4, 0.16, 0.07), mat(0xC98F1C), 0, 0.2, -0.33));
+    [-0.56, 0.56].forEach(function (x) { g.add(mesh(K.roundBox(0.14, 0.28, 0.62, 0.065), mat(0xC98F1C), x, 0.14, -0.03)); });
+    [-0.36, 0, 0.36].forEach(function (x) { g.add(mesh(new THREE.SphereGeometry(0.022, 12, 10), mat(0xB07A12, 'gloss'), x, 0.3, -0.245)); });
     // the two grape-juice spills
-    var smL = mat(STAIN).clone(), smR = mat(STAIN).clone(), PALE = new THREE.Color(0xE7B868), DARK = new THREE.Color(STAIN);
+    var smL = mat(STAIN).clone(), smR = mat(STAIN).clone(), PALE = mat(0xE0A82E).color.clone(), DARK = mat(STAIN).color.clone();
     var stL = mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.008, 28), smL, XL, CY + 0.003, 0.02); g.add(stL);
     var stR = mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.008, 28), smR, XR, CY + 0.003, 0.02); g.add(stR);
     var smear = many(new THREE.CylinderGeometry(0.05, 0.05, 0.008, 16), smL, 6); g.add(smear);
     var drops = [XL, XR].map(function () { var d = K.ball(0.045, mat(STAIN, 'gloss')); g.add(d); return d; });
-    var juice = O.juiceBox({ color: 0x7B2D8E }); juice.scale.setScalar(1.1); juice.position.set(0.02, CY, -0.18); g.add(juice);
+    var juice = O.juiceBox({ color: 0x7B2D8E }); juice.scale.setScalar(1.1); juice.position.set(0.0, CY, -0.15); g.add(juice);
     // left: a rag rubbed sideways. right: a folded cloth pressed straight down
     function cloth(col, stripe) { var q = new THREE.Group(); q.add(mesh(K.roundBox(0.2, 0.06, 0.15, 0.025), mat(col), 0, 0.03, 0)); q.add(mesh(K.roundBox(0.2, 0.012, 0.03, 0.006), mat(stripe), 0, 0.062, 0.03)); g.add(q); return q; }
     var rag = cloth(0xF6F3EC, 0xD8402E), blot = cloth(0x2F6FD0, 0xFFFFFF);

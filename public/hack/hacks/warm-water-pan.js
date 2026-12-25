@@ -5,7 +5,7 @@
 
   H.hacks['warm-water-pan'] = function () {
     var g = new THREE.Group(), r = K.rng(77), i, N = 13, NB = 14, TH = 0.32, BD = 0.78, BH = 0.09, KP = 1.3, FL = 0.03, WY = 0.075;
-    var COLD = new THREE.Color(0x3C3F46), HOT = new THREE.Color(0xFF2A10);
+    var COLD = mat(0x3C3F46).color.clone(), HOT = mat(0xFF2A10).color.clone();
     // a little hot plate, tilted toward the camera on a back block so the pan floor shows
     var tilt = new THREE.Group(); tilt.position.set(0, 0, BD / 2); tilt.rotation.x = TH; g.add(tilt);
     var top = new THREE.Group(); top.position.set(0, 0, -BD / 2); tilt.add(top);
@@ -22,7 +22,7 @@
     var fp = O.fryPan(); fp.scale.setScalar(KP); pan.add(fp); fp.children[0].material = mat(0xB4BFCB, 'metal');
     // burnt bits stuck to the floor, later floating
     var sg = new THREE.SphereGeometry(1, 14, 8); sg.scale(1, 0.32, 1);
-    var bitM = mat(0x2A1A10).clone(), bits = many(sg, bitM, N), BURN = new THREE.Color(0x2A1A10), SOFT = new THREE.Color(0x7A4A28), bp = []; bits.castShadow = false; pan.add(bits);
+    var bitM = mat(0x2A1A10).clone(), bits = many(sg, bitM, N), BURN = mat(0x2A1A10).color.clone(), SOFT = mat(0x8A5530).color.clone(), bp = []; bits.castShadow = false; pan.add(bits);
     for (i = 0; i < N; i++) { var a = i * 2.39 + r() * 0.5, d = 0.03 + r() * 0.18; bp.push({ x: cos(a) * d, z: sin(a) * d * 0.9, k: 0.04 + r() * 0.03, fx: cos(a) * 0.235, fz: sin(a) * 0.2, t: r() }); }
     // water
     var water = mesh(new THREE.CylinderGeometry(0.27, 0.25, 1, 36), K.clear(0x7FC8EE, 0.5), 0, 0, 0); water.castShadow = false; pan.add(water);
