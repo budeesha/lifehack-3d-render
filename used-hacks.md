@@ -18,6 +18,7 @@
 | 2026-12-24-b | pill-box-spices, swab-keyboard |
 | 2026-12-24-c | stovetop-soda, freezer-nuts |
 | 2026-12-25-b | toothpaste-silver, pouch-cables |
+| 2026-12-25-c | cola-drain, dryer-drawer |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
