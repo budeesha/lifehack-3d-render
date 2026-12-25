@@ -1,0 +1,18 @@
+{
+  "name": ["BLOT THE", "SPILL"],
+  "color": "#7B2D8E",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 3.6,
+  "tip": {"who": ["leo"], "say": "Juice on the couch? Don't scrub it.", "caption": ["Juice on the couch?", "Don't scrub it"]},
+  "go": {"who": ["mia"], "say": "Press and lift!", "caption": ["PRESS AND LIFT!"]},
+  "win": {"who": ["leo"], "say": "Barely a spot!", "caption": ["Barely a spot!"]},
+  "why": {"who": ["mia"], "say": "Blotting pulls it up. Scrubbing pushes it deeper.", "caption": ["Blotting pulls it up", "Scrubbing spreads it"]},
+  "sfx": [
+    {"sound": "plop", "at": ["tip", 0.45], "count": 2, "every": 0.3, "f": [520, 460], "vol": 0.14},
+    {"sound": "squeak", "at": ["act0", 0.1], "count": 6, "every": 0.24, "d": 0.14, "f": [880, 990], "vol": 0.04},
+    {"sound": "knock", "at": ["act0", 2.15], "count": 3, "every": 0.47, "f": [300, 320, 340], "vol": 0.16}
+  ],
+  "sources": ["https://www.moziwash.com/blogs/mozi-wash/15-laundry-hacks-that-work-tested-by-real-people"]
+}
