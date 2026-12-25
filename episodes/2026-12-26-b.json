@@ -1,0 +1,75 @@
+{
+ "title": [
+  "BURNT PAN?",
+  "COUCH SPILL?"
+ ],
+ "hook": {
+  "who": [
+   "leo"
+  ],
+  "say": "Your burnt pan just needs water!"
+ },
+ "hacks": [
+  "warm-water-pan",
+  "blot-not-rub"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "leo"
+   ],
+   "say": "Pan or couch, which one first?",
+   "caption": [
+    "Pan or couch?",
+    "Which one first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "mia"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "fryPan",
+   "measuringCup",
+   "juiceBox",
+   "sponge",
+   "steelPot"
+  ],
+  "wall": "#F1ECF8",
+  "tiles": "#5FB3A1",
+  "cabinets": "#2E4A62",
+  "leo_top": "#E07A1F",
+  "leo_hat": "#2E9E6A",
+  "mia_top": "#C2185B",
+  "mia_apron": "#FFF8E1"
+ },
+ "style": {
+  "music_mood": "marimba",
+  "progression": "jazzy",
+  "bpm": 96,
+  "music_transpose": 1,
+  "seed": 266,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}

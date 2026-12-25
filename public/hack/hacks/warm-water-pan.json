@@ -1,0 +1,20 @@
+{
+  "name": ["BURNT PAN", "LIFT-OFF"],
+  "color": "#C4572A",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 3.2,
+  "tip": {"who": ["mia"], "say": "Burnt pan? Pour in some plain water.", "caption": ["Burnt pan? Pour in", "some plain water"]},
+  "go": {"who": ["leo"], "say": "Warm it two minutes!", "caption": ["WARM IT", "TWO MINUTES!"]},
+  "beats": ["1 MIN", "2 MIN"],
+  "win": {"who": ["mia"], "say": "It floats right off!", "caption": ["It floats right off!"]},
+  "why": {"who": ["leo"], "say": "Warm water softens the crust. Use a plastic spatula.", "caption": ["Warm water softens it", "Use a plastic spatula"]},
+  "sfx": [
+    {"sound": "hiss", "at": ["tip", 0.9], "d": 0.9, "f": [1800], "vol": 0.05},
+    {"sound": "knock", "at": ["go", 0.3], "f": [420], "vol": 0.18},
+    {"sound": "plop", "at": ["act0", 0.3], "until": ["act1", 0], "every": 0.3, "f": [700, 820, 760, 900], "vol": 0.06},
+    {"sound": "squeak", "at": ["act0", 1.7], "count": 3, "every": 0.45, "d": 0.15, "f": [700, 820, 700], "vol": 0.04}
+  ],
+  "sources": ["https://www.beautythroughimperfection.com/kitchen-life-hacks/"]
+}
