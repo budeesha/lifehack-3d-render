@@ -1,0 +1,96 @@
+{
+  "name": [
+    "MUSTY",
+    "DRAWER"
+  ],
+  "color": "#8A4FB8",
+  "order": "go_first",
+  "setup": 2.3,
+  "lead": 2.8,
+  "act": 2.4,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Musty drawer? Tuck in a dryer sheet.",
+    "caption": [
+      "Musty drawer? Tuck",
+      "in a dryer sheet"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Close it up!",
+    "caption": [
+      "CLOSE IT UP!"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "So fresh!",
+    "caption": [
+      "So fresh!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "The sheet slowly gives off a light scent.",
+    "caption": [
+      "The sheet slowly gives",
+      "off a light scent"
+    ]
+  },
+  "beats": [
+    "LATER..."
+  ],
+  "sfx": [
+    {
+      "sound": "squeak",
+      "at": [
+        "tip",
+        1.0
+      ],
+      "f": [
+        1400
+      ],
+      "vol": 0.06,
+      "d": 0.3
+    },
+    {
+      "sound": "knock",
+      "at": [
+        "act0",
+        0.4
+      ],
+      "f": [
+        300
+      ],
+      "vol": 0.26
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "f": [
+        79,
+        83,
+        86
+      ],
+      "vol": 0.12,
+      "count": 3,
+      "every": 0.12,
+      "d": 0.25
+    }
+  ],
+  "sources": [
+    "https://theorganisedhousewife.com.au/cleaning/best-home-hacks-from-my-readers/"
+  ]
+}
