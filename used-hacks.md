@@ -19,6 +19,7 @@
 | 2026-12-24-c | stovetop-soda, freezer-nuts |
 | 2026-12-25-b | toothpaste-silver, pouch-cables |
 | 2026-12-25-c | cola-drain, dryer-drawer |
+| 2026-12-26-b | warm-water-pan, blot-not-rub |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
