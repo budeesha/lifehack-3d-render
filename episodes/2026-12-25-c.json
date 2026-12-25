@@ -1,0 +1,75 @@
+{
+ "title": [
+  "SLOW DRAIN?",
+  "MUSTY SMELL?"
+ ],
+ "hook": {
+  "who": [
+   "leo"
+  ],
+  "say": "Leftover soda can help your sink?"
+ },
+ "hacks": [
+  "cola-drain",
+  "dryer-drawer"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "mia"
+   ],
+   "say": "Sink or drawer, which one first?",
+   "caption": [
+    "Sink or drawer?",
+    "Which one first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "leo"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "waterBottle",
+   "dryerSheet",
+   "sponge",
+   "shirtRoll",
+   "jar"
+  ],
+  "wall": "#FFF1E0",
+  "tiles": "#F4C95D",
+  "cabinets": "#8C3B2E",
+  "leo_top": "#2B59C3",
+  "leo_hat": "#E94F37",
+  "mia_top": "#6A3FB5",
+  "mia_apron": "#FFE9D6"
+ },
+ "style": {
+  "music_mood": "piano",
+  "progression": "pop",
+  "bpm": 108,
+  "music_transpose": -1,
+  "seed": 731,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}

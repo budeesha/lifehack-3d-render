@@ -1,0 +1,15 @@
+{
+  "name": ["SLOW", "SINK DRAIN"],
+  "color": "#B23A2E",
+  "order": "go_first",
+  "setup": 2.6,
+  "lead": 3.1,
+  "act": 2.8,
+  "tip": {"who": ["mia"], "say": "Slow sink? Pour in leftover flat cola.", "caption": ["Slow sink? Pour in", "leftover flat cola"]},
+  "go": {"who": ["leo"], "say": "Wait, then rinse!", "caption": ["WAIT, THEN RINSE!"]},
+  "win": {"who": ["leo"], "say": "It drains!", "caption": ["It drains!"]},
+  "why": {"who": ["mia"], "say": "Cola's mild acid helps loosen greasy buildup.", "caption": ["Mild acid helps", "loosen greasy buildup"]},
+  "beats": ["15 MIN", "RINSE"],
+  "sfx": [{"sound": "hiss", "at": ["tip", 1.15], "f": [2600], "vol": 0.06, "d": 1.2}, {"sound": "plop", "at": ["tip", 1.3], "f": [260, 320], "vol": 0.14, "count": 3, "every": 0.35}, {"sound": "squeak", "at": ["act0", 1.1], "f": [900], "vol": 0.08, "d": 0.2}, {"sound": "hiss", "at": ["act0", 1.25], "f": [1500], "vol": 0.07, "d": 1.4}, {"sound": "plop", "at": ["act1", 0.0], "f": [180], "vol": 0.25}],
+  "sources": ["https://www.beautythroughimperfection.com/kitchen-life-hacks/"]
+}
