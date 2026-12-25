@@ -5,7 +5,7 @@
 
   H.hacks['warm-water-pan'] = function () {
     var g = new THREE.Group(), r = K.rng(77), i, N = 13, NB = 14, TH = 0.32, BD = 0.78, BH = 0.09, KP = 1.3, FL = 0.03, WY = 0.075;
-    var COLD = new THREE.Color(0x3C3F46), HOT = new THREE.Color(0xFF3B1F);
+    var COLD = new THREE.Color(0x3C3F46), HOT = new THREE.Color(0xFF2A10);
     // a little hot plate, tilted toward the camera on a back block so the pan floor shows
     var tilt = new THREE.Group(); tilt.position.set(0, 0, BD / 2); tilt.rotation.x = TH; g.add(tilt);
     var top = new THREE.Group(); top.position.set(0, 0, -BD / 2); tilt.add(top);
@@ -22,8 +22,8 @@
     var fp = O.fryPan(); fp.scale.setScalar(KP); pan.add(fp); fp.children[0].material = mat(0xB4BFCB, 'metal');
     // burnt bits stuck to the floor, later floating
     var sg = new THREE.SphereGeometry(1, 14, 8); sg.scale(1, 0.32, 1);
-    var bits = many(sg, mat(0x2A1A10), N), bp = []; bits.castShadow = false; pan.add(bits);
-    for (i = 0; i < N; i++) { var a = i * 2.39 + r() * 0.5, d = 0.03 + r() * 0.18; bp.push({ x: cos(a) * d, z: sin(a) * d * 0.9, k: 0.04 + r() * 0.03, fx: cos(a) * (0.12 + r() * 0.1), fz: sin(a) * (0.1 + r() * 0.08), t: r() }); }
+    var bitM = mat(0x2A1A10).clone(), bits = many(sg, bitM, N), BURN = new THREE.Color(0x2A1A10), SOFT = new THREE.Color(0x7A4A28), bp = []; bits.castShadow = false; pan.add(bits);
+    for (i = 0; i < N; i++) { var a = i * 2.39 + r() * 0.5, d = 0.03 + r() * 0.18; bp.push({ x: cos(a) * d, z: sin(a) * d * 0.9, k: 0.04 + r() * 0.03, fx: cos(a) * 0.235, fz: sin(a) * 0.2, t: r() }); }
     // water
     var water = mesh(new THREE.CylinderGeometry(0.27, 0.25, 1, 36), K.clear(0x7FC8EE, 0.5), 0, 0, 0); water.castShadow = false; pan.add(water);
     var bub = many(new THREE.SphereGeometry(1, 10, 8), K.clear(0xFFFFFF, 0.75), NB), bq = []; pan.add(bub);
@@ -40,12 +40,12 @@
     var yes = O.badge(true); g.add(yes);
     var c0 = Math.cos(TH), s0 = Math.sin(TH), PY = BH + 0.012;
     function toW(lx, ly, lz) { var y = PY + ly, z = lz - BD / 2; return [-0.05 + lx, y * c0 - z * s0, BD / 2 + y * s0 + z * c0]; }
-    return { group: g, zoom: 1.0, update: function (s, c) {
+    return { group: g, zoom: 1.15, update: function (s, c) {
       var L = c.act1 - c.act0;
       // pour: the cup comes in after the tip, tips, then leaves
       var cin = ease(s, c.tip + 0.2, c.tip + 0.7) * (1 - ease(s, c.go + 0.2, c.go + 0.7)), tip = ease(s, c.tip + 0.6, c.tip + 0.95) * (1 - ease(s, c.go - 0.1, c.go + 0.2));
       var lipW = toW(0.03, 0.02, 0);
-      cup.visible = cin > 0.001; cup.position.set(lerp(0.75, 0.3, cin), lerp(0, 0.3, cin), lerp(0.2, lipW[2], cin)); cup.rotation.z = tip * 1.5; shadows(cup, cin < 0.05);
+      cup.visible = cin > 0.001; cup.position.set(lerp(0.62, 0.3, cin), lerp(0, 0.3, cin), lerp(-0.3, lipW[2], cin)); cup.rotation.z = tip * 1.5; shadows(cup, cin < 0.05);
       var fill = ease(s, c.tip + 0.85, c.go - 0.05);
       stream.visible = tip > 0.9 && fill < 1;
       var sy = cup.position.y + 0.12; stream.position.set(0.16, (sy + lipW[1]) / 2, lipW[2]); stream.scale.set(1, Math.max(0.01, sy - lipW[1]), 1);
@@ -63,8 +63,9 @@
       spat.visible = sIn > 0.001; spat.position.set(lerp(0.5, sx, sIn), FL + (1 - sIn) * 0.35, lerp(0.15, sz, sIn)); spat.rotation.y = sin(ang) * 0.3; shadows(spat, false);
       for (i = 0; i < N; i++) {
         var P = bp[i], t0 = c.act0 + (0.5 + 0.42 * (i / N)) * L, f = ease(s, t0, t0 + 0.5), dr = ease(s, t0 + 0.4, c.why + 0.5);
-        bits.set(i, lerp(P.x, P.x + P.fx * 0.6, dr), lerp(FL, surf - 0.004, f) + 0.004 * sin(s * 3 + i) * f, lerp(P.z, P.z + P.fz * 0.6, dr), P.k * (1 - 0.25 * f));
+        bits.set(i, lerp(P.x, P.fx, dr), lerp(FL, surf - 0.004, f) + 0.004 * sin(s * 3 + i) * f, lerp(P.z, P.fz, dr), P.k * (1 - 0.35 * f));
       }
+      bitM.color.copy(BURN).lerp(SOFT, ease(s, c.act0 + 0.6 * L, c.open));
       stars.forEach(function (q, n) { var p = toW(n ? 0.12 : -0.12, 0.08, n ? 0.06 : -0.06); q.position.set(p[0], p[1] + 0.05, p[2] + 0.1); var w = K.pop(s, c.open + 0.1 + n * 0.2, 0.35) * (1 - ease(s, c.why + 0.6, c.why + 1)); q.scale.setScalar(Math.max(1e-3, w * (0.8 + 0.2 * sin(s * 9 + n)))); });
       yes.position.set(0.47, 0.42, 0.32); yes.scale.setScalar(Math.max(1e-3, K.pop(s, c.win + 0.45, 0.4)));
     } };
