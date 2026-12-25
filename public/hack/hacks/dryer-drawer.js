@@ -36,9 +36,9 @@
       shell.position.x = (s > c.act0 + 0.4 && s < c.open - 0.35) ? sin(s * 30) * 0.003 : 0;
       // sheet floats in from the left and settles on top of the clothes
       var fly = ease(s, c.tip + 1.0, c.tip + 1.8), sx = lerp(-0.6, 0.0, fly), sy = lerp(0.2, 0.35, fly) + sin(fly * Math.PI) * 0.3, sz = lerp(0.3, -0.1 + OUT + 0.0, fly);
-      if (fly >= 1) { sx = 0.0; sy = 0.24 + 0.1 + 0.005; sz = -0.1 + drawer.position.z - 0.02; }
+      if (fly >= 1) { sx = 0.0; sy = 0.24 + 0.1 + 0.002; sz = -0.1 + drawer.position.z - 0.02; }
       sheet.position.set(sx, sy, sz); sheet.rotation.set(0, 0, sin(fly * Math.PI) * 0.6 - (1 - fly) * 0.3); sheet.visible = s > c.tip + 0.4;
-      sheet.scale.setScalar(Math.max(1e-3, 1.25 * K.pop(s, c.tip + 0.4, 0.35))); shadows(sheet, fly >= 1);
+      sheet.scale.setScalar(Math.max(1e-3, 1.7 * K.pop(s, c.tip + 0.4, 0.35))); shadows(sheet, fly >= 1);
       var bad = (1 - ease(s, c.tip + 1.6, c.act0 + 0.2)) * K.pop(s, c.start + 0.1, 0.4);
       puffs(stink, s, Math.max(0, bad), 0.4, 0.06);
       var good = ease(s, c.open - 0.1, c.open + 0.3);
