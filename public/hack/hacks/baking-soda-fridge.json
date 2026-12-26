@@ -1,0 +1,18 @@
+{
+  "name": ["FRESH FRIDGE", "SHELVES"],
+  "color": "#2A9D8F",
+  "order": "go_first",
+  "setup": 1.8,
+  "lead": 2.4,
+  "act": 3.6,
+  "tip": {"who": ["leo"], "say": "Sticky, smelly fridge shelf? Use baking soda water.", "caption": ["Sticky fridge shelf?", "Baking soda water"]},
+  "go": {"who": ["mia"], "say": "Dip and wipe!", "caption": ["DIP AND WIPE!"]},
+  "win": {"who": ["leo"], "say": "Fresh and clean!", "caption": ["Fresh and clean!"]},
+  "why": {"who": ["mia"], "say": "Baking soda scrubs gently and soaks up odors.", "caption": ["Gentle scrub that", "soaks up odors"]},
+  "sfx": [
+    {"sound": "plop", "at": ["act0", 0.55], "count": 1, "f": [340], "vol": 0.16},
+    {"sound": "squeak", "at": ["act0", 1.25], "count": 6, "every": 0.32, "d": 0.16, "f": [900, 1020], "vol": 0.045},
+    {"sound": "bell", "at": ["open", 0.05], "count": 1, "f": [1320], "vol": 0.08}
+  ],
+  "sources": ["https://www.beautythroughimperfection.com/kitchen-life-hacks/"]
+}

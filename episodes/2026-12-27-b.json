@@ -1,0 +1,75 @@
+{
+ "title": [
+  "FADED DARKS?",
+  "FRIDGE ODOR?"
+ ],
+ "hook": {
+  "who": [
+   "mia"
+  ],
+  "say": "Faded darks and smelly fridges? Watch this!"
+ },
+ "hacks": [
+  "inside-out-darks",
+  "baking-soda-fridge"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "leo"
+   ],
+   "say": "Laundry or fridge, which one first?",
+   "caption": [
+    "Laundry or fridge?",
+    "Which one first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "mia"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "sponge",
+   "bowl",
+   "shirtRoll",
+   "jar",
+   "plant"
+  ],
+  "wall": "#FBEFE3",
+  "tiles": "#E9A23B",
+  "cabinets": "#3D5A40",
+  "leo_top": "#C0392B",
+  "leo_hat": "#F2C14E",
+  "mia_top": "#6A4C93",
+  "mia_apron": "#FFFFFF"
+ },
+ "style": {
+  "music_mood": "piano",
+  "progression": "pop",
+  "bpm": 102,
+  "music_transpose": -2,
+  "seed": 1227,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}
