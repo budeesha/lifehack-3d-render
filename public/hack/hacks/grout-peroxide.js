@@ -4,10 +4,10 @@
   var lerp = K.lerp, shadows = K.shadows, many = K.many;
 
   H.hacks['grout-peroxide'] = function () {
-    var g = new THREE.Group(), i, T = 0.2, GAP = 0.04, NX = 3, NY = 2, BW = NX * T + (NX + 1) * GAP, BD = NY * T + (NY + 1) * GAP;
+    var g = new THREE.Group(), i, T = 0.2, GAP = 0.055, NX = 3, NY = 2, BW = NX * T + (NX + 1) * GAP, BD = NY * T + (NY + 1) * GAP;
     // a piece of tiled floor, tipped toward the camera so the grout lines read
     var board = new THREE.Group(); board.position.set(-0.08, 0.06, 0.02); board.rotation.x = 0.42; g.add(board);
-    var groutM = mat(0x4A3A2A).clone(), dirtyC = new THREE.Color(0x4A3A2A).convertSRGBToLinear(), cleanC = new THREE.Color(0xF6F3EC).convertSRGBToLinear();
+    var groutM = mat(0x3A2C1E).clone(), dirtyC = new THREE.Color(0x3A2C1E).convertSRGBToLinear(), cleanC = new THREE.Color(0xF6F3EC).convertSRGBToLinear();
     board.add(mesh(K.roundBox(BW, 0.06, BD, 0.02), groutM, 0, 0, 0));
     var tileM = mat(0x2F7FC0, 'gloss');
     for (var ix = 0; ix < NX; ix++) for (var iy = 0; iy < NY; iy++) board.add(mesh(K.roundBox(T, 0.05, T, 0.02), tileM, -BW / 2 + GAP + T / 2 + ix * (T + GAP), 0.025, -BD / 2 + GAP + T / 2 + iy * (T + GAP)));
