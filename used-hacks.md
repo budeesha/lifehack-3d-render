@@ -21,6 +21,7 @@
 | 2026-12-25-c | cola-drain, dryer-drawer |
 | 2026-12-26-b | warm-water-pan, blot-not-rub |
 | 2026-12-26-c | grout-peroxide, newspaper-cabinet |
+| 2026-12-27-b | inside-out-darks, baking-soda-fridge |
 
 # Hacks already shown in the channel's earlier 2D videos (don't present as new)
 
