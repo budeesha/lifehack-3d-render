@@ -24,7 +24,7 @@
     var sparkle = many(new THREE.OctahedronGeometry(0.035, 0), mat(0xFFFFFF, 'gloss'), 6); g.add(sparkle); sparkle.castShadow = false;
     var yes = O.badge(true); g.add(yes);
     var rr = K.rng(23), ph = []; for (i = 0; i < 10; i++) ph.push(rr());
-    return { group: g, zoom: 1.15, update: function (s, c) {
+    return { group: g, zoom: 1.25, update: function (s, c) {
       var a = c.act0, D = c.act1 - c.act0;
       // sponge: in from the right, dips into the bowl, then wipes left to right across the shelf
       var w0 = a + 1.2, w1 = c.act1 - 0.1;

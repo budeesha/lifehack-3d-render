@@ -4,7 +4,7 @@
   var lerp = K.lerp, shadows = K.shadows, many = K.many;
 
   H.hacks['inside-out-darks'] = function () {
-    var g = new THREE.Group(), i, XL = -0.3, XR = 0.3, NAVY = 0x16245E, FADED = 0x8A97B8, INSIDE = 0x2B3B78;
+    var g = new THREE.Group(), i, XL = -0.33, XR = 0.33, NAVY = 0x16245E, FADED = 0x8A97B8, INSIDE = 0x2B3B78;
     // a flat T-shirt lying on the table; front has a pocket and collar, back has a white tag and light seams
     function shirt() {
       var q = new THREE.Group(), cloth = mat(NAVY).clone(), m = { cloth: cloth };
@@ -17,7 +17,7 @@
       var seamM = mat(0x9FB0E0);
       [-1, 1].forEach(function (k) { q.add(mesh(K.roundBox(0.014, 0.008, 0.34, 0.004), seamM, k * 0.145, -0.026, 0.03)); });
       q.add(mesh(K.roundBox(0.28, 0.008, 0.014, 0.004), seamM, 0, -0.026, 0.19));
-      q.scale.setScalar(0.92); g.add(q); m.q = q; return m;
+      q.scale.setScalar(1.08); g.add(q); m.q = q; return m;
     }
     var L = shirt(), R = shirt();
     var PALE = new THREE.Color(FADED).convertSRGBToLinear(), DARK = new THREE.Color(NAVY).convertSRGBToLinear();
@@ -27,7 +27,7 @@
     // soap suds swirling over both shirts during the washes
     var suds = many(new THREE.SphereGeometry(0.05, 14, 10), mat(0xF4FBFF, 'gloss'), 22); g.add(suds); suds.castShadow = false;
     var no = O.badge(false), yes = O.badge(true); g.add(no); g.add(yes);
-    return { group: g, zoom: 1.2, update: function (s, c) {
+    return { group: g, zoom: 1.3, update: function (s, c) {
       var a = c.act0, D = c.act1 - c.act0;
       // right shirt flips over (inside out) at the start, flips back at the end
       var f1 = ease(s, a, a + 0.6), f2 = ease(s, c.open - 0.15, c.open + 0.35), flip = f1 - f2;
