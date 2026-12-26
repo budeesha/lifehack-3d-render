@@ -1,0 +1,75 @@
+{
+ "title": [
+  "DIRTY GROUT?",
+  "GREASY TOPS?"
+ ],
+ "hook": {
+  "who": [
+   "mia"
+  ],
+  "say": "Grimy grout and greasy cabinets? Try these!"
+ },
+ "hacks": [
+  "grout-peroxide",
+  "newspaper-cabinet"
+ ],
+ "outro": {
+  "ask": {
+   "who": [
+    "leo"
+   ],
+   "say": "Grout or cabinets, which one first?",
+   "caption": [
+    "Grout or cabinets?",
+    "Which one first?"
+   ]
+  },
+  "follow": {
+   "who": [
+    "mia"
+   ],
+   "say": "Follow for more easy hacks!",
+   "caption": [
+    "FOLLOW",
+    "FOR MORE HACKS"
+   ]
+  }
+ },
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "pitch": 1.07
+  },
+  "mia": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 1.05
+  }
+ },
+ "look": {
+  "table": [
+   "bowl",
+   "sponge",
+   "plant",
+   "spiceJar",
+   "jar"
+  ],
+  "wall": "#EEF6E8",
+  "tiles": "#6C8FD6",
+  "cabinets": "#5A3E2B",
+  "leo_top": "#D4462F",
+  "leo_hat": "#2A7F9E",
+  "mia_top": "#2E8B57",
+  "mia_apron": "#FFF4E0"
+ },
+ "style": {
+  "music_mood": "bright",
+  "progression": "jazzy",
+  "bpm": 90,
+  "music_transpose": 2,
+  "seed": 1226,
+  "band_from_bar": 1,
+  "melody_from_bar": 2
+ }
+}
