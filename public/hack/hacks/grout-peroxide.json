@@ -1,0 +1,122 @@
+{
+  "name": [
+    "BRIGHT",
+    "GROUT"
+  ],
+  "color": "#2F7FC0",
+  "order": "go_first",
+  "setup": 2.2,
+  "lead": 2.6,
+  "act": 3.2,
+  "tip": {
+    "who": [
+      "mia"
+    ],
+    "say": "Mix baking soda and peroxide into a paste.",
+    "caption": [
+      "Mix baking soda and",
+      "peroxide into a paste"
+    ]
+  },
+  "go": {
+    "who": [
+      "leo"
+    ],
+    "say": "Brush it on the lines!",
+    "caption": [
+      "BRUSH IT ON"
+    ]
+  },
+  "win": {
+    "who": [
+      "mia"
+    ],
+    "say": "So much brighter!",
+    "caption": [
+      "So much brighter!"
+    ]
+  },
+  "why": {
+    "who": [
+      "leo"
+    ],
+    "say": "Gentle fizz lifts dirt. Never mix with vinegar or bleach.",
+    "caption": [
+      "Gentle fizz lifts dirt",
+      "No vinegar or bleach"
+    ]
+  },
+  "beats": [
+    "WAIT 10 MIN",
+    "WIPE"
+  ],
+  "sfx": [
+    {
+      "sound": "squeak",
+      "at": [
+        "act0",
+        0.2
+      ],
+      "count": 5,
+      "every": 0.3,
+      "d": 0.12,
+      "f": [
+        1000,
+        1150,
+        1000,
+        1150,
+        1000
+      ],
+      "vol": 0.04
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "act0",
+        1.8
+      ],
+      "d": 1.0,
+      "f": [
+        5200
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        1.9
+      ],
+      "count": 6,
+      "every": 0.15,
+      "f": [
+        900,
+        980,
+        1060,
+        940,
+        1020,
+        1100
+      ],
+      "vol": 0.06
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "count": 3,
+      "every": 0.12,
+      "d": 0.25,
+      "f": [
+        81,
+        84,
+        88
+      ],
+      "vol": 0.08
+    }
+  ],
+  "sources": [
+    "https://clutterbug.me/2020/11/9-weird-cleaning-hacks-that-actually-work-and-1-epic-fail.html"
+  ]
+}

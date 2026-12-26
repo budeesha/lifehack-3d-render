@@ -1,0 +1,123 @@
+{
+  "name": [
+    "PAPER",
+    "TOPS"
+  ],
+  "color": "#B0703A",
+  "order": "go_first",
+  "setup": 2.0,
+  "lead": 2.4,
+  "act": 3.2,
+  "tip": {
+    "who": [
+      "leo"
+    ],
+    "say": "Lay newspaper on top of your cabinets.",
+    "caption": [
+      "Lay newspaper on",
+      "top of your cabinets"
+    ]
+  },
+  "go": {
+    "who": [
+      "mia"
+    ],
+    "say": "Lay it flat!",
+    "caption": [
+      "LAY IT FLAT"
+    ]
+  },
+  "win": {
+    "who": [
+      "leo"
+    ],
+    "say": "Still clean!",
+    "caption": [
+      "Still clean!"
+    ]
+  },
+  "why": {
+    "who": [
+      "mia"
+    ],
+    "say": "Grease sticks to the paper, so just swap it.",
+    "caption": [
+      "Grease sticks to paper",
+      "Just swap it out"
+    ]
+  },
+  "beats": [
+    "WEEK 1",
+    "WEEK 4"
+  ],
+  "sfx": [
+    {
+      "sound": "squeak",
+      "at": [
+        "tip",
+        0.4
+      ],
+      "count": 4,
+      "every": 0.25,
+      "d": 0.12,
+      "f": [
+        900,
+        1050,
+        900,
+        1050
+      ],
+      "vol": 0.04
+    },
+    {
+      "sound": "hiss",
+      "at": [
+        "go",
+        0.2
+      ],
+      "d": 0.6,
+      "f": [
+        2600
+      ],
+      "vol": 0.05
+    },
+    {
+      "sound": "plop",
+      "at": [
+        "act0",
+        0.4
+      ],
+      "count": 8,
+      "every": 0.32,
+      "f": [
+        520,
+        580,
+        640,
+        560,
+        620,
+        680,
+        600,
+        660
+      ],
+      "vol": 0.06
+    },
+    {
+      "sound": "note",
+      "at": [
+        "open",
+        0.1
+      ],
+      "count": 3,
+      "every": 0.12,
+      "d": 0.25,
+      "f": [
+        79,
+        83,
+        86
+      ],
+      "vol": 0.08
+    }
+  ],
+  "sources": [
+    "https://www.beautythroughimperfection.com/kitchen-life-hacks/"
+  ]
+}
