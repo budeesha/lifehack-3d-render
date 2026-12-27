@@ -14,7 +14,10 @@ thinking, no feeling of being asked for anything.
 3. **Every loop is a completely different idea** from everything in `used-loops.md`. New colors on an old idea is not new.
    The two loops of one day must also differ in family, background (one light, one dark), movement and voice.
 4. **Sound belongs to the picture.** Every note is something the viewer sees touch, land, pass or light up.
-5. **Never post, schedule or upload it yourself.** Handing over (step 6) is enough. Anything else would post it twice.
+5. **Every movement changes the picture.** What moves must leave something visibly different behind: another color, place, height or light.
+   The change spreads until the whole picture is different, then goes back before the loop ends. A tile that turns and lands
+   looking the same as before is not enough. A light that only passes by must leave a trail of at least a few objects still glowing.
+6. **Never post, schedule or upload it yourself.** Handing over (step 6) is enough. Anything else would post it twice.
 
 ## Files
 | Path | What it is |
@@ -87,7 +90,7 @@ node tools/loop.mjs wait
 Open `results/sheet.jpg` (12 moments through the loop, then 4 moments 0.1 s apart) and `results/full.jpg` (one real frame). Look as a stranger who
 scrolls fast:
 - Would you stop for the first picture? Is the idea clear without words?
-- Does the picture change enough between moments, and does a pattern form?
+- Rule 5: compare the first picture with the one in the middle of the loop. Is the difference clear at a glance, on a phone? If they look alike, change the scene.
 - Do things touch exactly where they should, without floating, sinking in or passing through each other?
 - Are colors rich, with no gray veil, burnt white areas, black shadows, speckles or jagged edges?
 - Is anything cut off, too small, or empty for long? Does it look as finished as the two example loops?

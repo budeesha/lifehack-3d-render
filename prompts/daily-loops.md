@@ -1,7 +1,7 @@
 Make two satisfying 3D loops with the satisfying-loop skill in this repository and hand them over for posting. Nobody is watching this run: don't ask questions.
 Another program looks for the post files, uploads the videos and schedules them. Never post or upload them any other way, because they would then be posted twice.
 
-The owner's rules: every video is 8 to 10.5 seconds; only calm and satisfying, so that people just watch; no text, races, questions or comment bait; every loop a completely different idea.
+The owner's rules: every video is 8 to 10.5 seconds; only calm and satisfying, so that people just watch; no text, races, questions or comment bait; every movement visibly changes the picture; every loop a completely different idea.
 
 1. Run node tools/loop.mjs day. It names tomorrow's two episodes, <date>-loop1 (9 AM US Eastern) and <date>-loop2 (11 AM US Eastern), and says what is left to do for each.
 2. Skip an episode that is handed over. If both are, report that and stop.
