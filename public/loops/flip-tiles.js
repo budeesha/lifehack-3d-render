@@ -1,17 +1,17 @@
 /** 24 rounded ceramic tiles in a stone-and-brass tray flip one by one in an inward spiral wave and settle back with a soft wooden tap. */
 (function () {
   'use strict';
-  var DUR = 9.6, COLS = 4, ROWS = 6, N = COLS * ROWS, FIRST = 0.15, STEP = DUR / N, FLIP = 1.35, PITCH = 0.80, PI = Math.PI;
-  var K = LoopKit({ duration: DUR, sub: 12, fov: 26, glowFrom: 0.95, glow: 0.35, vignette: 0.42, exposure: 0.88 });
+  var DUR = 9.6, COLS = 4, ROWS = 6, N = COLS * ROWS, FIRST = 0.15, STEP = DUR / N, FLIP = 1.65, PITCH = 0.80, PI = Math.PI;
+  var K = LoopKit({ duration: DUR, sub: 12, fov: 26, glowFrom: 0.95, glow: 0.35, vignette: 0.42, exposure: 0.86 });
 
-  K.room(0xD4C8BA, [[-6, 7, 7, 6, 6, 4.8, 4.6, 4.3], [8, 2, 6, 3, 8, 2.5, 2.6, 2.9], [0, -8, 4, 8, 3, 1.2, 1.1, 1.0], [2, 9, -2, 8, 3, 1.8, 1.8, 1.8]]);
+  K.room(0xCFC2B2, [[-6, 7, 7, 6, 6, 4.6, 4.4, 4.1], [8, 2, 6, 3, 8, 2.4, 2.5, 2.8], [0, -8, 4, 8, 3, 1.1, 1.0, 0.9], [2, 9, -2, 8, 3, 1.8, 1.8, 1.8]]);
 
-  var backdrop = K.mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: K.lin(0xEAE2D7), roughness: 0.92, envMapIntensity: 0.3 }), 0, 0, -0.55);
+  var backdrop = K.mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: K.lin(0xE0D7CA), roughness: 0.92, envMapIntensity: 0.28 }), 0, 0, -0.55);
   backdrop.castShadow = false;
 
-  var brass = new THREE.MeshStandardMaterial({ color: K.lin(0xDFB15B), metalness: 1, roughness: 0.24, envMapIntensity: 1.25 });
-  var stone = new THREE.MeshStandardMaterial({ color: K.lin(0xDDD4C8), roughness: 0.78, envMapIntensity: 0.35 });
-  var recessMat = new THREE.MeshStandardMaterial({ color: K.lin(0xC6BBB0), roughness: 0.88, envMapIntensity: 0.25 });
+  var brass = new THREE.MeshStandardMaterial({ color: K.lin(0xD8A54A), metalness: 1, roughness: 0.24, envMapIntensity: 1.25 });
+  var stone = new THREE.MeshStandardMaterial({ color: K.lin(0xC2B3A1), roughness: 0.78, envMapIntensity: 0.35 });
+  var recessMat = new THREE.MeshStandardMaterial({ color: K.lin(0xA49583), roughness: 0.88, envMapIntensity: 0.25 });
 
   function roundedRectShape(w, h, r) {
     var s = new THREE.Shape(), hw = w / 2, hh = h / 2;
@@ -39,7 +39,7 @@
   inlayGeo.translate(0, 0, -0.095);
   var slotGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.66, 0.66, 0.11), { depth: 0.02, bevelEnabled: false });
   slotGeo.translate(0, 0, -0.10);
-  var ringGeo = new THREE.RingGeometry(0.32, 0.365, 48);
+  var ringGeo = new THREE.RingGeometry(0.35, 0.39, 48);
 
   // Spiral order (outside-in clockwise)
   var order = [], r0 = 0, r1 = ROWS - 1, c0 = 0, c1 = COLS - 1, r, c;
@@ -52,7 +52,7 @@
     if (c0 <= c1) { for (r = r1; r >= r0; r--) order.push([r, c0]); c0++; }
   }
 
-  var stops = [0x1F6E78, 0x2F8E8B, 0x5BA88E, 0xD69A3A, 0xD96B43, 0xB94446].map(K.lin);
+  var stops = [0x124E5B, 0x1A6B6E, 0x2F8564, 0xC47B1B, 0xBD4B2C, 0x992D48].map(K.lin);
   function tone(u) { var x = u * (stops.length - 1), n = Math.min(stops.length - 2, Math.floor(x)); return stops[n].clone().lerp(stops[n + 1], x - n); }
 
   var SCALE = [60, 62, 64, 67, 69, 72, 74, 76, 79];
@@ -70,7 +70,7 @@
 
     K.mesh(slotGeo, recessMat, x, y, 0);
     var ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: colLin, transparent: true, opacity: 0, depthWrite: false }));
-    ring.position.set(x, y, -0.075);
+    ring.position.set(x, y, -0.05);
     K.scene.add(ring);
 
     var mat = new THREE.MeshPhysicalMaterial({ color: colLin, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.65, emissive: colLin, emissiveIntensity: 0.02 });
