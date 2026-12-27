@@ -5,10 +5,11 @@
   var K = LoopKit({ duration: DUR, sub: 16, fov: 30, glowFrom: 0.55, glow: 0.78, vignette: 0.65, exposure: 1.05 });
 
   K.scene.background = new THREE.Color(0x04030B);
+  K.scene.fog = new THREE.FogExp2(0x04030B, 0.028);
   K.room(0x0A0818, [[-5, 6, 5, 5, 5, 1.4, 1.2, 2.2], [6, 4, 4, 4, 6, 1.8, 1.3, 1.1], [0, 8, -4, 7, 4, 0.9, 1.2, 2.0]]);
 
   // Reflective dark obsidian floor
-  var floor = K.mesh(new THREE.PlaneGeometry(50, 50), new THREE.MeshPhysicalMaterial({ color: K.lin(0x070612), roughness: 0.16, metalness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.12, envMapIntensity: 0.85 }), 0, 0, 0);
+  var floor = K.mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshPhysicalMaterial({ color: K.lin(0x070612), roughness: 0.28, metalness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.24, envMapIntensity: 0.75 }), 0, 0, 0);
   floor.rotation.x = -PI / 2;
   floor.castShadow = false;
 
@@ -60,10 +61,10 @@
 
   // Luminous orbiting pearl + glow + trailing comet beads
   var orbGrp = new THREE.Group();
-  var orbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.9, 1.4) });
+  var orbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.75, 1.3) });
   var orb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 32, 24), orbMat);
   var orbGlow = new THREE.Mesh(new THREE.SphereGeometry(0.30, 24, 16), K.glowMat(0xFFE0A8, 0.42));
-  var orbLight = new THREE.PointLight(0xFFD699, 3.8, 6.5, 1.6);
+  var orbLight = new THREE.PointLight(0xFFD699, 2.2, 6.5, 1.7);
   orbGrp.add(orb, orbGlow, orbLight);
   K.scene.add(orbGrp);
 
@@ -74,15 +75,15 @@
     tail.push(tm);
   }
 
-  var key = new THREE.DirectionalLight(0xB8C8FF, 1.1), hemi = new THREE.HemisphereLight(0x404880, 0x0A0814, 0.55);
+  var key = new THREE.DirectionalLight(0xB8C8FF, 1.15), hemi = new THREE.HemisphereLight(0x404880, 0x0A0814, 0.55);
   key.position.set(-4, 9, 6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005;
   var sc = key.shadow.camera; sc.left = -4; sc.right = 4; sc.top = 4; sc.bottom = -4; sc.near = 1; sc.far = 25;
   K.scene.add(key, hemi);
 
   K.pose = function (t) {
     var w = 2 * PI * t / DUR;
-    K.camera.position.set(0.42 * Math.sin(w), 8.2 + 0.22 * Math.cos(w), 19.2);
-    K.camera.lookAt(0.10, 0.20, 0);
+    K.camera.position.set(0.42 * Math.sin(w), 10.6 + 0.22 * Math.cos(w), 17.8);
+    K.camera.lookAt(0.10, -0.05, 0);
 
     var orbAngle = 2 * PI * (t - FIRST) / DUR;
     orbGrp.position.set(R_ORB * Math.cos(orbAngle), H_RING, R_ORB * Math.sin(orbAngle));
