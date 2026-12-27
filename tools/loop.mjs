@@ -25,7 +25,7 @@ if (cmd === 'day') {
   const tomorrow = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(Date.now() + 864e5));
   const day = arg ?? tomorrow;
   if (!/^20\d\d-\d\d-\d\d$/.test(day)) stop('The date must look like 2027-01-05');
-  git('fetch', '-q', '--prune', 'origin');
+  git('fetch', '-q', '--prune', 'origin', '+refs/heads/*:refs/remotes/origin/*');
   for (const n of [1, 2]) {
     const e = `${day}-loop${n}`, branch = `origin/claude/${e}`;
     const state = has('cat-file', '-e', `${branch}:posts/${e}.json`) ? 'HANDED OVER, nothing to do'
@@ -37,7 +37,7 @@ if (cmd === 'day') {
   if (!EPISODE.test(arg ?? '')) stop('Give the episode, like 2027-01-05-loop1');
   if (git('status', '--porcelain')) stop('There are changes that are not saved. Send or undo them first:\n' + git('status', '--short'));
   git('config', 'user.name', 'loop maker'); git('config', 'user.email', 'actions@users.noreply.github.com');
-  git('fetch', '-q', '--prune', 'origin');
+  git('fetch', '-q', '--prune', 'origin', '+refs/heads/*:refs/remotes/origin/*');
   const b = `claude/${arg}`, remote = has('rev-parse', '-q', '--verify', `origin/${b}`);
   if (has('rev-parse', '-q', '--verify', `refs/heads/${b}`)) { git('checkout', '-q', b); if (remote) git('merge', '-q', '--ff-only', `origin/${b}`); }
   else git('checkout', '-q', '--no-track', '-b', b, remote ? `origin/${b}` : 'origin/main');
