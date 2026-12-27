@@ -1,0 +1,10 @@
+# Loops already made
+
+Never make one of these again, also not with other colors or another title. GitHub adds a line when a loop is finished.
+
+| Id | Idea | Family | Look | Sound | Episode |
+|---|---|---|---|---|---|
+| gear-balls | balls travel through turning gears | machine | colorful | clicks | 2026-12-26 |
+| spiral-song | balls bounce down an endless spiral of piano keys | music | dark, gold | marimba | 2026-12-26 |
+| bead-wave | 13 beads slide on rods, drift into waves and meet again | wave | cream, rainbow, brass | kalimba | 2026-12-27 |
+| glow-rain | glowing drops make rings on dark water | water | dark blue, neon | drop | 2026-12-27 |

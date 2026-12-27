@@ -34,7 +34,7 @@ try {
   const run = async e => { const r = await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }); if (r.result.exceptionDetails) throw Error(r.result.exceptionDetails.exception?.description); return r.result.result.value; };
   await send('Runtime.enable');
   const t0 = Date.now();
-  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/hack.html?w=${W}&h=${H}&${arg('query', '')}` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${arg('page', 'hack')}.html?w=${W}&h=${H}&${arg('query', '')}` });
   for (;;) { await wait(200); if (errors.length) throw Error(errors.join('\n')); if (await run('!!(window.HACK&&HACK.ready)').catch(() => false)) break; if (Date.now() - t0 > 90000) throw Error('Scene did not load in 90 s'); }
   console.log(`loaded in ${Date.now() - t0} ms`, JSON.stringify(await run('HACK.info()')));
   const jpeg = async t => Buffer.from((await run(`HACK.jpeg(${t})`)).split(',')[1], 'base64');

@@ -1,0 +1,32 @@
+{
+ "title": "Glowing Rain on Dark Water 🌧️ Calm Satisfying Loop #shorts",
+ "sound": {
+  "voice": "drop",
+  "room": 3.4,
+  "wet": 0.42,
+  "pads": [
+   [
+    48,
+    55,
+    64
+   ],
+   [
+    45,
+    52,
+    60
+   ],
+   [
+    41,
+    48,
+    57
+   ],
+   [
+    43,
+    50,
+    59
+   ]
+  ],
+  "pad_start": 0.15,
+  "air": 0.0035
+ }
+}

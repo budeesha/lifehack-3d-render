@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Loop</title><style>html,body{margin:0;height:100%;background:#111;display:grid;place-items:center}canvas{max-height:100vh}</style></head>
+<body><canvas id="out"></canvas><script src="lib/three.min.js"></script><script src="loops/loopkit.js"></script>
+<script>
+  const name = new URLSearchParams(location.search).get('loop'), s = document.createElement('script');
+  if (!/^[a-z0-9-]{1,40}$/.test(name)) throw Error('Bad loop name');
+  s.src = 'loops/' + name + '.js'; document.body.append(s);
+</script></body></html>

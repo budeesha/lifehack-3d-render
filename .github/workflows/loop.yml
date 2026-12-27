@@ -1,0 +1,127 @@
+# Reads loop-request.json: { "mode": "test" | "video", "episode": "2027-01-05-loop1", "loop": "<id in public/loops and loops>", "round": 1 }
+# Results go to a public release named run-<commit>, always with status.json. A finished video that passes every check also goes to video-<episode>.
+name: Make loop
+on:
+  push:
+    branches: ['claude/**']
+    paths: [loop-request.json]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+      episode: ${{ steps.request.outputs.episode }}
+      loop: ${{ steps.request.outputs.loop }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - id: request
+        run: |
+          mkdir -p build; exec > >(tee -a build/log.txt) 2>&1
+          node -e '
+            const fs = require("fs"), r = JSON.parse(fs.readFileSync("loop-request.json", "utf8")), ok = s => /^[a-z0-9-]{1,40}$/.test(s);
+            if (!["test", "video"].includes(r.mode) || !ok(r.episode) || !ok(r.loop)) throw Error("loop-request.json is not valid");
+            JSON.parse(fs.readFileSync(`loops/${r.loop}.json`, "utf8"));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${r.mode}\nepisode=${r.episode}\nloop=${r.loop}\n`)'
+          for f in public/loops/*.js; do node --check "$f"; done
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy scipy pillow
+      - env:
+          LOOP: ${{ steps.request.outputs.loop }}
+          MODE: ${{ steps.request.outputs.mode }}
+        run: |
+          exec > >(tee -a build/log.txt) 2>&1
+          python sound/loop_test.py "$LOOP" "$MODE"
+      - if: always() && (failure() || steps.request.outputs.mode == 'test')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          node -e 'require("fs").writeFileSync("build/status.json", JSON.stringify({ result: process.env.RESULT }))'
+          gh release create "run-$GITHUB_SHA" --target "$GITHUB_SHA" --prerelease --title "Loop test $GITHUB_SHA" --notes "Test pictures" build/log.txt $(ls build/sheet.jpg build/full.jpg 2>/dev/null)
+          gh release upload "run-$GITHUB_SHA" build/status.json
+      - if: steps.request.outputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with: { name: sound, path: "build/mix.wav\nbuild/info.json", retention-days: 3 }
+  frames:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - env:
+          LOOP: ${{ needs.prepare.outputs.loop }}
+          PART: ${{ matrix.part }}
+        run: node render/render.mjs --page loop --query "loop=$LOOP" --size 1080x1920 --part "$PART/18" --out "part$PART.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "part${{ matrix.part }}", path: "part${{ matrix.part }}.mp4", retention-days: 1 }
+  publish:
+    needs: [prepare, frames]
+    if: always() && needs.prepare.outputs.mode == 'video' && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      EPISODE: ${{ needs.prepare.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true, path: parts }
+      - id: join
+        if: needs.frames.result == 'success'
+        shell: bash
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy scipy
+          cd parts; for i in $(seq 18); do echo "file 'part$i.mp4'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart ../video.mp4
+          cd ..; ffmpeg -y -loglevel error -i video.mp4 -vf "fps=2,scale=270:-1,tile=6x4" -frames:v 1 -update 1 contact.jpg
+          python sound/loop_check.py video.mp4 parts/info.json check.json 2>&1 | tee log.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        env:
+          RESULT: ${{ steps.join.outcome }}
+        run: |
+          node -e 'const fs = require("fs"); let c = {}; try { c = JSON.parse(fs.readFileSync("check.json")); } catch {} fs.writeFileSync("status.json", JSON.stringify({ result: process.env.RESULT === "success" ? "success" : "failure", ...c }))'
+          gh release create "run-$GITHUB_SHA" --target "$GITHUB_SHA" --prerelease --title "Loop $GITHUB_SHA" --notes "Finished loop" $(ls video.mp4 contact.jpg log.txt 2>/dev/null)
+          gh release upload "run-$GITHUB_SHA" status.json
+      - name: Publish the finished loop under its episode name
+        if: steps.join.outcome == 'success'
+        run: |
+          gh release delete "video-$EPISODE" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "video-$EPISODE" --target "$GITHUB_SHA" --prerelease --title "Episode $EPISODE" --notes "Finished loop" video.mp4 contact.jpg status.json
+      - name: Add the new loop to the library on main
+        if: steps.join.outcome == 'success' && github.ref != 'refs/heads/main' && !startsWith(needs.prepare.outputs.episode, 'sample')
+        env:
+          LOOP: ${{ needs.prepare.outputs.loop }}
+        run: |
+          git checkout -q -B library origin/main
+          git checkout "$GITHUB_SHA" -- "public/loops/$LOOP.js" "loops/$LOOP.json"
+          grep -qF "| $LOOP |" used-loops.md || git show "$GITHUB_SHA:used-loops.md" | grep -F "| $LOOP |" >> used-loops.md
+          git add -A public/loops loops used-loops.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Add the loop $LOOP" && git push origin library:main
