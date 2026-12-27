@@ -8,3 +8,4 @@ Never make one of these again, also not with other colors or another title. GitH
 | spiral-song | balls bounce down an endless spiral of piano keys | music | dark, gold | marimba | 2026-12-26 |
 | bead-wave | 13 beads slide on rods, drift into waves and meet again | wave | cream, rainbow, brass | kalimba | 2026-12-27 |
 | glow-rain | glowing drops make rings on dark water | water | dark blue, neon | drop | 2026-12-27 |
+| flip-tiles | 24 ceramic tiles flip in an inward spiral wave and settle | order | cream, ceramic, brass | wood | 2026-12-28-loop1 |
