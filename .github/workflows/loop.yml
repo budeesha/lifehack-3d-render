@@ -5,6 +5,7 @@ on:
   push:
     branches: ['claude/**']
     paths: [loop-request.json]
+  workflow_dispatch: # tools/wait_loop.sh uses this when an AI works inside GitHub Actions, where a push starts nothing
 permissions:
   contents: read
 jobs:

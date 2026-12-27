@@ -1,0 +1,74 @@
+# Lets Gemini make tomorrow's two loops. It needs the repository secret GEMINI_API_KEY.
+# The timer works only while the repository variable GEMINI_LOOPS is "on". The Run workflow button always works.
+# Optional variable GEMINI_MODEL: another Gemini model.
+name: Gemini makes the loops
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day the loops are for (YYYY-MM-DD). Empty = tomorrow, US Eastern'
+        required: false
+  schedule: # several times, because GitHub often skips one. A day that is already done stops at once.
+    - cron: '23 13 * * *'
+    - cron: '41 16 * * *'
+    - cron: '17 20 * * *'
+    - cron: '37 0 * * *'
+permissions:
+  contents: write # push the episode branches
+  actions: write # start the render
+concurrency:
+  group: gemini-loops
+  cancel-in-progress: false
+jobs:
+  make:
+    if: github.event_name == 'workflow_dispatch' || vars.GEMINI_LOOPS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - id: day
+        name: Find the day, and stop if both loops are handed over
+        env:
+          ASKED: ${{ inputs.date }}
+        run: |
+          day="${ASKED:-$(TZ=America/New_York date -d tomorrow +%F)}"
+          [[ "$day" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "The date must look like 2027-01-05"; exit 1; }
+          left=0
+          for n in 1 2; do
+            e="$day-loop$n"
+            if git cat-file -e "origin/claude/$e:posts/$e.json" 2>/dev/null; then echo "$e is handed over"; else echo "$e is still to do"; left=1; fi
+          done
+          echo "LOOP_DATE=$day" >> "$GITHUB_ENV"; echo "left=$left" >> "$GITHUB_OUTPUT"
+      - if: steps.day.outputs.left == '1'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: steps.day.outputs.left == '1'
+        name: Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::Add the repository secret GEMINI_API_KEY first"; exit 1; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm install -g --silent @google/gemini-cli@0.74.1
+          mkdir -p ~/.gemini
+          echo '{ "security": { "auth": { "selectedType": "gemini-api-key" }, "environmentVariableRedaction": { "enabled": true, "allowed": ["GH_TOKEN"] } }, "model": { "maxSessionTurns": 240 } }' > ~/.gemini/settings.json
+          prompt="$(cat .github/gemini-loops.md)"
+          gemini --approval-mode=yolo --model "$GEMINI_MODEL" --prompt "$prompt" | tee "$RUNNER_TEMP/report.txt"
+      - if: always() && steps.day.outputs.left == '1'
+        name: Report, and fail if a loop is missing
+        run: |
+          { echo "## Loops for $LOOP_DATE"; tail -c 20000 "$RUNNER_TEMP/report.txt" 2>/dev/null || true; } >> "$GITHUB_STEP_SUMMARY"
+          git fetch -q origin; bad=0
+          for n in 1 2; do
+            e="$LOOP_DATE-loop$n"
+            if git cat-file -e "origin/claude/$e:posts/$e.json" 2>/dev/null; then echo "- $e: handed over"; else echo "- $e: NOT handed over"; fi | tee -a "$GITHUB_STEP_SUMMARY"
+            git cat-file -e "origin/claude/$e:posts/$e.json" 2>/dev/null || bad=1
+          done
+          exit $bad

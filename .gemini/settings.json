@@ -1,0 +1,4 @@
+{
+  "context": { "fileFiltering": { "respectGitIgnore": false } },
+  "tools": { "shell": { "inactivityTimeout": 900 } }
+}
