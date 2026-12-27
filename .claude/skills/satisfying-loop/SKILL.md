@@ -75,12 +75,13 @@ Avoid what is hard to fake well: cutting, crushing, real liquids being poured, c
 - You can't hear it. Keep it sparse and in the scale, and say in the report that nobody has listened.
 
 ### 4. Test (about 5 minutes)
-Work on the branch `claude/<episode>`. Set `loop-request.json` to
-`{ "mode": "test", "episode": "<episode>", "loop": "<id>", "round": 1 }`, run `node --check` on the scene, commit, push, then
-```bash
-bash tools/wait_loop.sh
+Go to the branch with `node tools/loop.mjs start <episode>`. Set `loop-request.json` to
+`{ "mode": "test", "episode": "<episode>", "loop": "<id>", "round": 1 }`, then
 ```
-with a timeout of 600000 ms, again if it says it is still waiting. **GitHub starts only when `loop-request.json` changes**, so raise
+node tools/loop.mjs send "Test 1"
+node tools/loop.mjs wait
+```
+`send` checks, commits and pushes. `wait` takes up to 9 minutes (give it a timeout of 600000 ms); run it again if it says it is still waiting. **GitHub starts only when `loop-request.json` changes**, so raise
 `round` every time. The test also checks the length, the loop, the notes and that the scene follows from `t` alone.
 
 Open `results/sheet.jpg` (12 moments through the loop, then 4 moments 0.1 s apart) and `results/full.jpg` (one real frame). Look as a stranger who
@@ -95,8 +96,8 @@ Fix and test again, at most 5 rounds. If it still doesn't look finished, start a
 looks perfect beats a clever one that doesn't.
 
 ### 5. Make the video (about 6 to 15 minutes)
-Add one line to `used-loops.md`: `| <id> | idea | family | look | voice | <episode> |`. Set `"mode": "video"`, raise `round`, commit, push, and run
-`bash tools/wait_loop.sh` until it ends. GitHub refuses the loop when it jumps, flashes, is too long, or the notes don't match the
+Add one line to `used-loops.md`: `| <id> | idea | family | look | voice | <episode> |`. Set `"mode": "video"`, raise `round`, `send`, and
+`wait` until it ends. GitHub refuses the loop when it jumps, flashes, is too long, or the notes don't match the
 picture; `results/log.txt` says why. Look at `results/contact.jpg` too. If something is wrong, fix it and render once more.
 
 A finished loop is published as release `video-<episode>`, and GitHub adds it to `main`. Don't push to `main`.
@@ -109,10 +110,10 @@ Only after `"result":"success"` for the video, write `posts/<episode>.json` with
 - `description`: one plain sentence about the picture, an empty line, `Sound on, and relax.`, an empty line, then 5 hashtags:
   `#shorts #satisfying #oddlysatisfying #relaxing` and one that fits. No questions, no requests to like, comment or follow. No `<` or `>`.
 
-Commit only that file and push it. Don't change `loop-request.json` in that commit. Check that
+`send` only that file. Don't change `loop-request.json` with it. Check that
 `https://raw.githubusercontent.com/budeesha/lifehack-3d-render/refs/heads/claude/<episode>/posts/<episode>.json` opens and holds the right text.
 You can't see the upload, so say "handed over", never "scheduled" or "posted".
 
 ### 7. Report
-For each loop: the idea, title, length, voice, test rounds, planned time, the video link that `tools/wait_loop.sh` printed, and anything that looks
+For each loop: the idea, title, length, voice, test rounds, planned time, the video link that `wait` printed, and anything that looks
 imperfect. Say plainly if something failed.
