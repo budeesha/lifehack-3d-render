@@ -10,3 +10,4 @@ Never make one of these again, also not with other colors or another title. GitH
 | glow-rain | glowing drops make rings on dark water | water | dark blue, neon | drop | 2026-12-27 |
 | flip-tiles | 24 ceramic tiles flip in an inward spiral wave and settle | order | cream, ceramic, brass | wood | 2026-12-28-loop1 |
 | portal-orbit | glowing pearl orbits through 16 dark-glass portals on obsidian | light | dark indigo, aurora, gold | glass | 2026-12-28-loop2 |
+| lotus-bloom | 24 porcelain petals unfold from berry-jade bud to coral-amber bloom and close | nature | sandstone, jade, coral, gold | harp | 2026-12-29-loop1 |
