@@ -1,116 +1,142 @@
-/** A sculpted three-tier porcelain lotus rests in a celadon ceramic basin. All 24 petals unfold outward from a dark berry-and-jade bud into a radiant coral-and-gold bloom, the golden stamen crown opens, and every petal folds gently back into a bud. */
+/** A sculpted three-tier porcelain lotus rests in a glazed ceramic basin on warm travertine stone. All 24 petals unfold outward from a deep berry-and-jade bud into a rich coral-amber bloom, the golden stamen crown opens, and every petal folds gently back into a bud. */
 (function () {
   'use strict';
   var DUR = 10.5, FIRST = 0.15, STEP = 0.175, MOVE = 0.85, PI = Math.PI;
-  var K = LoopKit({ duration: DUR, sub: 12, fov: 30, glowFrom: 0.92, glow: 0.36, vignette: 0.36, exposure: 0.86 });
+  var K = LoopKit({ duration: DUR, sub: 12, fov: 28, glowFrom: 1.15, glow: 0.22, vignette: 0.44, exposure: 0.80 });
 
-  K.room(0xD8CCBD, [
-    [-7, 8, 6, 7, 6, 4.6, 4.3, 3.8],
-    [8, 3, 5, 3, 8, 2.2, 2.4, 2.7],
-    [0, -8, 4, 8, 3, 1.0, 0.95, 0.85],
-    [1, 10, -4, 9, 4, 1.9, 1.85, 1.75]
+  // Warm sunlit gallery room for soft reflections (no harsh white hotspots)
+  K.room(0xB8A692, [
+    [-7, 7, 5, 7, 6, 3.4, 3.1, 2.7],
+    [8, 3, 5, 3, 8, 1.5, 1.7, 2.0],
+    [0, -8, 4, 8, 3, 0.7, 0.65, 0.6],
+    [2, 10, -4, 9, 4, 1.3, 1.25, 1.2]
   ]);
 
-  var brass = new THREE.MeshStandardMaterial({ color: K.lin(0xD9A74E), metalness: 1, roughness: 0.24, envMapIntensity: 1.25 });
-  var brassSoft = new THREE.MeshStandardMaterial({ color: K.lin(0xC99036), metalness: 0.92, roughness: 0.32, envMapIntensity: 1.05 });
-  var tableMat = new THREE.MeshStandardMaterial({ color: K.lin(0xDDD2C2), roughness: 0.92, envMapIntensity: 0.22 });
-  var table = K.mesh(new THREE.PlaneGeometry(50, 50), tableMat, 0, -0.22, 0);
+  var brass = new THREE.MeshStandardMaterial({ color: K.lin(0xC99138), metalness: 1, roughness: 0.25, envMapIntensity: 1.2 });
+  var brassSoft = new THREE.MeshStandardMaterial({ color: K.lin(0xB27A2B), metalness: 0.9, roughness: 0.34, envMapIntensity: 1.0 });
+
+  // Warm sandstone / travertine table surface with deep rich tone so the cream basin pops crisply
+  var tableMat = new THREE.MeshStandardMaterial({ color: K.lin(0xBFA992), roughness: 0.93, envMapIntensity: 0.2 });
+  var table = K.mesh(new THREE.PlaneGeometry(50, 50), tableMat, 0, -0.24, 0);
   table.rotation.x = -PI / 2;
   table.castShadow = false;
 
-  // Sculpted celadon-cream porcelain basin (lathed closed wall resting firmly on table at y = -0.22)
+  // Subtle stepped travertine coaster plinth framing the basin cleanly inside 9:16 margins
+  var plinthGeo = new THREE.LatheGeometry([
+    [0.01, -0.24], [3.26, -0.24], [3.34, -0.22], [3.34, -0.14], [3.26, -0.11], [0.01, -0.11]
+  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 84);
+  var plinthMat = new THREE.MeshStandardMaterial({ color: K.lin(0xAA937B), roughness: 0.88, envMapIntensity: 0.22 });
+  K.mesh(plinthGeo, plinthMat, 0, 0, 0);
+
+  // Subtle brass inlay ring around the plinth edge
+  var plinthRim = new THREE.Mesh(new THREE.TorusGeometry(3.28, 0.018, 12, 96), brassSoft);
+  plinthRim.rotation.x = PI / 2;
+  plinthRim.position.y = -0.115;
+  K.scene.add(plinthRim);
+
+  // Subtle concentric carved stone ring around the plinth
+  var grooveGeo = new THREE.RingGeometry(3.82, 3.87, 96);
+  var grooveMat = new THREE.MeshStandardMaterial({ color: K.lin(0x967F68), roughness: 0.92, envMapIntensity: 0.15 });
+  var groove = new THREE.Mesh(grooveGeo, grooveMat);
+  groove.rotation.x = -PI / 2;
+  groove.position.y = -0.236;
+  K.scene.add(groove);
+
+  // Sculpted warm ivory-stone ceramic basin with steep inner wall passing cleanly through water at r=2.66
   var basinPts = [
-    [0.01, -0.22], [2.10, -0.22], [2.62, -0.14], [2.98, 0.02],
-    [3.18, 0.20], [3.22, 0.29], [3.14, 0.34], [2.98, 0.32],
-    [2.88, 0.22], [2.76, 0.02], [2.42, -0.09], [0.01, -0.11]
+    [0.01, -0.11], [2.06, -0.11], [2.56, -0.05], [2.88, 0.08],
+    [3.04, 0.22], [3.08, 0.30], [3.00, 0.35], [2.84, 0.33],
+    [2.72, 0.22], [2.66, 0.06], [2.65, -0.04], [2.46, -0.09], [0.01, -0.10]
   ].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
-  var basinGeo = new THREE.LatheGeometry(basinPts, 72);
+  var basinGeo = new THREE.LatheGeometry(basinPts, 84);
   var basinMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0xD4CEC0), roughness: 0.32, clearcoat: 0.72, clearcoatRoughness: 0.14, envMapIntensity: 0.55
+    color: K.lin(0xCFC4B2), roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.20, envMapIntensity: 0.45
   });
   K.mesh(basinGeo, basinMat, 0, 0, 0);
 
-  // Brass inlay rim & outer foot collar on basin
-  var rimBand = new THREE.Mesh(new THREE.TorusGeometry(3.09, 0.036, 18, 96), brass);
+  // Brass inlay rim & clean inner waterline brass bezel (completely prevents any wall/water z-fighting)
+  var rimBand = new THREE.Mesh(new THREE.TorusGeometry(2.94, 0.036, 18, 96), brass);
   rimBand.rotation.x = PI / 2;
-  rimBand.position.y = 0.325;
+  rimBand.position.y = 0.335;
   rimBand.castShadow = rimBand.receiveShadow = true;
   K.scene.add(rimBand);
 
-  var innerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.79, 0.016, 12, 96), brassSoft);
+  var innerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.026, 14, 96), brassSoft);
   innerBrassRing.rotation.x = PI / 2;
-  innerBrassRing.position.y = 0.008;
+  innerBrassRing.position.y = 0.026;
   K.scene.add(innerBrassRing);
 
-  // Calm pale celadon-teal shallow water surface
+  // Rich calm jewel-jade water surface ending cleanly INSIDE the steep basin wall (zero sawtooth edge!)
   var waterMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0x467E7B), roughness: 0.08, metalness: 0.06,
-    clearcoat: 1.0, clearcoatRoughness: 0.05, envMapIntensity: 0.95
+    color: K.lin(0x1B5456), roughness: 0.10, metalness: 0.08,
+    clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: 1.15
   });
-  var water = K.mesh(new THREE.CircleGeometry(2.82, 72), waterMat, 0, 0.0, 0);
+  var water = K.mesh(new THREE.CircleGeometry(2.655, 84), waterMat, 0, 0.02, 0);
   water.rotation.x = -PI / 2;
   water.castShadow = false;
 
-  // 5 subtle emerald-jade lily pads nestled along the outer water rim
+  // 5 organic emerald-jade lily pads nestled harmoniously inside the water ring
   function makePadGeo(radius, notch) {
-    var s = new THREE.Shape(), segs = 40;
-    s.moveTo(0.06 * radius, 0);
+    var s = new THREE.Shape(), segs = 44;
+    s.moveTo(0.05 * radius, 0);
     for (var i = 0; i <= segs; i++) {
       var a = notch + (2 * PI - 2 * notch) * (i / segs);
-      var rr = radius * (0.94 + 0.06 * Math.cos(a * 2));
+      var rr = radius * (0.93 + 0.07 * Math.cos(a * 2) + 0.02 * Math.sin(a * 3));
       s.lineTo(rr * Math.cos(a), rr * Math.sin(a));
     }
     s.closePath();
-    var g = new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.014, bevelSegments: 3 });
+    var g = new THREE.ExtrudeGeometry(s, { depth: 0.020, bevelEnabled: true, bevelThickness: 0.011, bevelSize: 0.016, bevelSegments: 3 });
     g.rotateX(-PI / 2);
     return g;
   }
   var padMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0x2F6652), roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.45
+    color: K.lin(0x1E4E3E), roughness: 0.46, clearcoat: 0.28, clearcoatRoughness: 0.28, envMapIntensity: 0.4
   });
   var padData = [
-    [2.30, 0.42, 0.44, 0.95],
-    [2.26, 1.72, 0.38, 2.30],
-    [2.34, 2.86, 0.46, 3.80],
-    [2.28, 4.10, 0.40, 5.10],
-    [2.32, 5.38, 0.42, 0.25]
+    [2.16, 0.40, 0.42, 0.95],
+    [2.12, 1.72, 0.34, 2.35],
+    [2.15, 2.86, 0.45, 3.85],
+    [2.14, 4.12, 0.36, 5.15],
+    [2.16, 5.40, 0.41, 0.25]
   ];
   var pads = padData.map(function (d) {
-    var m = K.mesh(makePadGeo(d[2], 0.28), padMat, d[0] * Math.cos(d[1]), 0.008, d[0] * Math.sin(d[1]));
+    var m = K.mesh(makePadGeo(d[2], 0.22), padMat, d[0] * Math.cos(d[1]), 0.026, d[0] * Math.sin(d[1]));
     m.rotation.y = d[3];
-    return { mesh: m, baseR: d[0], ang: d[1], baseRot: d[3] };
+    return { mesh: m, baseRot: d[3] };
   });
 
   // Sculpted jade-and-brass calyx pedestal anchoring the lotus solidly into the water
   var stemGeo = new THREE.LatheGeometry([
-    [0.01, -0.05], [0.48, -0.04], [0.56, 0.05], [0.52, 0.17], [0.44, 0.26], [0.24, 0.28], [0.01, 0.26]
-  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 40);
+    [0.01, -0.04], [0.50, -0.03], [0.58, 0.06], [0.53, 0.16], [0.44, 0.24], [0.24, 0.26], [0.01, 0.24]
+  ].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 44);
   var calyxMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0x2B5947), roughness: 0.44, clearcoat: 0.4, clearcoatRoughness: 0.22, envMapIntensity: 0.48
+    color: K.lin(0x1F493A), roughness: 0.48, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.4
   });
   K.mesh(stemGeo, calyxMat, 0, 0, 0);
 
-  var calyxCollar = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.025, 12, 48), brassSoft);
+  var calyxCollar = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.026, 12, 48), brassSoft);
   calyxCollar.rotation.x = PI / 2;
   calyxCollar.position.y = 0.08;
   K.scene.add(calyxCollar);
 
-  // Build closed thick organic teardrop lotus petal BufferGeometry with separate inner/outer vertex colors
+  // Closed thick sculpted lotus petal BufferGeometry with fuller shoulders, soft rounded tip, and separate inner/outer vertex colors
   // Local +Y = base->tip, local +X = outer convex back, local -X = inner concave face, local Z = width
   function makePetalGeo(len, maxW, archOut, tipCurl, cupDepth, baseT, outerCols, innerCols) {
     var NU = 16, NV = 10;
     var pos = [], col = [], idx = [];
 
     function sample(u, v) {
-      var shape = Math.pow(Math.sin(PI * Math.pow(u, 0.68)), 0.72) * (1 - 0.10 * u) + 0.18 * Math.pow(1 - u, 2.2) * Math.sin(PI * Math.min(1, u * 5 + 0.1));
-      var hw = 0.5 * maxW * Math.max(0.008, shape);
+      // Lush broad lotus silhouette with soft rounded teardrop tip (no spiky needle point!)
+      var baseW = Math.pow(Math.sin(PI * Math.pow(u, 0.66)), 0.56);
+      var shoulder = 1.0 + 0.10 * Math.sin(PI * u) * u;
+      var hw = 0.5 * maxW * Math.max(0.012, baseW * shoulder * (1 - 0.05 * u));
       var z = v * hw;
       var y = u * len;
-      var spine = archOut * Math.sin(PI * Math.pow(u, 0.85)) - tipCurl * Math.pow(u, 2.6);
+      var spine = archOut * Math.sin(PI * Math.pow(u, 0.85)) - tipCurl * Math.pow(u, 2.5);
       var cup = -cupDepth * Math.sin(PI * u) * (v * v);
       var xMid = spine + cup;
       var edgeRound = Math.sqrt(Math.max(0, 1 - v * v));
-      var halfT = baseT * (0.28 + 0.72 * edgeRound) * (1 - 0.68 * u) + 0.005;
+      var halfT = baseT * (0.28 + 0.72 * edgeRound) * (1 - 0.64 * u) + 0.006;
       return { xMid: xMid, halfT: halfT, y: y, z: z };
     }
 
@@ -121,17 +147,19 @@
 
     var row = NV + 1;
     var innerOff = (NU + 1) * row;
+    var i, j, p, c;
 
     // Outer convex surface (+X)
-    var i, j, p, c;
     for (i = 0; i <= NU; i++) {
       var u = i / NU;
       c = lerpCol(outerCols, u);
       for (j = 0; j <= NV; j++) {
         var v = -1 + 2 * j / NV;
         p = sample(u, v);
+        // Subtle darker shading near petal edges gives rich dimensional sculpting
+        var shade = 0.90 + 0.10 * Math.cos(v * PI * 0.45);
         pos.push(p.xMid + p.halfT, p.y, p.z);
-        col.push(c.r, c.g, c.b);
+        col.push(c.r * shade, c.g * shade, c.b * shade);
       }
     }
     // Inner concave surface (-X)
@@ -141,8 +169,10 @@
       for (j = 0; j <= NV; j++) {
         var v2 = -1 + 2 * j / NV;
         p = sample(u2, v2);
+        // Subtle concave crease depth along center spine
+        var crease = 0.93 + 0.07 * (v2 * v2);
         pos.push(p.xMid - p.halfT, p.y, p.z);
-        col.push(c.r, c.g, c.b);
+        col.push(c.r * crease, c.g * crease, c.b * crease);
       }
     }
 
@@ -151,28 +181,21 @@
 
     for (i = 0; i < NU; i++) {
       for (j = 0; j < NV; j++) {
-        // Outer (+X normal: +Y x +Z = +X)
         idx.push(oIdx(i, j), oIdx(i + 1, j), oIdx(i, j + 1));
         idx.push(oIdx(i + 1, j), oIdx(i + 1, j + 1), oIdx(i, j + 1));
-        // Inner (-X normal: +Z x +Y = -X)
         idx.push(iIdx(i, j), iIdx(i, j + 1), iIdx(i + 1, j));
         idx.push(iIdx(i, j + 1), iIdx(i + 1, j + 1), iIdx(i + 1, j));
       }
     }
-    // Stitch perimeter rim cleanly (shares outer/inner edge positions to seal solid)
     for (i = 0; i < NU; i++) {
-      // +Z edge (j = NV)
       idx.push(oIdx(i, NV), oIdx(i + 1, NV), iIdx(i, NV));
       idx.push(oIdx(i + 1, NV), iIdx(i + 1, NV), iIdx(i, NV));
-      // -Z edge (j = 0)
       idx.push(oIdx(i, 0), iIdx(i, 0), oIdx(i + 1, 0));
       idx.push(iIdx(i, 0), iIdx(i + 1, 0), oIdx(i + 1, 0));
     }
     for (j = 0; j < NV; j++) {
-      // Base edge (i = 0)
       idx.push(oIdx(0, j), oIdx(0, j + 1), iIdx(0, j));
       idx.push(oIdx(0, j + 1), iIdx(0, j + 1), iIdx(0, j));
-      // Tip edge (i = NU)
       idx.push(oIdx(NU, j), iIdx(NU, j), oIdx(NU, j + 1));
       idx.push(iIdx(NU, j), iIdx(NU, j + 1), oIdx(NU, j + 1));
     }
@@ -185,20 +208,20 @@
     return g;
   }
 
-  // 6 sculpted dark-jade outer calyx sepals underneath the lotus petals
+  // 8 smaller outer calyx sepals sitting cleanly BELOW and BETWEEN the outer petals (zero clipping!)
   var sepalGeo = makePetalGeo(
-    0.96, 0.56, 0.16, 0.05, 0.08, 0.022,
-    [0x214A3B, 0x2B5B47, 0x3D6E55].map(K.lin),
-    [0x315F4B, 0x457558, 0x6D8C65].map(K.lin)
+    0.76, 0.44, 0.08, 0.04, 0.06, 0.020,
+    [0x193E30, 0x224D3C, 0x2E5D46].map(K.lin),
+    [0x244E3D, 0x33604B, 0x4A7559].map(K.lin)
   );
   var sepalMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, vertexColors: true, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.5
+    color: 0xffffff, vertexColors: true, roughness: 0.46, clearcoat: 0.24, clearcoatRoughness: 0.28, envMapIntensity: 0.4
   });
   var sepals = [];
-  for (var si = 0; si < 6; si++) {
-    var sth = si * 2 * PI / 6 + PI / 6;
+  for (var si = 0; si < 8; si++) {
+    var sth = si * 2 * PI / 8 + PI / 8;
     var spiv = new THREE.Group();
-    spiv.position.set(0.36 * Math.cos(sth), 0.18, 0.36 * Math.sin(sth));
+    spiv.position.set(0.42 * Math.cos(sth), 0.14, 0.42 * Math.sin(sth));
     spiv.rotation.y = -sth;
     var smesh = new THREE.Mesh(sepalGeo, sepalMat);
     smesh.castShadow = smesh.receiveShadow = true;
@@ -207,38 +230,38 @@
     sepals.push(spiv);
   }
 
-  // 3 concentric petal tiers (8 each = 24 petals)
+  // 3 concentric petal tiers (8 each = 24 petals) with deeper, velvety satin porcelain colors
   var TIERS = [
     {
-      count: 8, offset: 0, hingeR: 0.32, hingeY: 0.24,
-      len: 1.92, width: 0.90, arch: 0.34, curl: 0.28, cup: 0.15, thick: 0.026,
-      closed: 0.19, open: 1.24, rippleR: 2.02,
-      outer: [0x3D5242, 0x6C2340, 0x581734].map(K.lin),
-      inner: [0xF2BA68, 0xDF4856, 0xB82942].map(K.lin),
-      emissive: 0xCF464C
+      count: 8, offset: 0, hingeR: 0.32, hingeY: 0.26,
+      len: 1.88, width: 0.94, arch: 0.30, curl: 0.26, cup: 0.15, thick: 0.026,
+      closed: 0.18, open: 1.24, rippleR: 1.98,
+      outer: [0x334738, 0x5E1A36, 0x48102A].map(K.lin),
+      inner: [0xDF963C, 0xCC3546, 0x9E1C36].map(K.lin),
+      emissive: 0xB83238
     },
     {
-      count: 8, offset: PI / 8, hingeR: 0.27, hingeY: 0.27,
-      len: 1.62, width: 0.78, arch: 0.30, curl: 0.24, cup: 0.13, thick: 0.024,
-      closed: 0.14, open: 1.02, rippleR: 1.66,
-      outer: [0x6A2A43, 0x902C49, 0x7A1E3D].map(K.lin),
-      inner: [0xFAD582, 0xEF724D, 0xD84152].map(K.lin),
-      emissive: 0xEB724E
+      count: 8, offset: PI / 8, hingeR: 0.27, hingeY: 0.29,
+      len: 1.58, width: 0.80, arch: 0.26, curl: 0.22, cup: 0.13, thick: 0.024,
+      closed: 0.13, open: 1.00, rippleR: 1.62,
+      outer: [0x581E37, 0x7E2240, 0x661532].map(K.lin),
+      inner: [0xEAB24B, 0xDB563C, 0xBE2C40].map(K.lin),
+      emissive: 0xD45238
     },
     {
-      count: 8, offset: 0, hingeR: 0.21, hingeY: 0.30,
-      len: 1.30, width: 0.64, arch: 0.24, curl: 0.20, cup: 0.11, thick: 0.020,
-      closed: 0.08, open: 0.72, rippleR: 1.24,
-      outer: [0x8E3D52, 0xB1485F, 0x9B3250].map(K.lin),
-      inner: [0xFFE9A8, 0xF8A66E, 0xE76A64].map(K.lin),
-      emissive: 0xF6AE70
+      count: 8, offset: 0, hingeR: 0.21, hingeY: 0.32,
+      len: 1.26, width: 0.66, arch: 0.22, curl: 0.19, cup: 0.11, thick: 0.020,
+      closed: 0.07, open: 0.68, rippleR: 1.24,
+      outer: [0x782A42, 0x9E3650, 0x862341].map(K.lin),
+      inner: [0xF3CA6B, 0xE8864D, 0xD14A4C].map(K.lin),
+      emissive: 0xE07D48
     }
   ];
 
-  // Alternating symmetric activation order inside each ring for serene visual & stereo balance
+  // Alternating symmetric activation order inside each ring
   var RING_ORDER = [0, 4, 2, 6, 1, 5, 3, 7];
 
-  // F major pentatonic across octaves (zero half-tones possible!)
+  // F major pentatonic across octaves (zero half-tone clashes mathematically possible)
   var OPEN_NOTES = [
     53, 55, 57, 60, 62, 60, 57, 65,
     62, 65, 67, 69, 72, 69, 67, 74,
@@ -250,13 +273,13 @@
     60, 57, 55, 53, 57, 55, 53, 53
   ];
 
-  var ringGeo = new THREE.RingGeometry(0.18, 0.22, 40);
+  // Delicate razor-thin ripple ring geometry
+  var ringGeo = new THREE.RingGeometry(0.24, 0.258, 48);
   var petals = [], events = [];
   var petalGeos = TIERS.map(function (t) {
     return makePetalGeo(t.len, t.width, t.arch, t.curl, t.cup, t.thick, t.outer, t.inner);
   });
 
-  // Assign opening times (outer -> mid -> inner) and closing times (inner -> mid -> outer)
   var openSeq = [];
   for (var ti = 0; ti < 3; ti++) {
     for (var oi = 0; oi < 8; oi++) {
@@ -268,22 +291,21 @@
     var T = TIERS[ref.tier];
     var th = ref.slot * 2 * PI / T.count + T.offset;
     var tOpen = FIRST + idx * STEP;
-    var closeIdx = 23 - idx; // exact mirror: inner closes first, outer closes last
+    var closeIdx = 23 - idx;
     var tClose = 5.35 + closeIdx * STEP;
     var pan = +(0.52 * Math.cos(th)).toFixed(2);
 
-    var openNote = OPEN_NOTES[idx];
-    var closeNote = CLOSE_NOTES[closeIdx];
-    events.push([+tOpen.toFixed(4), openNote, +(0.78 + 0.14 * (ref.tier / 2)).toFixed(2), pan]);
-    events.push([+tClose.toFixed(4), closeNote, +(0.68 + 0.10 * ((2 - ref.tier) / 2)).toFixed(2), pan]);
+    events.push([+tOpen.toFixed(4), OPEN_NOTES[idx], +(0.78 + 0.14 * (ref.tier / 2)).toFixed(2), pan]);
+    events.push([+tClose.toFixed(4), CLOSE_NOTES[closeIdx], +(0.68 + 0.10 * ((2 - ref.tier) / 2)).toFixed(2), pan]);
 
     var pivot = new THREE.Group();
     pivot.position.set(T.hingeR * Math.cos(th), T.hingeY, T.hingeR * Math.sin(th));
     pivot.rotation.y = -th;
 
+    // Velvety satin porcelain material (no harsh plastic specular dots)
     var mat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, vertexColors: true, roughness: 0.22, clearcoat: 0.85,
-      clearcoatRoughness: 0.08, envMapIntensity: 0.62, emissive: K.lin(T.emissive), emissiveIntensity: 0.0
+      color: 0xffffff, vertexColors: true, roughness: 0.38, clearcoat: 0.24,
+      clearcoatRoughness: 0.26, envMapIntensity: 0.42, emissive: K.lin(T.emissive), emissiveIntensity: 0.0
     });
     var mesh = new THREE.Mesh(petalGeos[ref.tier], mat);
     mesh.castShadow = mesh.receiveShadow = true;
@@ -291,11 +313,11 @@
     K.scene.add(pivot);
 
     var ripMat = new THREE.MeshBasicMaterial({
-      color: K.lin(0xF6DFA8), transparent: true, opacity: 0, depthWrite: false
+      color: K.lin(0xE8D29B), transparent: true, opacity: 0, depthWrite: false
     });
     var rip = new THREE.Mesh(ringGeo, ripMat);
     rip.rotation.x = -PI / 2;
-    rip.position.set(T.rippleR * Math.cos(th), 0.012, T.rippleR * Math.sin(th));
+    rip.position.set(T.rippleR * Math.cos(th), 0.025, T.rippleR * Math.sin(th));
     K.scene.add(rip);
 
     petals.push({
@@ -305,75 +327,72 @@
     });
   });
 
-  // Sculpted golden lotus seed pod (receptacle) at center, revealed at full bloom
+  // Sculpted golden lotus seed pod (receptacle)
   var podGrp = new THREE.Group();
   var podGeo = new THREE.LatheGeometry([
-    [0.01, 0.18], [0.16, 0.24], [0.24, 0.36], [0.30, 0.50], [0.28, 0.56], [0.01, 0.58]
+    [0.01, 0.20], [0.16, 0.26], [0.24, 0.38], [0.31, 0.52], [0.29, 0.59], [0.01, 0.61]
   ].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 40);
   var podMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0xD89A2A), metalness: 0.65, roughness: 0.26, clearcoat: 0.6,
-    emissive: K.lin(0xC87A18), emissiveIntensity: 0.08, envMapIntensity: 1.0
+    color: K.lin(0xC88A20), metalness: 0.68, roughness: 0.28, clearcoat: 0.45,
+    emissive: K.lin(0xA66212), emissiveIntensity: 0.06, envMapIntensity: 0.95
   });
   var pod = new THREE.Mesh(podGeo, podMat);
   pod.castShadow = pod.receiveShadow = true;
   podGrp.add(pod);
 
-  // 7 dark-amber recessed lotus seed pips arranged on the flat top of the pod
-  var pipGeo = new THREE.SphereGeometry(0.044, 16, 12);
-  var pipMat = new THREE.MeshStandardMaterial({ color: K.lin(0x6B3A12), roughness: 0.38, metalness: 0.2 });
+  // 7 dark-bronze recessed lotus seed pips
+  var pipGeo = new THREE.SphereGeometry(0.046, 16, 12);
+  var pipMat = new THREE.MeshStandardMaterial({ color: K.lin(0x4E280A), roughness: 0.42, metalness: 0.25 });
   for (var pi = 0; pi < 7; pi++) {
     var pip = new THREE.Mesh(pipGeo, pipMat);
-    if (pi === 0) pip.position.set(0, 0.57, 0);
+    if (pi === 0) pip.position.set(0, 0.60, 0);
     else {
       var pa = (pi - 1) * 2 * PI / 6;
-      pip.position.set(0.15 * Math.cos(pa), 0.555, 0.15 * Math.sin(pa));
+      pip.position.set(0.155 * Math.cos(pa), 0.585, 0.155 * Math.sin(pa));
     }
-    pip.scale.y = 0.65;
+    pip.scale.y = 0.62;
     podGrp.add(pip);
   }
   K.scene.add(podGrp);
 
-  // 12 golden stamen filaments with glowing pearl anthers circling the seed pod
-  var stStemGeo = new THREE.CylinderGeometry(0.009, 0.012, 0.36, 10);
-  stStemGeo.translate(0, 0.18, 0);
-  var stPearlGeo = new THREE.SphereGeometry(0.036, 16, 12);
+  // 12 warm antique-gold stamen filaments with amber pearl anthers
+  var stStemGeo = new THREE.CylinderGeometry(0.010, 0.013, 0.40, 10);
+  stStemGeo.translate(0, 0.20, 0);
+  var stPearlGeo = new THREE.SphereGeometry(0.040, 16, 12);
   var stPearlMat = new THREE.MeshPhysicalMaterial({
-    color: K.lin(0xFFE08C), roughness: 0.18, metalness: 0.25, clearcoat: 1.0,
-    emissive: K.lin(0xFFB844), emissiveIntensity: 0.2, envMapIntensity: 0.9
+    color: K.lin(0xEBB44A), roughness: 0.22, metalness: 0.35, clearcoat: 0.7,
+    emissive: K.lin(0xD88A1E), emissiveIntensity: 0.12, envMapIntensity: 0.9
   });
   var stamens = [];
   for (var st = 0; st < 12; st++) {
     var sa = st * 2 * PI / 12;
     var sp = new THREE.Group();
-    sp.position.set(0.24 * Math.cos(sa), 0.27, 0.24 * Math.sin(sa));
+    sp.position.set(0.24 * Math.cos(sa), 0.29, 0.24 * Math.sin(sa));
     sp.rotation.y = -sa;
     var filament = new THREE.Mesh(stStemGeo, brass);
     var anther = new THREE.Mesh(stPearlGeo, stPearlMat);
-    anther.position.set(0, 0.37, 0);
+    anther.position.set(0, 0.41, 0);
     sp.add(filament, anther);
     K.scene.add(sp);
     stamens.push(sp);
   }
 
-  // Two soft golden crown harp chimes right at full bloom
   var CROWN_T1 = 4.62, CROWN_T2 = 4.95;
   events.push([CROWN_T1, 84, 0.72, -0.18]);
   events.push([CROWN_T2, 77, 0.68, 0.18]);
-
-  // Sort events chronologically for clarity
   events.sort(function (a, b) { return a[0] - b[0]; });
 
-  // Soft sunlit directional key light with jitterable shadow position
-  var key = new THREE.DirectionalLight(0xFFF3DF, 2.15);
-  var hemi = new THREE.HemisphereLight(0xFFFBF2, 0xA89B86, 0.62);
-  var rimLight = new THREE.DirectionalLight(0xD2E6F0, 0.45);
-  rimLight.position.set(5, 4, -6);
+  // Lower, warmer raking sunlight casts rich soft sculptural shadows across basin & travertine
+  var key = new THREE.DirectionalLight(0xFFEDD0, 2.2);
+  var hemi = new THREE.HemisphereLight(0xFFF6E8, 0x7A6A58, 0.56);
+  var rimLight = new THREE.DirectionalLight(0xA6C8CE, 0.48);
+  rimLight.position.set(6, 3.5, -5.5);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.bias = -0.0005;
-  key.shadow.normalBias = 0.015;
+  key.shadow.normalBias = 0.014;
   var sc = key.shadow.camera;
-  sc.left = -4.2; sc.right = 4.2; sc.top = 4.2; sc.bottom = -4.2; sc.near = 1; sc.far = 26;
+  sc.left = -4.5; sc.right = 4.5; sc.top = 4.5; sc.bottom = -4.5; sc.near = 1; sc.far = 28;
   K.scene.add(key, hemi, rimLight);
 
   function easeInOut(x) {
@@ -385,24 +404,22 @@
   }
 
   K.pose = function (t, a, b) {
-    key.position.set(-4.6 + a * 1.4, 7.6 + b * 1.4, 6.2);
+    key.position.set(-7.2 + a * 1.3, 6.2 + b * 1.3, 5.4);
     var w = 2 * PI * t / DUR;
-    // Gentle camera orbit drift; look slightly right so the basin sits left of Shorts buttons
-    K.camera.position.set(0.65 * Math.sin(w), 18.4 + 0.45 * Math.cos(w), 18.6 + 0.35 * Math.sin(w));
-    K.camera.lookAt(0.24, -0.25, 0.0);
+    // Frame the full basin and brass plinth cleanly with breathing margin on both sides
+    K.camera.position.set(0.55 * Math.sin(w), 17.6 + 0.42 * Math.cos(w), 19.6 + 0.30 * Math.sin(w));
+    K.camera.lookAt(0.20, 0.0, 0.0);
 
     var tt = K.mod(t, DUR);
-
-    // Overall bloom envelope for sepals, seed pod, and golden stamens
     var bloomSum = 0;
+    var outerOpen = [0, 0, 0, 0, 0, 0, 0, 0];
 
     petals.forEach(function (p) {
       var openAmt;
       if (tt < p.tOpen) openAmt = 0;
       else if (tt < p.tOpen + MOVE) {
         var u = (tt - p.tOpen) / MOVE;
-        // Soft ease with a gentle porcelain settle at the end of opening
-        openAmt = easeInOut(u) + 0.032 * Math.sin(u * PI) * Math.pow(u, 1.5);
+        openAmt = easeInOut(u) + 0.03 * Math.sin(u * PI) * Math.pow(u, 1.5);
       } else if (tt < p.tClose) {
         openAmt = 1;
       } else if (tt < p.tClose + MOVE) {
@@ -411,28 +428,30 @@
       } else {
         openAmt = 0;
       }
-      bloomSum += Math.max(0, Math.min(1, openAmt));
+      var clampedOpen = Math.max(0, Math.min(1, openAmt));
+      bloomSum += clampedOpen;
+      if (p.tier === 0) {
+        var slotIdx = Math.round(p.th / (2 * PI / 8)) % 8;
+        outerOpen[slotIdx] = clampedOpen;
+      }
 
       var tilt = p.closed + (p.open - p.closed) * openAmt;
-      // Subtle living breath while open
       var breath = 0.012 * openAmt * Math.sin(2 * PI * tt / DUR * 2 + p.th);
       p.pivot.rotation.z = -(tilt + breath);
 
-      // Soft warm glow pulse triggered at opening and closing events (wraps cleanly across DUR)
       var ageO = K.mod(t - p.tOpen, DUR);
       var ageC = K.mod(t - p.tClose, DUR);
       var pulseO = ageO < 1.1 ? Math.exp(-ageO * 3.4) : 0;
       var pulseC = ageC < 0.9 ? Math.exp(-ageC * 4.0) : 0;
-      var glow = Math.max(pulseO, pulseC * 0.65);
-      p.mat.emissiveIntensity = 0.05 * openAmt + 0.22 * glow;
+      var glow = Math.max(pulseO, pulseC * 0.6);
+      p.mat.emissiveIntensity = 0.03 * openAmt + 0.14 * glow;
 
-      // Water ripple ring beneath the petal when it opens or closes
       var rAge = ageO < ageC ? ageO : ageC;
-      var rStrength = ageO < ageC ? 0.58 : 0.36;
-      if (rAge < 1.15) {
-        var g = rAge / 1.15;
-        p.rip.scale.setScalar(0.6 + 2.4 * (1 - (1 - g) * (1 - g)));
-        p.ripMat.opacity = rStrength * Math.pow(1 - g, 1.55);
+      var rStrength = ageO < ageC ? 0.56 : 0.34;
+      if (rAge < 1.2) {
+        var g = rAge / 1.2;
+        p.rip.scale.setScalar(0.55 + 2.2 * (1 - (1 - g) * (1 - g)));
+        p.ripMat.opacity = rStrength * Math.pow(1 - g, 1.6);
       } else {
         p.ripMat.opacity = 0;
       }
@@ -440,32 +459,30 @@
 
     var bloomAvg = bloomSum / petals.length;
 
-    // Sepals open subtly to cradle the outer petals above the water
+    // Each sepal opens ahead of/below its adjacent outer petals so it cradles cleanly underneath
     sepals.forEach(function (sp, idx) {
-      var stilt = 0.54 + 0.64 * bloomAvg + 0.012 * Math.sin(w * 2 + idx);
+      var sOpen = Math.max(outerOpen[idx], outerOpen[(idx + 1) % 8]);
+      var stilt = 0.88 + 0.56 * sOpen + 0.01 * Math.sin(w * 2 + idx);
       sp.rotation.z = -stilt;
     });
 
-    // Golden seed pod gently rises and warms as the flower opens
     podGrp.position.y = 0.08 * bloomAvg;
     var c1 = K.mod(t - CROWN_T1, DUR), c2 = K.mod(t - CROWN_T2, DUR);
     var cPulse = Math.max(c1 < 1.2 ? Math.exp(-c1 * 2.8) : 0, c2 < 1.2 ? Math.exp(-c2 * 2.8) : 0);
-    podMat.emissiveIntensity = 0.06 + 0.14 * bloomAvg + 0.22 * cPulse;
-    stPearlMat.emissiveIntensity = 0.14 + 0.18 * bloomAvg + 0.42 * cPulse;
+    podMat.emissiveIntensity = 0.05 + 0.10 * bloomAvg + 0.18 * cPulse;
+    stPearlMat.emissiveIntensity = 0.10 + 0.14 * bloomAvg + 0.32 * cPulse;
 
-    // Stamens fan gracefully outward when the inner flower blooms
     stamens.forEach(function (st, i) {
-      var fan = 0.08 + 0.66 * smooth01((bloomAvg - 0.35) / 0.65) + 0.03 * cPulse;
+      var fan = 0.04 + 0.72 * smooth01((bloomAvg - 0.35) / 0.65) + 0.03 * cPulse;
       st.rotation.z = -fan;
-      st.position.y = 0.27 + 0.06 * bloomAvg;
-      var scP = 1 + 0.18 * cPulse * (i % 2 ? 0.7 : 1.0);
+      st.position.y = 0.29 + 0.06 * bloomAvg;
+      var scP = 1 + 0.16 * cPulse * (i % 2 ? 0.7 : 1.0);
       st.children[1].scale.setScalar(scP);
     });
 
-    // Lily pads float softly on the gentle breathing water
     pads.forEach(function (pd, i) {
-      pd.mesh.position.y = 0.008 + 0.008 * Math.sin(w * 2 + i * 1.3);
-      pd.mesh.rotation.y = pd.baseRot + 0.025 * Math.sin(w + i * 1.1);
+      pd.mesh.position.y = 0.026 + 0.006 * Math.sin(w * 2 + i * 1.3);
+      pd.mesh.rotation.y = pd.baseRot + 0.022 * Math.sin(w + i * 1.1);
     });
   };
 
