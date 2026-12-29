@@ -13,3 +13,4 @@ Never make one of these again, also not with other colors or another title. GitH
 | lotus-bloom | 24 porcelain petals unfold from berry-jade bud to coral-amber bloom and close | nature | sandstone, jade, coral, gold | harp | 2026-12-29-loop1 |
 | slate-rake | brass rake carves 7 concentric amber ridges in dark basalt sand, flips and smooths them flat | soft and granular | midnight slate, walnut, brass, amber | bowl | 2026-12-29-loop2 |
 | music-comb | walnut music box cylinder plucks 18 steel tines raising jewel enamel chime bars into an arch | machine | sage stone, walnut, rose-gold, jewel enamel | musicbox | 2026-12-30-loop1 |
+| candle-spiral | 16 fluted beeswax candles on stepped midnight slate terraces ignite outward in golden glow and dim to moonlight vapor | light | midnight obsidian, smoked ivory, brass, honey amber | kalimba | 2026-12-30-loop2 |
