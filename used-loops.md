@@ -12,3 +12,4 @@ Never make one of these again, also not with other colors or another title. GitH
 | portal-orbit | glowing pearl orbits through 16 dark-glass portals on obsidian | light | dark indigo, aurora, gold | glass | 2026-12-28-loop2 |
 | lotus-bloom | 24 porcelain petals unfold from berry-jade bud to coral-amber bloom and close | nature | sandstone, jade, coral, gold | harp | 2026-12-29-loop1 |
 | slate-rake | brass rake carves 7 concentric amber ridges in dark basalt sand, flips and smooths them flat | soft and granular | midnight slate, walnut, brass, amber | bowl | 2026-12-29-loop2 |
+| music-comb | walnut music box cylinder plucks 18 steel tines raising jewel enamel chime bars into an arch | machine | sage stone, walnut, rose-gold, jewel enamel | musicbox | 2026-12-30-loop1 |
