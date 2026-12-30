@@ -14,3 +14,4 @@ Never make one of these again, also not with other colors or another title. GitH
 | slate-rake | brass rake carves 7 concentric amber ridges in dark basalt sand, flips and smooths them flat | soft and granular | midnight slate, walnut, brass, amber | bowl | 2026-12-29-loop2 |
 | music-comb | walnut music box cylinder plucks 18 steel tines raising jewel enamel chime bars into an arch | machine | sage stone, walnut, rose-gold, jewel enamel | musicbox | 2026-12-30-loop1 |
 | candle-spiral | 16 fluted beeswax candles on stepped midnight slate terraces ignite outward in golden glow and dim to moonlight vapor | light | midnight obsidian, smoked ivory, brass, honey amber | kalimba | 2026-12-30-loop2 |
+| domino-ribbon | 24 linen-ivory dominoes topple along a slate S-track into a glossy enamel spectrum ribbon and rise back upright | order | mist blue, honed stone, ivory, gunmetal, jewel enamel | wood | 2026-12-31-loop1 |
