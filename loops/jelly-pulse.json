@@ -1,0 +1,16 @@
+{
+  "title": "Drifting Jellyfish Glowing in Deep Water 🪼 Satisfying Loop #shorts",
+  "sound": {
+    "voice": "drop",
+    "room": 3.3,
+    "wet": 0.42,
+    "pads": [
+      [53, 60, 65],
+      [50, 57, 62],
+      [53, 60, 67],
+      [41, 53, 60]
+    ],
+    "low": [41, 53],
+    "air": 0.0035
+  }
+}
