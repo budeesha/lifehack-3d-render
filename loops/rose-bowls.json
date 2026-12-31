@@ -1,0 +1,14 @@
+{
+  "title": "Bronze Singing Bowls Along a Copper Rose Track 🪷 Satisfying Loop #shorts",
+  "sound": {
+    "voice": "bowl",
+    "room": 3.4,
+    "wet": 0.42,
+    "pads": [
+      [50, 57, 62],
+      [45, 52, 57]
+    ],
+    "low": [38, 45],
+    "air": 0.0035
+  }
+}

@@ -1,1 +1,6 @@
-{ "mode": "test", "episode": "sample-glow", "loop": "glow-rain", "round": 1 }
+{
+  "mode": "video",
+  "episode": "2027-01-01-loop2",
+  "loop": "rose-bowls",
+  "round": 1
+}
