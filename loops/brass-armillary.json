@@ -1,0 +1,18 @@
+{
+  "title": "Nested Brass Armillary Rings Unfolding 🪐 Satisfying Loop #shorts",
+  "sound": {
+    "voice": "musicbox",
+    "room": 3.2,
+    "wet": 0.38,
+    "pads": [
+      [48, 55, 64],
+      [45, 52, 60],
+      [43, 50, 55]
+    ],
+    "low": [
+      36,
+      43
+    ],
+    "air": 0.0028
+  }
+}
