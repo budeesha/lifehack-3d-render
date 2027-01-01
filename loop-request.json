@@ -1,1 +1,6 @@
-{ "mode": "test", "episode": "sample-glow", "loop": "glow-rain", "round": 1 }
+{
+  "mode": "test",
+  "episode": "2027-01-02-loop1",
+  "loop": "lacquer-pins",
+  "round": 1
+}
