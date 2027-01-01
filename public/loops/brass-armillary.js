@@ -17,67 +17,68 @@
   var bgMat = new THREE.ShaderMaterial({
     depthWrite: false,
     uniforms: {
-      topCol: { value: K.lin(0x0B1022) },
-      midCol: { value: K.lin(0x16203C) },
-      botCol: { value: K.lin(0x11172B) }
+      topCol: { value: K.lin(0x0A0F20) },
+      midCol: { value: K.lin(0x10162B) },
+      botCol: { value: K.lin(0x10162B) }
     },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: [
       'varying vec3 vW;',
       'uniform vec3 topCol, midCol, botCol;',
       'void main(){',
-      '  float h = clamp((vW.y + 10.0) / 26.0, 0.0, 1.0);',
+      '  float h = clamp((vW.y + 8.0) / 28.0, 0.0, 1.0);',
       '  vec3 c = h < 0.45 ? mix(botCol, midCol, smoothstep(0.0, 0.45, h)) : mix(midCol, topCol, smoothstep(0.45, 1.0, h));',
-      '  float neb = length((vW.xy - vec2(-2.0, 0.6)) * vec2(0.088, 0.080));',
-      '  c += vec3(0.075, 0.098, 0.17) * exp(-neb * neb * 1.35);',
-      '  float warm = length((vW.xy - vec2(-1.4, 0.4)) * vec2(0.14, 0.14));',
-      '  c += vec3(0.075, 0.044, 0.018) * exp(-warm * warm * 2.1);',
+      '  float neb = length((vW.xy - vec2(-4.0, 3.0)) * vec2(0.075, 0.075));',
+      '  float up = smoothstep(-2.0, 8.0, vW.y);',
+      '  c += vec3(0.004, 0.006, 0.014) * exp(-neb * neb * 1.4) * up;',
+      '  float warm = length((vW.xy - vec2(-3.5, 1.5)) * vec2(0.11, 0.11));',
+      '  c += vec3(0.005, 0.003, 0.001) * exp(-warm * warm * 2.0) * up;',
       '  gl_FragColor = vec4(c, 1.0);',
       '}'
     ].join('\n')
   });
-  var backdrop = new THREE.Mesh(new THREE.PlaneGeometry(96, 78), bgMat);
-  backdrop.position.set(-8, 0.5, -24);
+  var backdrop = new THREE.Mesh(new THREE.PlaneGeometry(100, 82), bgMat);
+  backdrop.position.set(-8, 0.5, -26);
   backdrop.rotation.y = 0.28;
   K.scene.add(backdrop);
-  K.scene.background = K.lin(0x0D1226);
-  K.scene.fog = new THREE.Fog(K.lin(0x0D1226), 34, 72);
+  K.scene.background = K.lin(0x10162B);
+  K.scene.fog = new THREE.Fog(K.lin(0x10162B), 24, 50);
 
   function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
-  // Subtle brushed dark-slate/obsidian stone texture for the pedestal and floor
+  // Subtle honed dark-slate/obsidian stone texture without horizontal banding
   function makeObsidianTex(baseHex, streakA, streakB, roughHex) {
     var sz = 512, cCol = document.createElement('canvas'), cRgh = document.createElement('canvas');
     cCol.width = cCol.height = cRgh.width = cRgh.height = sz;
     var g = cCol.getContext('2d'), r = cRgh.getContext('2d');
     g.fillStyle = baseHex; g.fillRect(0, 0, sz, sz);
     r.fillStyle = roughHex; r.fillRect(0, 0, sz, sz);
-    for (var i = 0; i < 60; i++) {
-      var y = hash(i * 3.7) * sz, h = 1.5 + hash(i * 6.3) * 8;
+    for (var i = 0; i < 40; i++) {
+      var x = hash(i * 4.1) * sz, y = hash(i * 3.7) * sz, rad = 18 + hash(i * 6.3) * 46;
       g.fillStyle = hash(i * 10.1) > 0.5 ? streakA : streakB;
-      g.fillRect(0, y, sz, h);
-      r.fillStyle = hash(i * 8.9) > 0.5 ? 'rgba(90,90,90,0.18)' : 'rgba(180,180,180,0.14)';
-      r.fillRect(0, y, sz, h);
+      g.beginPath(); g.arc(x, y, rad, 0, PI * 2); g.fill();
     }
-    for (var j = 0; j < 2000; j++) {
+    for (var j = 0; j < 2600; j++) {
       var px = hash(j * 1.7 + 11) * sz, py = hash(j * 2.9 + 23) * sz;
-      g.fillStyle = hash(j * 5.1) > 0.5 ? 'rgba(180,195,230,0.035)' : 'rgba(0,0,0,0.08)';
-      g.fillRect(px, py, 1.4, 1.4);
+      g.fillStyle = hash(j * 5.1) > 0.5 ? 'rgba(180,195,230,0.03)' : 'rgba(0,0,0,0.06)';
+      g.fillRect(px, py, 1.5, 1.5);
+      r.fillStyle = hash(j * 7.3) > 0.5 ? 'rgba(130,130,130,0.08)' : 'rgba(70,70,70,0.08)';
+      r.fillRect(px, py, 2.0, 2.0);
     }
-    var col = new THREE.CanvasTexture(cCol); col.wrapS = col.wrapT = THREE.RepeatWrapping; col.encoding = THREE.sRGBEncoding; col.repeat.set(0.22, 0.22);
-    var rgh = new THREE.CanvasTexture(cRgh); rgh.wrapS = rgh.wrapT = THREE.RepeatWrapping; rgh.repeat.set(0.22, 0.22);
+    var col = new THREE.CanvasTexture(cCol); col.wrapS = col.wrapT = THREE.RepeatWrapping; col.encoding = THREE.sRGBEncoding; col.repeat.set(0.28, 0.28);
+    var rgh = new THREE.CanvasTexture(cRgh); rgh.wrapS = rgh.wrapT = THREE.RepeatWrapping; rgh.repeat.set(0.28, 0.28);
     return { col: col, rgh: rgh };
   }
 
-  var obsTex = makeObsidianTex('#181E30', 'rgba(54,66,98,0.16)', 'rgba(10,13,24,0.18)', '#585858');
-  var floorMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, map: obsTex.col, roughnessMap: obsTex.rgh, roughness: 0.34, metalness: 0.28, clearcoat: 0.55, clearcoatRoughness: 0.28, envMapIntensity: 0.85 });
-  var brassMat = new THREE.MeshStandardMaterial({ color: K.lin(0xD8AA58), metalness: 0.96, roughness: 0.22, envMapIntensity: 1.50 });
-  var bronzeMat = new THREE.MeshStandardMaterial({ color: K.lin(0x5A4C3E), metalness: 0.86, roughness: 0.32, envMapIntensity: 1.05 });
-  var gunmetalMat = new THREE.MeshStandardMaterial({ color: K.lin(0x31384D), metalness: 0.88, roughness: 0.26, envMapIntensity: 1.25 });
-  var slateMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, map: obsTex.col, roughness: 0.50, metalness: 0.16, envMapIntensity: 0.72 });
+  var obsTex = makeObsidianTex('#141A2C', 'rgba(32,42,68,0.06)', 'rgba(8,10,20,0.08)', '#686868');
+  var floorMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, map: obsTex.col, roughnessMap: obsTex.rgh, roughness: 0.42, metalness: 0.22, clearcoat: 0.42, clearcoatRoughness: 0.36, envMapIntensity: 0.58 });
+  var brassMat = new THREE.MeshStandardMaterial({ color: K.lin(0xD8AA58), metalness: 0.96, roughness: 0.22, envMapIntensity: 1.48 });
+  var bronzeMat = new THREE.MeshStandardMaterial({ color: K.lin(0x524538), metalness: 0.86, roughness: 0.32, envMapIntensity: 1.0 });
+  var gunmetalMat = new THREE.MeshStandardMaterial({ color: K.lin(0x2B3246), metalness: 0.88, roughness: 0.26, envMapIntensity: 1.15 });
+  var slateMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, map: obsTex.col, roughness: 0.52, metalness: 0.16, envMapIntensity: 0.68 });
 
   // Satin midnight-obsidian floor
-  var floor = K.mesh(new THREE.PlaneGeometry(90, 90), floorMat, 0, -4.02, 0);
+  var floor = K.mesh(new THREE.PlaneGeometry(110, 110), floorMat, 0, -4.02, 0);
   floor.rotation.x = -PI / 2;
   floor.castShadow = false;
   floor.receiveShadow = true;
@@ -92,7 +93,7 @@
   grad.addColorStop(1.0, 'rgba(0,0,0,0)');
   pg.fillStyle = grad; pg.fillRect(0, 0, 256, 256);
   var poolTex = new THREE.CanvasTexture(poolCanvas); poolTex.encoding = THREE.sRGBEncoding;
-  var poolMat = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+  var poolMat = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
   var pool = new THREE.Mesh(new THREE.PlaneGeometry(9.8, 9.8), poolMat);
   pool.rotation.x = -PI / 2;
   pool.position.set(0, -4.00, 0);
@@ -173,20 +174,21 @@
   pedRing.castShadow = pedRing.receiveShadow = true;
   sphereGroup.add(pedRing);
 
-  var pedBase = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.62, 0.52, 48), slateMat);
+  var pedBase = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.60, 0.52, 48), slateMat);
   pedBase.position.set(0, -4.11, 0);
   pedBase.castShadow = pedBase.receiveShadow = true;
   sphereGroup.add(pedBase);
 
-  var pedTrim = new THREE.Mesh(new THREE.TorusGeometry(1.60, 0.032, 10, 64), brassMat);
+  // Gold foot collar cleanly outside pedBase lower bevel (no z-fighting!)
+  var pedTrim = new THREE.Mesh(new THREE.TorusGeometry(1.625, 0.030, 12, 72), brassMat);
   pedTrim.rotation.x = PI / 2;
-  pedTrim.position.set(0, -4.35, 0);
+  pedTrim.position.set(0, -4.335, 0);
   sphereGroup.add(pedTrim);
 
-  // Central celestial sun-core orb with diagonal filigree brass ring and soft warm halo
+  // Central celestial sun-core orb with diagonal filigree brass ring and silky feathered Fresnel aura
   var coreMat = new THREE.MeshPhysicalMaterial({
     color: K.lin(0xE89B35), roughness: 0.18, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06,
-    emissive: K.lin(0xF5A83C), emissiveIntensity: 0.32
+    emissive: K.lin(0xF5A83C), emissiveIntensity: 0.25
   });
   var core = new THREE.Mesh(new THREE.SphereGeometry(0.42, 36, 24), coreMat);
   sphereGroup.add(core);
@@ -195,8 +197,14 @@
   coreBand.rotation.set(0.55, 0.35, 0.25);
   sphereGroup.add(coreBand);
 
-  var coreHaloMat = K.glowMat(K.lin(0xFFB85C), 0.14);
-  var coreHalo = new THREE.Mesh(new THREE.SphereGeometry(0.68, 24, 18), coreHaloMat);
+  // Feathered volumetric-looking core aura (zero hard circular edge!)
+  var coreHaloMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { col: { value: K.lin(0xFFAE48) }, op: { value: 0.22 } },
+    vertexShader: 'varying vec3 vN, vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'varying vec3 vN, vV; uniform vec3 col; uniform float op; void main(){ float d = max(0., dot(vN, vV)); float g = pow(d, 3.2) * op; gl_FragColor = vec4(col * g, g); }'
+  });
+  var coreHalo = new THREE.Mesh(new THREE.SphereGeometry(1.18, 32, 24), coreHaloMat);
   sphereGroup.add(coreHalo);
 
   // Celestial palette for the 16 nested crystal light channels (cool sapphire/indigo rim -> aurora teal/emerald -> warm honey-gold/coral core)
@@ -306,10 +314,10 @@
 
     var w = 2 * PI * t / DUR;
     var az = 0.28 + 0.14 * Math.sin(w);
-    var dist = 27.6;
-    var camY = 5.8 + 0.45 * Math.cos(w);
+    var dist = 29.4;
+    var camY = 5.6 + 0.45 * Math.cos(w);
     K.camera.position.set(Math.sin(az) * dist, camY, Math.cos(az) * dist);
-    K.camera.lookAt(0.18, -0.05, 0);
+    K.camera.lookAt(0.28, -0.42, 0);
 
     var totalLit = 0;
     for (var k = 0; k < N; k++) {
@@ -340,19 +348,19 @@
       var lit = Math.max(0, Math.min(1, f));
       totalLit += lit;
 
-      r.lightMat.emissiveIntensity = 0.06 + 1.38 * lit + 0.55 * hit;
-      r.jewelMat.opacity = Math.min(1, 0.08 + 0.22 * lit + 0.72 * hit);
+      r.lightMat.emissiveIntensity = 0.015 + 1.62 * lit + 0.65 * hit;
+      r.jewelMat.opacity = Math.min(1, 0.04 + 0.22 * lit + 0.72 * hit);
       var js = 1.0 + 0.85 * hit;
       r.grp.children[2].scale.setScalar(js);
       r.grp.children[3].scale.setScalar(js);
     }
 
     var bloom = totalLit / N; // 0 at flat eclipse disc -> 1 at blazing celestial double-helix
-    coreMat.emissiveIntensity = 0.26 + 1.65 * bloom;
-    coreHaloMat.opacity = 0.10 + 0.34 * bloom;
-    coreHalo.scale.setScalar(0.95 + 0.36 * bloom);
+    coreMat.emissiveIntensity = 0.20 + 1.85 * bloom;
+    coreHaloMat.uniforms.op.value = 0.14 + 0.68 * bloom;
+    coreHalo.scale.setScalar(0.92 + 0.32 * bloom);
     coreBand.rotation.y = w;
-    poolMat.opacity = 0.14 + 0.42 * bloom;
+    poolMat.opacity = 0.12 + 0.44 * bloom;
   };
 
   K.start({ events: events });
